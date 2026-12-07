@@ -173,6 +173,14 @@ export const serviceClient = {
     return response.data;
   },
 
+  postForm: async <T>(path: string, body: FormData) => {
+    const response = await apiClient.post<T>(path, body, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
+
+    return response.data;
+  },
+
   postFile: async (
     path: string,
     body: unknown,
@@ -206,6 +214,14 @@ export const serviceClient = {
     return response.data;
   },
 
+  patchForm: async <T>(path: string, body: FormData) => {
+    const response = await apiClient.patch<T>(path, body, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
+
+    return response.data;
+  },
+
   put: async <T>(path: string, body?: unknown) => {
     const response = await apiClient.put<T>(path, body);
 
@@ -214,6 +230,12 @@ export const serviceClient = {
 
   delete: async <T>(path: string) => {
     const response = await apiClient.delete<T>(path);
+
+    return response.data;
+  },
+
+  deleteWithBody: async <T>(path: string, body: unknown) => {
+    const response = await apiClient.delete<T>(path, { data: body });
 
     return response.data;
   },

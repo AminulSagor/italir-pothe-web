@@ -1,6 +1,6 @@
 "use client";
 
-/* eslint-disable react-hooks/set-state-in-effect -- browser storage hydration is an external-system synchronization */
+/* eslint-disable react-hooks/set-state-in-effect -- API hydration and browser origin synchronization */
 
 import {
   ArrowLeft,
@@ -20,15 +20,13 @@ import toast from "react-hot-toast";
 
 import { AudioQrCode, downloadQrCode } from "@/components/audio-management/audio-qr-code";
 import { PUBLIC_SITE_CONFIG } from "@/constant/public-site.constant";
-import type { ManagedAudio } from "@/types/audio-management/audio-management.type";
 import {
-  createAudioId,
-  getStoredAudioUrl,
-  loadManagedAudio,
-  saveManagedAudio,
-  slugifyAudioTitle,
-  storeAudioFile,
-} from "@/utils/audio-management-storage";
+  createAudioLesson,
+  getAdminAudioLesson,
+  getAdminAudioPreviewUrl,
+  updateAudioLesson,
+} from "@/service/audio-management/audio-management.service";
+import type { ManagedAudio } from "@/types/audio-management/audio-management.type";
 
 interface AudioManagementFormProps {
   slug?: string;
@@ -38,6 +36,15 @@ const formatDuration = (seconds: number) =>
   `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
 
 const formatBytes = (bytes: number) => `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+
+const slugifyTitle = (value: string) =>
+  value
+    .normalize("NFKD")
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .replace(/[\s_-]+/g, "-")
+    .replace(/^-+|-+$/g, "") || "audio";
 
 function getAudioDuration(file: File): Promise<number> {
   return new Promise((resolve) => {
@@ -57,7 +64,6 @@ function getAudioDuration(file: File): Promise<number> {
 export function AudioManagementForm({ slug }: AudioManagementFormProps) {
   const router = useRouter();
   const audioRef = useRef<HTMLAudioElement>(null);
-  const [records, setRecords] = useState<ManagedAudio[]>([]);
   const [record, setRecord] = useState<ManagedAudio | null>(null);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -70,32 +76,48 @@ export function AudioManagementForm({ slug }: AudioManagementFormProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [isReady, setIsReady] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [siteOrigin, setSiteOrigin] = useState(PUBLIC_SITE_CONFIG.siteUrl);
 
   useEffect(() => {
     setSiteOrigin(window.location.origin);
-    const allRecords = loadManagedAudio();
-    setRecords(allRecords);
-    const found = slug ? allRecords.find((item) => item.slug === slug) ?? null : null;
-    setRecord(found);
-    if (found) {
-      setTitle(found.title);
-      setDescription(found.description);
-      setTranscript(found.transcript);
-      setTranslation(found.translation);
-      setIsPublic(found.isPublic);
-      setDuration(found.durationSeconds);
-      if (found.hasCustomAudio) {
-        void getStoredAudioUrl(found.id).then((url) => setAudioSource(url ?? found.audioUrl));
-      } else {
-        setAudioSource(found.audioUrl);
-      }
+    if (!slug) {
+      setIsReady(true);
+      return;
     }
-    setIsReady(true);
+
+    let cancelled = false;
+    const load = async () => {
+      try {
+        const [found, preview] = await Promise.all([
+          getAdminAudioLesson(slug),
+          getAdminAudioPreviewUrl(slug),
+        ]);
+        if (cancelled) return;
+        setRecord(found);
+        setTitle(found.title);
+        setDescription(found.description ?? "");
+        setTranscript(found.transcript ?? "");
+        setTranslation(found.translation ?? "");
+        setIsPublic(found.isPublic);
+        setDuration(found.durationSeconds);
+        setAudioSource(preview.url);
+      } catch (error) {
+        if (cancelled) return;
+        setLoadFailed(true);
+        toast.error(error instanceof Error ? error.message : "Audio could not be loaded.");
+      } finally {
+        if (!cancelled) setIsReady(true);
+      }
+    };
+    void load();
+    return () => {
+      cancelled = true;
+    };
   }, [slug]);
 
-  const generatedSlug = useMemo(() => record?.slug ?? slugifyAudioTitle(title), [record?.slug, title]);
-  const publicUrl = `${siteOrigin}/audio/${generatedSlug}`;
+  const generatedSlug = useMemo(() => record?.slug ?? slugifyTitle(title), [record?.slug, title]);
+  const publicUrl = record?.publicPageUrl ?? `${siteOrigin}/audio/${generatedSlug}`;
 
   const handleFile = async (nextFile: File | null) => {
     if (!nextFile) return;
@@ -131,50 +153,30 @@ export function AudioManagementForm({ slug }: AudioManagementFormProps) {
 
     setIsSaving(true);
     try {
-      const now = new Date().toISOString();
-      const id = record?.id ?? createAudioId();
-      let nextSlug = record?.slug ?? slugifyAudioTitle(title);
-      if (!record && records.some((item) => item.slug === nextSlug)) {
-        nextSlug = `${nextSlug}-${Date.now().toString().slice(-5)}`;
-      }
-
-      if (file) await storeAudioFile(id, file);
-
-      const nextRecord: ManagedAudio = {
-        id,
-        slug: nextSlug,
-        lessonLabel: record?.lessonLabel ?? `Lesson ${records.length + 1}`,
+      const payload = {
         title: title.trim(),
-        bengaliTitle: record?.bengaliTitle ?? "অডিও পাঠ",
+        lessonLabel: record?.lessonLabel,
+        bengaliTitle: record?.bengaliTitle,
         description: description.trim(),
         transcript: transcript.trim(),
         translation: translation.trim(),
         status,
         isPublic: status === "published" ? isPublic : false,
-        durationSeconds: duration || record?.durationSeconds || 0,
-        fileName: file?.name ?? record?.fileName ?? "audio-file",
-        fileSizeBytes: file?.size ?? record?.fileSizeBytes ?? 0,
-        audioUrl: record?.audioUrl ?? "/audio/saluti-e-presentazioni.wav",
-        hasCustomAudio: Boolean(file) || record?.hasCustomAudio || false,
-        createdAt: record?.createdAt ?? now,
-        updatedAt: now,
+        audio: file,
       };
-
-      const nextRecords = record
-        ? records.map((item) => item.id === record.id ? nextRecord : item)
-        : [nextRecord, ...records];
-      saveManagedAudio(nextRecords);
+      if (record) await updateAudioLesson(record.slug, payload);
+      else await createAudioLesson(payload);
       toast.success(status === "published" ? "Audio published." : "Draft saved.");
       router.push("/admin/audio-management");
-    } catch {
-      toast.error("The audio could not be saved in this browser.");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "The audio could not be saved.");
     } finally {
       setIsSaving(false);
     }
   };
 
   if (!isReady) return <div className="py-20 text-center">Loading audio...</div>;
-  if (slug && !record) return <div className="py-20 text-center text-lg font-bold">Audio not found.</div>;
+  if (slug && (loadFailed || !record)) return <div className="py-20 text-center text-lg font-bold">Audio not found.</div>;
 
   return (
     <div className="mx-auto max-w-[1400px]">

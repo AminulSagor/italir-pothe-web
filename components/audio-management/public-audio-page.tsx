@@ -1,7 +1,5 @@
 "use client";
 
-/* eslint-disable react-hooks/set-state-in-effect -- browser storage hydration is an external-system synchronization */
-
 import {
   ArrowLeft,
   FileText,
@@ -14,11 +12,8 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { DownloadAppButton } from "@/components/public/shared/download-app-button";
-import type { ManagedAudio } from "@/types/audio-management/audio-management.type";
-import {
-  getStoredAudioUrl,
-  loadManagedAudio,
-} from "@/utils/audio-management-storage";
+import { getPublicAudioLesson } from "@/service/audio-management/audio-management.service";
+import type { PublicAudioLesson } from "@/types/audio-management/audio-management.type";
 
 function formatTime(seconds: number): string {
   if (!Number.isFinite(seconds)) return "00:00";
@@ -34,7 +29,7 @@ interface PublicAudioPageProps {
 export function PublicAudioPage({ slug }: PublicAudioPageProps) {
   const router = useRouter();
   const audioRef = useRef<HTMLAudioElement>(null);
-  const [record, setRecord] = useState<ManagedAudio | null | undefined>(undefined);
+  const [record, setRecord] = useState<PublicAudioLesson | null | undefined>(undefined);
   const [audioSource, setAudioSource] = useState("");
   const [isPlaying, setIsPlaying] = useState(false);
   const [showTranscript, setShowTranscript] = useState(false);
@@ -43,22 +38,18 @@ export function PublicAudioPage({ slug }: PublicAudioPageProps) {
   const [speed, setSpeed] = useState(1);
 
   useEffect(() => {
-    const found = loadManagedAudio().find((item) => item.slug === slug) ?? null;
-    setRecord(found);
-    if (!found) return;
-
-    let objectUrl: string | null = null;
-    if (found.hasCustomAudio) {
-      void getStoredAudioUrl(found.id).then((url) => {
-        objectUrl = url;
-        setAudioSource(url ?? found.audioUrl);
+    let cancelled = false;
+    void getPublicAudioLesson(slug)
+      .then((found) => {
+        if (cancelled) return;
+        setRecord(found);
+        setAudioSource(found.audioUrl);
+      })
+      .catch(() => {
+        if (!cancelled) setRecord(null);
       });
-    } else {
-      setAudioSource(found.audioUrl);
-    }
-
     return () => {
-      if (objectUrl) URL.revokeObjectURL(objectUrl);
+      cancelled = true;
     };
   }, [slug]);
 
@@ -78,7 +69,7 @@ export function PublicAudioPage({ slug }: PublicAudioPageProps) {
     return <div className="mx-auto min-h-[50vh] max-w-5xl px-4 py-20 text-center">Loading audio...</div>;
   }
 
-  if (!record || record.status !== "published" || !record.isPublic) {
+  if (!record) {
     return (
       <section className="mx-auto flex min-h-[55vh] max-w-2xl flex-col items-center justify-center px-4 py-20 text-center">
         <div className="grid size-16 place-items-center rounded-full bg-[#EAF5E8] text-[#087C22]">
