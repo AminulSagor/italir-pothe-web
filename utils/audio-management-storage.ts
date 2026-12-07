@@ -7,6 +7,14 @@ const STORAGE_KEY = "italir-pothe-managed-audio-v1";
 const DB_NAME = "italir-pothe-audio-files";
 const DB_STORE = "files";
 
+function enforceAudioVisibility(records: ManagedAudio[]): ManagedAudio[] {
+  return records.map((record) =>
+    record.status === "draft" && record.isPublic
+      ? { ...record, isPublic: false }
+      : record,
+  );
+}
+
 export function loadManagedAudio(): ManagedAudio[] {
   if (typeof window === "undefined") return DEFAULT_MANAGED_AUDIO;
 
@@ -18,14 +26,23 @@ export function loadManagedAudio(): ManagedAudio[] {
 
   try {
     const parsed = JSON.parse(saved) as ManagedAudio[];
-    return Array.isArray(parsed) ? parsed : DEFAULT_MANAGED_AUDIO;
+    if (!Array.isArray(parsed)) return DEFAULT_MANAGED_AUDIO;
+
+    const normalized = enforceAudioVisibility(parsed);
+    if (normalized.some((record, index) => record !== parsed[index])) {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+    }
+    return normalized;
   } catch {
     return DEFAULT_MANAGED_AUDIO;
   }
 }
 
 export function saveManagedAudio(records: ManagedAudio[]): void {
-  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+  window.localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify(enforceAudioVisibility(records)),
+  );
   window.dispatchEvent(new Event("italir-audio-updated"));
 }
 

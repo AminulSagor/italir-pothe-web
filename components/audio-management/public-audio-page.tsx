@@ -8,7 +8,7 @@ import {
   Pause,
   Play,
   QrCode,
-  Repeat2,
+  RotateCcw,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -38,7 +38,6 @@ export function PublicAudioPage({ slug }: PublicAudioPageProps) {
   const [audioSource, setAudioSource] = useState("");
   const [isPlaying, setIsPlaying] = useState(false);
   const [showTranscript, setShowTranscript] = useState(false);
-  const [isLooping, setIsLooping] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [speed, setSpeed] = useState(1);
@@ -120,7 +119,6 @@ export function PublicAudioPage({ slug }: PublicAudioPageProps) {
         </div>
 
         <audio
-          loop={isLooping}
           onDurationChange={(event) => setDuration(event.currentTarget.duration)}
           onEnded={() => setIsPlaying(false)}
           onPause={() => setIsPlaying(false)}
@@ -181,13 +179,18 @@ export function PublicAudioPage({ slug }: PublicAudioPageProps) {
 
           <div className="mt-4 flex items-center justify-end gap-3 sm:mt-0">
             <button
-              aria-label="Toggle audio loop"
-              aria-pressed={isLooping}
-              className={`grid size-12 place-items-center rounded-full border bg-white shadow-sm transition ${isLooping ? "border-[#099B17] text-[#099B17]" : "border-white text-[#087C22]"}`}
-              onClick={() => setIsLooping((current) => !current)}
+              aria-label="Restart audio"
+              className="grid size-12 place-items-center rounded-full border border-white bg-white text-[#087C22] shadow-sm transition hover:border-[#099B17] hover:bg-[#F3FAF2]"
+              onClick={() => {
+                const audio = audioRef.current;
+                if (!audio) return;
+                audio.currentTime = 0;
+                setCurrentTime(0);
+                void audio.play();
+              }}
               type="button"
             >
-              <Repeat2 size={23} />
+              <RotateCcw size={23} />
             </button>
             <select
               aria-label="Playback speed"

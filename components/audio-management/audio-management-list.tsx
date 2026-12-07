@@ -3,7 +3,6 @@
 /* eslint-disable react-hooks/set-state-in-effect -- browser storage hydration is an external-system synchronization */
 
 import {
-  Check,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
@@ -104,7 +103,11 @@ export function AudioManagementList() {
   };
 
   const updateRecord = (id: string, changes: Partial<ManagedAudio>) => {
-    commit(records.map((record) => record.id === id ? { ...record, ...changes, updatedAt: new Date().toISOString() } : record));
+    commit(records.map((record) => {
+      if (record.id !== id) return record;
+      const next = { ...record, ...changes, updatedAt: new Date().toISOString() };
+      return next.status === "draft" ? { ...next, isPublic: false } : next;
+    }));
   };
 
   const deleteRecords = async (ids: string[]) => {
@@ -212,7 +215,17 @@ export function AudioManagementList() {
                   <td className="p-3"><span className="inline-flex items-center gap-2 font-semibold"><Play className="text-[#07931B]" size={18} /> {formatDuration(record.durationSeconds)}</span></td>
                   <td className="p-3"><span className={`inline-flex items-center gap-2 rounded-full px-3 py-1 font-bold ${record.status === "published" ? "bg-[#E5F8E3] text-[#09821B]" : "bg-[#FFF3D9] text-[#B36B00]"}`}><span className={`size-2 rounded-full ${record.status === "published" ? "bg-[#0AA321]" : "bg-[#F2A000]"}`} />{record.status === "published" ? "Published" : "Draft"}</span></td>
                   <td className="p-3">
-                    <button aria-label={`Make ${record.title} ${record.isPublic ? "private" : "public"}`} aria-pressed={record.isPublic} className={`relative h-7 w-12 rounded-full transition ${record.isPublic ? "bg-[#07931B]" : "bg-[#D3D7D4]"}`} onClick={() => updateRecord(record.id, { isPublic: !record.isPublic })} type="button"><span className={`absolute top-1 size-5 rounded-full bg-white shadow transition ${record.isPublic ? "left-6" : "left-1"}`} /></button>
+                    <button
+                      aria-label={record.status === "draft" ? `${record.title} is private while in draft` : `Make ${record.title} ${record.isPublic ? "private" : "public"}`}
+                      aria-pressed={record.status === "published" && record.isPublic}
+                      className={`relative h-7 w-12 rounded-full transition ${record.status === "published" && record.isPublic ? "bg-[#07931B]" : "bg-[#D3D7D4]"} disabled:cursor-not-allowed disabled:opacity-65`}
+                      disabled={record.status === "draft"}
+                      onClick={() => updateRecord(record.id, { isPublic: !record.isPublic })}
+                      title={record.status === "draft" ? "Publish this audio before making it public" : undefined}
+                      type="button"
+                    >
+                      <span className={`absolute top-1 size-5 rounded-full bg-white shadow transition ${record.status === "published" && record.isPublic ? "left-6" : "left-1"}`} />
+                    </button>
                   </td>
                   <td className="p-3"><p className="font-semibold">{formatDate(record.updatedAt)}</p><p className="text-[#737B75]">by Admin</p></td>
                   <td className="relative p-3">
@@ -222,8 +235,28 @@ export function AudioManagementList() {
                     </div>
                     {openMenu === record.id && (
                       <div className="absolute right-3 top-12 z-20 w-44 rounded-xl border border-[#DCE7DD] bg-white p-2 shadow-xl">
-                        <button className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left font-semibold hover:bg-[#EFF8EF]" onClick={() => updateRecord(record.id, { status: "published" })} type="button"><Check size={17} /> Publish</button>
-                        <button className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left font-semibold hover:bg-[#EFF8EF]" onClick={() => updateRecord(record.id, { status: "draft", isPublic: false })} type="button"><FileAudio size={17} /> Save as Draft</button>
+                        <button
+                          aria-pressed={record.status === "published"}
+                          className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left font-semibold transition ${record.status === "published" ? "bg-[#E5F8E3] text-[#087C22]" : "hover:bg-[#EFF8EF]"}`}
+                          onClick={() => {
+                            updateRecord(record.id, { status: "published" });
+                            setOpenMenu(null);
+                          }}
+                          type="button"
+                        >
+                          <Play size={17} /> Publish
+                        </button>
+                        <button
+                          aria-pressed={record.status === "draft"}
+                          className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left font-semibold transition ${record.status === "draft" ? "bg-[#FFF3D9] text-[#9A5A00]" : "hover:bg-[#EFF8EF]"}`}
+                          onClick={() => {
+                            updateRecord(record.id, { status: "draft", isPublic: false });
+                            setOpenMenu(null);
+                          }}
+                          type="button"
+                        >
+                          <FileAudio size={17} /> Save as Draft
+                        </button>
                         <button className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left font-semibold text-red-600 hover:bg-red-50" onClick={() => void deleteRecords([record.id])} type="button"><Trash2 size={17} /> Delete</button>
                       </div>
                     )}
