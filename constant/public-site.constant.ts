@@ -15,7 +15,7 @@ export const PUBLIC_SITE_CONFIG = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://italirpothe.com",
   googlePlayUrl:
     "https://play.google.com/store/apps/details?id=com.shafacode.italir_pothe&pcampaignid=web_share",
-  appStoreUrl: "https://apps.apple.com/app/id6789636668",
+  appStoreUrl: "https://apps.apple.com/us/app/italir-pothe/id6789636668",
 
   facebookPageUrl: "https://www.facebook.com/ItalirPothe",
   facebookGroupUrl: "https://www.facebook.com/groups/1816913385931720",
