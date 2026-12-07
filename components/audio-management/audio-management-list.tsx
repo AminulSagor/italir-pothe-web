@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import toast from "react-hot-toast";
 
 import type {
@@ -73,6 +74,7 @@ export function AudioManagementList() {
   const [visibility, setVisibility] = useState<VisibilityFilter>("all");
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [menuPosition, setMenuPosition] = useState({ left: 0, top: 0 });
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(5);
 
@@ -231,10 +233,39 @@ export function AudioManagementList() {
                   <td className="relative p-3">
                     <div className="flex justify-end gap-2">
                       <Link aria-label={`Edit ${record.title}`} className="inline-flex items-center gap-1 rounded-lg border border-[#BDD7BF] px-3 py-2 font-bold text-[#087C22] hover:bg-[#EFF8EF]" href={`/admin/audio-management/${record.slug}/edit`}><Pencil size={16} /> Edit</Link>
-                      <button aria-label={`More actions for ${record.title}`} className="grid size-9 place-items-center rounded-lg hover:bg-[#EEF4EE]" onClick={() => setOpenMenu(openMenu === record.id ? null : record.id)} type="button"><MoreVertical size={20} /></button>
+                      <button
+                        aria-label={`More actions for ${record.title}`}
+                        className="grid size-9 place-items-center rounded-lg hover:bg-[#EEF4EE]"
+                        onClick={(event) => {
+                          if (openMenu === record.id) {
+                            setOpenMenu(null);
+                            return;
+                          }
+
+                          const trigger = event.currentTarget.getBoundingClientRect();
+                          const menuWidth = 176;
+                          const menuHeight = 148;
+                          const gap = 8;
+                          const hasRoomBelow = window.innerHeight - trigger.bottom >= menuHeight + gap;
+
+                          setMenuPosition({
+                            left: Math.max(gap, Math.min(trigger.right - menuWidth, window.innerWidth - menuWidth - gap)),
+                            top: hasRoomBelow
+                              ? trigger.bottom + gap
+                              : Math.max(gap, trigger.top - menuHeight - gap),
+                          });
+                          setOpenMenu(record.id);
+                        }}
+                        type="button"
+                      >
+                        <MoreVertical size={20} />
+                      </button>
                     </div>
-                    {openMenu === record.id && (
-                      <div className="absolute right-3 top-12 z-20 w-44 rounded-xl border border-[#DCE7DD] bg-white p-2 shadow-xl">
+                    {openMenu === record.id && createPortal(
+                      <div
+                        className="fixed z-[100] w-44 rounded-xl border border-[#DCE7DD] bg-white p-2 shadow-xl"
+                        style={{ left: menuPosition.left, top: menuPosition.top }}
+                      >
                         <button
                           aria-pressed={record.status === "published"}
                           className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left font-semibold transition ${record.status === "published" ? "bg-[#E5F8E3] text-[#087C22]" : "hover:bg-[#EFF8EF]"}`}
@@ -258,7 +289,8 @@ export function AudioManagementList() {
                           <FileAudio size={17} /> Save as Draft
                         </button>
                         <button className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left font-semibold text-red-600 hover:bg-red-50" onClick={() => void deleteRecords([record.id])} type="button"><Trash2 size={17} /> Delete</button>
-                      </div>
+                      </div>,
+                      document.body,
                     )}
                   </td>
                 </tr>
