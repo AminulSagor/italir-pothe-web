@@ -196,19 +196,21 @@ export function AudioManagementForm({ slug }: AudioManagementFormProps) {
             <textarea className="mt-2 min-h-24 w-full resize-y rounded-xl border border-[#BFC9C0] px-4 py-3 font-normal text-black outline-none focus:border-[#078A1A] focus:ring-2 focus:ring-[#078A1A]/10" onChange={(event) => setDescription(event.target.value)} placeholder="Enter a short description (optional)" value={description} />
           </label>
 
-          <div className="mt-5">
-            <p className="font-extrabold text-[#123C1D]">Audio File Upload <span className="text-red-500">*</span></p>
-            <label
-              className="mt-2 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-[#BCD8BE] bg-[#F1F8EF] px-5 py-6 text-center transition hover:bg-[#EAF5E8]"
-              onDragOver={(event) => event.preventDefault()}
-              onDrop={(event) => { event.preventDefault(); void handleFile(event.dataTransfer.files[0] ?? null); }}
-            >
-              <input accept="audio/mpeg,audio/mp4,audio/wav,audio/x-m4a,.mp3,.m4a,.wav" className="sr-only" onChange={handleFileInput} type="file" />
-              <UploadCloud className="text-[#07931B]" size={42} />
-              <span className="mt-2 text-lg font-extrabold">Upload audio file</span>
-              <span className="text-sm text-[#5F6861]">MP3, M4A, WAV (Max 50 MB)</span>
-            </label>
-          </div>
+          {!record && !file && (
+            <div className="mt-5">
+              <p className="font-extrabold text-[#123C1D]">Audio File Upload <span className="text-red-500">*</span></p>
+              <label
+                className="mt-2 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-[#BCD8BE] bg-[#F1F8EF] px-5 py-6 text-center transition hover:bg-[#EAF5E8]"
+                onDragOver={(event) => event.preventDefault()}
+                onDrop={(event) => { event.preventDefault(); void handleFile(event.dataTransfer.files[0] ?? null); }}
+              >
+                <input accept="audio/mpeg,audio/mp4,audio/wav,audio/x-m4a,.mp3,.m4a,.wav" className="sr-only" onChange={handleFileInput} type="file" />
+                <UploadCloud className="text-[#07931B]" size={42} />
+                <span className="mt-2 text-lg font-extrabold">Upload audio file</span>
+                <span className="text-sm text-[#5F6861]">MP3, M4A, WAV (Max 50 MB)</span>
+              </label>
+            </div>
+          )}
 
           {(record || file) && (
             <div className="mt-4 rounded-xl bg-[#F0F8EF] p-4">
