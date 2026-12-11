@@ -1,19 +1,30 @@
 "use client";
 
 import {
-  ArrowLeft,
+  ChevronDown,
+  Download,
   FileText,
   Pause,
   Play,
   QrCode,
   RotateCcw,
+  X,
 } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { DownloadAppButton } from "@/components/public/shared/download-app-button";
 import { getPublicAudioLesson } from "@/service/audio-management/audio-management.service";
 import type { PublicAudioLesson } from "@/types/audio-management/audio-management.type";
+
+const bengaliDigits = "০১২৩৪৫৬৭৮৯";
+
+function formatLessonLabel(label: string): string {
+  return label
+    .trim()
+    .replace(/^lesson\s+(?=[0-9০-৯])/i, "পাঠ ")
+    .replace(/^([0-9০-৯]+)$/, "পাঠ $1")
+    .replace(/[0-9]/g, (digit) => bengaliDigits.charAt(Number(digit)));
+}
 
 function formatTime(seconds: number): string {
   if (!Number.isFinite(seconds)) return "00:00";
@@ -27,11 +38,11 @@ interface PublicAudioPageProps {
 }
 
 export function PublicAudioPage({ slug }: PublicAudioPageProps) {
-  const router = useRouter();
   const audioRef = useRef<HTMLAudioElement>(null);
+  const downloadDialogRef = useRef<HTMLDialogElement>(null);
   const [record, setRecord] = useState<PublicAudioLesson | null | undefined>(undefined);
-  const [audioSource, setAudioSource] = useState("");
   const [isPlaying, setIsPlaying] = useState(false);
+  const [hasStarted, setHasStarted] = useState(false);
   const [showTranscript, setShowTranscript] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -43,7 +54,6 @@ export function PublicAudioPage({ slug }: PublicAudioPageProps) {
       .then((found) => {
         if (cancelled) return;
         setRecord(found);
-        setAudioSource(found.audioUrl);
       })
       .catch(() => {
         if (!cancelled) setRecord(null);
@@ -53,17 +63,30 @@ export function PublicAudioPage({ slug }: PublicAudioPageProps) {
     };
   }, [slug]);
 
-  const togglePlayback = async () => {
+  const togglePlayback = (restart = false) => {
     const audio = audioRef.current;
     if (!audio) return;
-    if (audio.paused) await audio.play();
-    else audio.pause();
+    if (restart) {
+      audio.currentTime = 0;
+      setCurrentTime(audio.currentTime);
+    }
+    if (restart || audio.paused) {
+      void audio.play().catch(() => setIsPlaying(!audio.paused && !audio.ended));
+    } else {
+      audio.pause();
+    }
   };
 
   const changeSpeed = (nextSpeed: number) => {
     setSpeed(nextSpeed);
     if (audioRef.current) audioRef.current.playbackRate = nextSpeed;
   };
+
+  const seekable = duration > 0;
+  const progress = seekable ? Math.min(100, (currentTime / duration) * 100) : 0;
+  const currentTimeLabel = formatTime(currentTime);
+  const durationLabel = formatTime(duration);
+  const playbackStatus = isPlaying ? "চলছে" : hasStarted ? "বিরতিতে" : "শুরু করুন";
 
   if (record === undefined) {
     return <div className="mx-auto min-h-[50vh] max-w-5xl px-4 py-20 text-center">Loading audio...</div>;
@@ -82,145 +105,179 @@ export function PublicAudioPage({ slug }: PublicAudioPageProps) {
   }
 
   return (
-    <section className="bg-white px-4 py-8 sm:px-6 lg:py-12">
-      <div className="mx-auto max-w-5xl">
-        <button
-          aria-label="Go back"
-          className="grid size-11 place-items-center rounded-full text-[#087C22] transition hover:bg-[#EFF7EE]"
-          onClick={() => router.back()}
-          type="button"
-        >
-          <ArrowLeft size={28} />
-        </button>
-
-        <div className="mt-3 flex justify-center">
-          <span className="inline-flex items-center gap-3 rounded-full bg-[#E3F4E0] px-5 py-3 text-base font-extrabold text-[#087C22] sm:text-lg">
-            <QrCode size={24} /> Scanned from QR
+    <section className="min-h-[calc(100svh-73px)] bg-[#F7F9F6] px-4 pt-6 pb-8 sm:px-8 sm:py-8 lg:px-12">
+      <div className="mx-auto max-w-7xl">
+        <div>
+          <span className="inline-flex rounded-full bg-[#E3F4E0] px-4 py-1.5 text-base font-bold text-[#087C22]" lang="bn">
+            {formatLessonLabel(record.lessonLabel)}
           </span>
-        </div>
-
-        <div className="mt-8">
-          <span className="inline-flex rounded-full bg-[#E3F4E0] px-4 py-2 text-base font-extrabold text-[#087C22]">
-            {record.lessonLabel}
-          </span>
-          <h1 className="mt-4 text-3xl font-black leading-tight tracking-[-0.035em] text-[#063B1D] sm:text-5xl">
+          <h1 className="mt-2 text-3xl font-extrabold leading-tight break-words tracking-tight text-[#063B1D] sm:text-5xl">
             {record.title}
           </h1>
-          <p className="mt-1 text-2xl font-bold text-[#707070] sm:text-3xl">{record.bengaliTitle}</p>
+          {record.bengaliTitle && (
+            <p className="mt-1 text-xl font-semibold break-words text-[#707070] sm:text-2xl" lang="bn">
+              {record.bengaliTitle}
+            </p>
+          )}
         </div>
 
         <audio
-          onDurationChange={(event) => setDuration(event.currentTarget.duration)}
+          onDurationChange={(event) => {
+            const nextDuration = event.currentTarget.duration;
+            setDuration(Number.isFinite(nextDuration) ? nextDuration : 0);
+          }}
           onEnded={() => setIsPlaying(false)}
           onPause={() => setIsPlaying(false)}
-          onPlay={() => setIsPlaying(true)}
+          onPlaying={() => {
+            setHasStarted(true);
+            setIsPlaying(true);
+          }}
           onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)}
           preload="metadata"
           ref={audioRef}
-          src={audioSource}
+          src={record.audioUrl}
         />
 
-        <div className="mt-9 rounded-[1.4rem] bg-[#F0F7F0] p-4 sm:flex sm:items-center sm:gap-5 sm:p-6">
+        <div className="mt-5 rounded-3xl border border-[#DDE5DE] bg-white p-4 shadow-[0_5px_18px_rgba(23,53,32,0.08)] sm:p-6">
           <div className="flex items-center gap-4">
             <button
-              aria-label={isPlaying ? "Pause audio" : "Play audio"}
-              className="grid size-16 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#079A19] to-[#086214] text-white shadow-lg transition hover:scale-[1.03]"
-              onClick={() => void togglePlayback()}
+              aria-label={isPlaying ? "অডিও বিরতি দিন" : "অডিও চালান"}
+              className="grid size-16 shrink-0 place-items-center rounded-full bg-linear-to-br from-[#09A628] to-[#086321] text-white transition hover:brightness-105 sm:size-20"
+              onClick={() => togglePlayback()}
               type="button"
             >
-              {isPlaying ? <Pause fill="currentColor" /> : <Play className="ml-1" fill="currentColor" />}
+              {isPlaying ? <Pause size={29} fill="currentColor" /> : <Play size={29} className="ml-1" fill="currentColor" />}
             </button>
 
-            <div className="min-w-0 flex-1 sm:hidden">
-              <p className="font-extrabold text-[#222]">{formatTime(currentTime)} / {formatTime(duration)}</p>
-              <input
-                aria-label="Audio progress"
-                className="mt-2 w-full accent-[#099B17]"
-                max={duration || 1}
-                min={0}
-                onChange={(event) => {
-                  const next = Number(event.target.value);
-                  setCurrentTime(next);
-                  if (audioRef.current) audioRef.current.currentTime = next;
-                }}
-                step="0.1"
-                type="range"
-                value={currentTime}
-              />
+            <div className="min-w-0">
+              <p className="flex items-center gap-2 font-bold text-[#087C22]" lang="bn" role="status">
+                {isPlaying && <span aria-hidden="true" className="size-2.5 rounded-full bg-[#23840B]" />}
+                {playbackStatus}
+              </p>
+              <p className="mt-1 text-xl font-extrabold text-[#17211D] tabular-nums sm:text-2xl">
+                {currentTimeLabel} / {durationLabel}
+              </p>
             </div>
           </div>
 
-          <div className="mt-4 min-w-0 flex-1 sm:mt-0">
-            <p className="hidden font-extrabold text-[#222] sm:block">{formatTime(currentTime)} / {formatTime(duration)}</p>
+          <div className="relative mt-2">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-1/2 h-2 -translate-y-1/2 rounded-full"
+              style={{ background: `linear-gradient(to right, #23840B ${progress}%, #DCEBD9 ${progress}%)` }}
+            />
             <input
-              aria-label="Audio progress"
-              className="mt-2 hidden w-full accent-[#099B17] sm:block"
+              aria-label="অডিওর অগ্রগতি"
+              aria-valuetext={`${currentTimeLabel} / ${durationLabel}`}
+              className="relative block h-8 w-full cursor-pointer appearance-none rounded-full bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087C22] disabled:cursor-default [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:bg-[#23840B] [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-[#23840B]"
+              disabled={!seekable}
               max={duration || 1}
               min={0}
               onChange={(event) => {
-                const next = Number(event.target.value);
-                setCurrentTime(next);
-                if (audioRef.current) audioRef.current.currentTime = next;
+                const audio = audioRef.current;
+                if (!audio) return;
+                audio.currentTime = event.currentTarget.valueAsNumber;
+                setCurrentTime(audio.currentTime);
               }}
               step="0.1"
               type="range"
-              value={currentTime}
+              value={Math.min(currentTime, duration)}
             />
           </div>
 
-          <div className="mt-4 flex items-center justify-end gap-3 sm:mt-0">
+          <div aria-hidden="true" className="flex justify-between text-sm font-medium text-[#68716D] tabular-nums">
+            <span>{currentTimeLabel}</span>
+            <span>{durationLabel}</span>
+          </div>
+
+          <div className="mt-3 flex items-center justify-between gap-3 border-t border-[#E2E9E2] pt-3">
             <button
-              aria-label="Restart audio"
-              className="grid size-12 place-items-center rounded-full border border-white bg-white text-[#087C22] shadow-sm transition hover:border-[#099B17] hover:bg-[#F3FAF2]"
-              onClick={() => {
-                const audio = audioRef.current;
-                if (!audio) return;
-                audio.currentTime = 0;
-                setCurrentTime(0);
-                void audio.play();
-              }}
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg pr-2 font-bold text-[#087C22] transition hover:bg-[#F3FAF2]"
+              lang="bn"
+              onClick={() => togglePlayback(true)}
               type="button"
             >
-              <RotateCcw size={23} />
+              <RotateCcw aria-hidden="true" size={22} /> আবার শুনুন
             </button>
-            <select
-              aria-label="Playback speed"
-              className="h-12 rounded-full border-0 bg-white px-4 font-extrabold text-[#075D19] shadow-sm outline-none"
-              onChange={(event) => changeSpeed(Number(event.target.value))}
-              value={speed}
-            >
-              {[0.5, 0.75, 1, 1.25, 1.5, 2].map((value) => (
-                <option key={value} value={value}>{value}×</option>
-              ))}
-            </select>
+            <div className="relative shrink-0">
+              <select
+                aria-label="প্লেব্যাকের গতি"
+                className="h-11 cursor-pointer appearance-none rounded-xl border border-[#CCE6CC] bg-[#F3FAF2] pr-9 pl-3 font-bold text-[#075D19]"
+                onChange={(event) => changeSpeed(Number(event.target.value))}
+                value={speed}
+              >
+                {[0.5, 0.75, 1, 1.25, 1.5, 2].map((value) => (
+                  <option key={value} value={value}>{value}×</option>
+                ))}
+              </select>
+              <ChevronDown aria-hidden="true" className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-[#075D19]" size={16} />
+            </div>
           </div>
         </div>
 
         <button
-          className={`mt-5 flex w-full items-center justify-center gap-3 rounded-[1.25rem] border-2 border-[#078119] px-5 py-4 text-lg font-extrabold transition ${showTranscript ? "bg-white text-[#087C22]" : "bg-gradient-to-r from-[#188D12] to-[#087B0C] text-white"}`}
+          aria-controls="audio-transcript"
+          aria-expanded={showTranscript}
+          className={`mt-5 flex min-h-14 w-full items-center justify-center gap-3 border px-4 py-3 text-lg font-bold transition ${showTranscript ? "rounded-full border-[#087C22] bg-[#F3FAF2] text-[#087C22]" : "rounded-2xl border-[#006B3F] bg-[#006B3F] text-white hover:bg-[#075C36]"}`}
+          lang="bn"
           onClick={() => setShowTranscript((current) => !current)}
           type="button"
         >
-          <FileText size={26} /> {showTranscript ? "Transcript লুকান" : "Transcript দেখুন"}
+          <FileText aria-hidden="true" size={24} /> {showTranscript ? "ট্রান্সক্রিপ্ট লুকান" : "ট্রান্সক্রিপ্ট দেখুন"}
         </button>
 
-        {showTranscript && (
-          <div className="mt-6 grid gap-5">
-            <article className="rounded-[1.25rem] border border-[#CBE5CC] bg-[#F6FAF5] p-5 sm:p-6">
-              <h2 className="inline-flex rounded-full bg-[#DFF2DC] px-4 py-2 text-lg font-extrabold text-[#087C22]">Transcript (Italian)</h2>
-              <p className="mt-4 whitespace-pre-line text-lg leading-8 text-[#202020]">{record.transcript}</p>
+        <div hidden={!showTranscript} id="audio-transcript">
+          <div className="mt-3 grid gap-3">
+            <article className="rounded-2xl border border-[#CBE5CC] bg-[#F3F8F2] p-3 sm:p-4">
+              <h2 className="inline-flex rounded-full bg-[#DFF2DC] px-3 py-1 font-bold text-[#087C22]">Transcript (Italian)</h2>
+              <p className="mt-1 text-base leading-relaxed break-words whitespace-pre-line text-[#202020] sm:rounded-xl sm:bg-[#E9F3E8] sm:px-4 sm:py-2" lang="it">{record.transcript}</p>
             </article>
-            <article className="rounded-[1.25rem] border border-[#CBE5CC] bg-[#F6FAF5] p-5 sm:p-6">
-              <h2 className="inline-flex rounded-full bg-[#DFF2DC] px-4 py-2 text-lg font-extrabold text-[#087C22]">Translation (Bengali)</h2>
-              <p className="mt-4 whitespace-pre-line text-lg leading-9 text-[#202020]">{record.translation}</p>
+            <article className="rounded-2xl border border-[#CBE5CC] bg-[#F3F8F2] p-3 sm:p-4">
+              <h2 className="inline-flex rounded-full bg-[#DFF2DC] px-3 py-1 font-bold text-[#087C22]">Translation (Bengali)</h2>
+              <p className="mt-1 text-base leading-relaxed break-words whitespace-pre-line text-[#202020] sm:rounded-xl sm:bg-[#E9F3E8] sm:px-4 sm:py-2" lang="bn">{record.translation}</p>
             </article>
           </div>
-        )}
-
-        <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <DownloadAppButton className="w-full sm:w-auto" size="lg" />
-          <DownloadAppButton className="w-full sm:w-auto" size="lg" store="app-store" />
         </div>
+
+        <div className="mt-5 flex justify-center">
+          <button
+            aria-haspopup="dialog"
+            className="inline-flex min-h-14 w-full max-w-sm items-center justify-center gap-3 rounded-full border border-[#B9DCB4] bg-[#E3F4E0] px-4 py-3 text-lg font-bold text-[#087C22] transition hover:bg-[#D6EFD2]"
+            lang="bn"
+            onClick={() => downloadDialogRef.current?.showModal()}
+            type="button"
+          >
+            <Download aria-hidden="true" size={24} /> অ্যাপ ডাউনলোড
+          </button>
+        </div>
+
+        <dialog
+          aria-describedby="audio-download-description"
+          aria-labelledby="audio-download-title"
+          className="fixed inset-0 m-auto max-h-[calc(100dvh_-_2rem)] w-[calc(100%_-_2rem)] max-w-md overflow-auto rounded-3xl border border-[#DCE7E0] bg-white p-0 text-[#17211D] shadow-xl backdrop:bg-black/45"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) event.currentTarget.close();
+          }}
+          ref={downloadDialogRef}
+        >
+          <div className="relative p-5 pt-12 text-center sm:p-6 sm:pt-12">
+            <button
+              aria-label="বন্ধ করুন"
+              className="absolute top-2 right-2 grid size-10 place-items-center rounded-full text-[#087C22] hover:bg-[#EFF7EE]"
+              lang="bn"
+              onClick={() => downloadDialogRef.current?.close()}
+              type="button"
+            >
+              <X aria-hidden="true" size={22} />
+            </button>
+            <h2 className="text-2xl font-extrabold text-[#063B1D]" id="audio-download-title" lang="bn">অ্যাপ ডাউনলোড করুন</h2>
+            <p className="mt-2 text-[#68716D]" id="audio-download-description" lang="bn">আপনার ডিভাইস অনুযায়ী অ্যাপটি ডাউনলোড করুন।</p>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              <DownloadAppButton className="w-full" />
+              <DownloadAppButton className="w-full" store="app-store" />
+            </div>
+          </div>
+        </dialog>
       </div>
     </section>
   );
