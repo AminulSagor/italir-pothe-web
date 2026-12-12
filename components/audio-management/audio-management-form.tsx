@@ -66,6 +66,7 @@ export function AudioManagementForm({ slug }: AudioManagementFormProps) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [record, setRecord] = useState<ManagedAudio | null>(null);
   const [title, setTitle] = useState("");
+  const [groupName, setGroupName] = useState("");
   const [description, setDescription] = useState("");
   const [transcript, setTranscript] = useState("");
   const [translation, setTranslation] = useState("");
@@ -96,6 +97,7 @@ export function AudioManagementForm({ slug }: AudioManagementFormProps) {
         if (cancelled) return;
         setRecord(found);
         setTitle(found.title);
+        setGroupName(found.groupName ?? "");
         setDescription(found.description ?? "");
         setTranscript(found.transcript ?? "");
         setTranslation(found.translation ?? "");
@@ -155,6 +157,7 @@ export function AudioManagementForm({ slug }: AudioManagementFormProps) {
     try {
       const payload = {
         title: title.trim(),
+        groupName: groupName.trim(),
         lessonLabel: record?.lessonLabel,
         bengaliTitle: record?.bengaliTitle,
         description: description.trim(),
@@ -190,6 +193,17 @@ export function AudioManagementForm({ slug }: AudioManagementFormProps) {
         <section className="rounded-2xl border border-[#CDE0CE] bg-white p-5 shadow-[0_12px_35px_rgba(20,78,29,0.04)] sm:p-7">
           <label className="block font-extrabold text-[#123C1D]">Audio Title <span className="text-red-500">*</span>
             <input className="mt-2 h-12 w-full rounded-xl border border-[#BFC9C0] px-4 font-normal text-black outline-none focus:border-[#078A1A] focus:ring-2 focus:ring-[#078A1A]/10" onChange={(event) => setTitle(event.target.value)} placeholder="Enter audio title" value={title} />
+          </label>
+
+          <label className="mt-5 block font-extrabold text-[#123C1D]">
+            Group Name
+            <input
+              className="mt-2 h-12 w-full rounded-xl border border-[#BFC9C0] px-4 font-normal text-black outline-none focus:border-[#078A1A] focus:ring-2 focus:ring-[#078A1A]/10"
+              maxLength={100}
+              onChange={(event) => setGroupName(event.target.value)}
+              placeholder="Enter group name"
+              value={groupName}
+            />
           </label>
 
           <label className="mt-5 block font-extrabold text-[#123C1D]">Short Description
