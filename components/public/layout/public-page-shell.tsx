@@ -6,9 +6,10 @@ import { PublicToaster } from "@/components/public/shared/public-toaster";
 
 interface PublicPageShellProps {
   children: ReactNode;
+  header?: ReactNode;
 }
 
-export function PublicPageShell({ children }: PublicPageShellProps) {
+export function PublicPageShell({ children, header = <PublicNavbar /> }: PublicPageShellProps) {
   return (
     <div className="min-h-screen bg-white text-[#17211D]">
       <PublicToaster />
@@ -20,7 +21,7 @@ export function PublicPageShell({ children }: PublicPageShellProps) {
         Skip to main content
       </a>
 
-      <PublicNavbar />
+      {header}
 
       <main id="main-content">{children}</main>
 

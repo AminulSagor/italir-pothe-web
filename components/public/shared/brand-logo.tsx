@@ -3,9 +3,10 @@ import Link from "next/link";
 
 interface BrandLogoProps {
   compact?: boolean;
+  showTagline?: boolean;
 }
 
-export function BrandLogo({ compact = false }: BrandLogoProps) {
+export function BrandLogo({ compact = false, showTagline = true }: BrandLogoProps) {
   return (
     <Link
       className="inline-flex items-center gap-3 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A7C58] focus-visible:ring-offset-4"
@@ -26,9 +27,11 @@ export function BrandLogo({ compact = false }: BrandLogoProps) {
           <span className="block text-[1.05rem] font-black tracking-[-0.03em] text-[#17211D]">
             Italir Pothe
           </span>
-          <span className="mt-1 block text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[#65726B]">
-            Learn. Prepare. Grow.
-          </span>
+          {showTagline && (
+            <span className="mt-1 block text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[#65726B]">
+              Learn. Prepare. Grow.
+            </span>
+          )}
         </span>
       )}
     </Link>
