@@ -10,6 +10,7 @@ const ADMIN_ENDPOINT = "/admin/audio-lessons";
 
 export interface AudioListParameters {
   search?: string;
+  groupName?: string;
   status?: "all" | AudioPublicationStatus;
   visibility?: "all" | "public" | "private";
   page?: number;
@@ -18,6 +19,7 @@ export interface AudioListParameters {
 
 export interface SaveAudioPayload {
   title: string;
+  groupName?: string;
   lessonLabel?: string | null;
   bengaliTitle?: string | null;
   description?: string | null;
@@ -35,6 +37,7 @@ const toFormData = (payload: SaveAudioPayload) => {
   formData.append("isPublic", String(payload.isPublic));
 
   const optionalFields = [
+    "groupName",
     "lessonLabel",
     "bengaliTitle",
     "description",
@@ -53,6 +56,7 @@ const toFormData = (payload: SaveAudioPayload) => {
 export const listAudioLessons = (parameters: AudioListParameters) => {
   const query = new URLSearchParams();
   if (parameters.search?.trim()) query.set("search", parameters.search.trim());
+  if (parameters.groupName) query.set("groupName", parameters.groupName);
   if (parameters.status && parameters.status !== "all") query.set("status", parameters.status);
   if (parameters.visibility && parameters.visibility !== "all") query.set("visibility", parameters.visibility);
   query.set("page", String(parameters.page ?? 1));

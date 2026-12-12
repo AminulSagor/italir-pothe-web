@@ -5,6 +5,7 @@ export interface ManagedAudio {
   slug: string;
   lessonLabel: string;
   title: string;
+  groupName?: string | null;
   bengaliTitle: string | null;
   description: string | null;
   transcript: string | null;
@@ -25,6 +26,7 @@ export interface ManagedAudio {
 
 export interface AudioListResponse {
   items: ManagedAudio[];
+  groupNames: string[];
   pagination: {
     page: number;
     limit: number;

@@ -6,6 +6,7 @@ import {
   ChevronRight,
   FileAudio,
   FileText,
+  Folder,
   Headphones,
   MoreVertical,
   Pencil,
@@ -69,6 +70,8 @@ function StatCard({ icon, label, value, percentage }: StatCardProps) {
 export function AudioManagementList() {
   const [records, setRecords] = useState<ManagedAudio[]>([]);
   const [query, setQuery] = useState("");
+  const [groupName, setGroupName] = useState("");
+  const [groupNames, setGroupNames] = useState<string[]>([]);
   const [status, setStatus] = useState<StatusFilter>("all");
   const [visibility, setVisibility] = useState<VisibilityFilter>("all");
   const [selected, setSelected] = useState<Set<string>>(new Set());
@@ -85,8 +88,9 @@ export function AudioManagementList() {
   const loadRecords = useCallback(async () => {
     setIsLoading(true);
     try {
-      const result = await listAudioLessons({ search: query, status, visibility, page, limit: pageSize });
+      const result = await listAudioLessons({ search: query, groupName, status, visibility, page, limit: pageSize });
       setRecords(result.items);
+      setGroupNames(result.groupNames ?? []);
       setTotalItems(result.pagination.totalItems);
       setTotalPages(Math.max(1, result.pagination.totalPages));
       setSummary(result.summary);
@@ -95,7 +99,7 @@ export function AudioManagementList() {
     } finally {
       setIsLoading(false);
     }
-  }, [page, pageSize, query, status, visibility]);
+  }, [groupName, page, pageSize, query, status, visibility]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => void loadRecords(), 250);
@@ -187,11 +191,32 @@ export function AudioManagementList() {
       </section>
 
       <section className="mt-6 overflow-hidden rounded-2xl border border-[#DDEBDD] bg-white shadow-[0_12px_40px_rgba(18,72,25,0.05)]">
-        <div className="grid gap-3 p-4 lg:grid-cols-[1.4fr_0.8fr_0.8fr]">
+        <div className="grid gap-3 p-4 lg:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,0.9fr))]">
           <label className="flex h-12 items-center gap-3 rounded-xl border border-[#CDD7CF] px-4 focus-within:border-[#07931B]">
             <Search size={20} />
             <input className="min-w-0 flex-1 border-0 bg-transparent outline-none" onChange={(event) => { setQuery(event.target.value); setPage(1); setSelected(new Set()); }} placeholder="Search audio by title or keyword..." value={query} />
           </label>
+          <div className="relative min-w-0">
+            <Folder aria-hidden="true" className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-[#07931B]" size={20} />
+            <select
+              aria-label="Filter by group"
+              className="h-12 w-full truncate rounded-xl border border-[#CDD7CF] bg-white pr-3 pl-11 font-semibold outline-none focus:border-[#07931B]"
+              onChange={(event) => {
+                setGroupName(event.target.value);
+                setPage(1);
+                setSelected(new Set());
+              }}
+              value={groupName}
+            >
+              <option value="">All Groups</option>
+              {groupName && !groupNames.includes(groupName) && (
+                <option value={groupName}>{groupName}</option>
+              )}
+              {groupNames.map((name) => (
+                <option key={name} value={name}>{name}</option>
+              ))}
+            </select>
+          </div>
           <select className="h-12 rounded-xl border border-[#CDD7CF] bg-white px-4 font-semibold outline-none focus:border-[#07931B]" onChange={(event) => { setStatus(event.target.value as StatusFilter); setPage(1); setSelected(new Set()); }} value={status}>
             <option value="all">All Status</option>
             <option value="published">Published</option>
@@ -226,7 +251,16 @@ export function AudioManagementList() {
                   <td className="p-3">
                     <div className="flex items-center gap-3">
                       <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#E7F8E5] text-[#07931B]"><Headphones size={20} /></div>
-                      <div><p className="font-extrabold text-[#152018]">{record.title}</p><p className="text-[#4E5751]">{record.bengaliTitle}</p></div>
+                      <div className="min-w-0">
+                        <p className="font-extrabold text-[#152018]">{record.title}</p>
+                        {record.groupName && (
+                          <span className="mt-1 inline-flex max-w-full items-center gap-1.5 rounded-full bg-[#E8F4E8] px-2.5 py-1 text-xs font-medium text-[#123C1D]">
+                            <Folder aria-hidden="true" className="shrink-0" size={14} />
+                            <span className="wrap-anywhere">{record.groupName}</span>
+                          </span>
+                        )}
+                        <p className="text-[#4E5751]">{record.bengaliTitle}</p>
+                      </div>
                     </div>
                   </td>
                   <td className="p-3"><span className="inline-flex items-center gap-2 font-semibold"><Play className="text-[#07931B]" size={18} /> {formatDuration(record.durationSeconds)}</span></td>
