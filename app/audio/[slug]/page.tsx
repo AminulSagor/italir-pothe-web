@@ -23,6 +23,7 @@ export default async function AudioLessonPage({
           </div>
         </header>
       }
+      showFooter={false}
     >
       <PublicAudioPage key={slug} slug={slug} />
     </PublicPageShell>

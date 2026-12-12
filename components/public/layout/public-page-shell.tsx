@@ -7,9 +7,14 @@ import { PublicToaster } from "@/components/public/shared/public-toaster";
 interface PublicPageShellProps {
   children: ReactNode;
   header?: ReactNode;
+  showFooter?: boolean;
 }
 
-export function PublicPageShell({ children, header = <PublicNavbar /> }: PublicPageShellProps) {
+export function PublicPageShell({
+  children,
+  header = <PublicNavbar />,
+  showFooter = true,
+}: PublicPageShellProps) {
   return (
     <div className="min-h-screen bg-white text-[#17211D]">
       <PublicToaster />
@@ -25,7 +30,7 @@ export function PublicPageShell({ children, header = <PublicNavbar /> }: PublicP
 
       <main id="main-content">{children}</main>
 
-      <PublicFooter />
+      {showFooter && <PublicFooter />}
     </div>
   );
 }
