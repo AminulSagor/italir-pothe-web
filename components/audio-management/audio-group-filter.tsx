@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, Eye, Folder, Trash2 } from "lucide-react";
+import { ChevronDown, Folder, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 const hiddenGroupsKey = "audio-management.hidden-filter-groups";
@@ -50,7 +50,7 @@ export function AudioGroupFilter({ groupNames, value, onChange }: AudioGroupFilt
     try {
       window.localStorage.setItem(hiddenGroupsKey, JSON.stringify(names));
     } catch {
-      // Hiding and restoring still work while this page is open.
+      // The dropdown still reflects the removal while this page is open.
     }
   };
 
@@ -60,7 +60,7 @@ export function AudioGroupFilter({ groupNames, value, onChange }: AudioGroupFilt
     trigger.current?.focus();
   };
 
-  const confirmHide = () => {
+  const deleteFromDropdown = () => {
     if (!pendingGroup) return;
     saveHidden([...hidden, pendingGroup]);
     if (value === pendingGroup) onChange("");
@@ -71,7 +71,6 @@ export function AudioGroupFilter({ groupNames, value, onChange }: AudioGroupFilt
 
   const availableGroups = value && !groupNames.includes(value) ? [value, ...groupNames] : groupNames;
   const visibleGroups = availableGroups.filter((name) => !hidden.includes(name));
-  const hiddenGroups = availableGroups.filter((name) => hidden.includes(name));
 
   return (
     <>
@@ -122,13 +121,13 @@ export function AudioGroupFilter({ groupNames, value, onChange }: AudioGroupFilt
                   {name}
                 </button>
                 <button
-                  aria-label={`Hide ${name} from filters`}
+                  aria-label={`Delete ${name} from the dropdown`}
                   className="grid size-9 shrink-0 place-items-center rounded-lg text-[#4E5751] hover:bg-[#E7F8E5]"
                   onClick={() => {
                     setPendingGroup(name);
                     confirmation.current?.showModal();
                   }}
-                  title="Hide from filters"
+                  title="Delete from dropdown"
                   type="button"
                 >
                   <Trash2 aria-hidden="true" size={16} />
@@ -136,49 +135,26 @@ export function AudioGroupFilter({ groupNames, value, onChange }: AudioGroupFilt
               </li>
             ))}
           </ul>
-          {hiddenGroups.length > 0 && (
-            <div className="mt-1 border-t border-[#DDEBDD] pt-1">
-              <p className="px-3 py-1 font-bold text-[#4E5751]">Hidden groups</p>
-              <ul>
-                {hiddenGroups.map((name) => (
-                  <li className="flex items-center gap-2 px-3 py-1" key={name}>
-                    <span className="min-w-0 flex-1 truncate">{name}</span>
-                    <button
-                      aria-label={`Restore ${name} to filters`}
-                      className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 font-semibold text-[#087C22] hover:bg-[#F0F8EF]"
-                      onClick={() => {
-                        saveHidden(hidden.filter((group) => group !== name));
-                        trigger.current?.focus();
-                      }}
-                      type="button"
-                    >
-                      <Eye aria-hidden="true" size={16} /> Restore
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
         </div>
       </div>
 
       <dialog
-        aria-describedby="hide-audio-group-description"
-        aria-labelledby="hide-audio-group-title"
+        aria-describedby="delete-audio-group-description"
+        aria-labelledby="delete-audio-group-title"
         className="fixed inset-0 m-auto w-[calc(100%_-_2rem)] max-w-md rounded-2xl border border-[#CDE0CE] bg-white p-6 text-[#123C1D] shadow-lg backdrop:bg-black/40"
         onClose={() => trigger.current?.focus()}
         ref={confirmation}
       >
-        <h2 className="text-xl font-extrabold wrap-anywhere" id="hide-audio-group-title">Hide “{pendingGroup}” from filters?</h2>
-        <p className="mt-2 text-sm text-[#4E5751]" id="hide-audio-group-description">
-          Existing audio will keep its group. You can restore this filter from Hidden groups in this browser.
+        <h2 className="text-xl font-extrabold wrap-anywhere" id="delete-audio-group-title">Delete “{pendingGroup}” from the dropdown?</h2>
+        <p className="mt-2 text-sm text-[#4E5751]" id="delete-audio-group-description">
+          This applies in this browser. Existing audio will keep its group.
         </p>
         <div className="mt-5 flex flex-wrap justify-end gap-3">
           <button className="rounded-xl border border-[#BDD7BF] px-4 py-2 font-bold" onClick={() => confirmation.current?.close()} type="button">
             Cancel
           </button>
-          <button className="rounded-xl bg-[#087C22] px-4 py-2 font-bold text-white" onClick={confirmHide} type="button">
-            Hide Group
+          <button className="rounded-xl bg-red-700 px-4 py-2 font-bold text-white" onClick={deleteFromDropdown} type="button">
+            Delete
           </button>
         </div>
       </dialog>
