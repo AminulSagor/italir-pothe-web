@@ -17,7 +17,7 @@ import {
   Trash2,
 } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { type FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import toast from "react-hot-toast";
 
@@ -27,6 +27,7 @@ import type {
 } from "@/types/audio-management/audio-management.type";
 import {
   bulkUpdateAudioLessonStatus,
+  createAudioGroup,
   deleteAudioLessons,
   listAudioLessons,
   updateAudioLessonStatus,
@@ -68,10 +69,15 @@ function StatCard({ icon, label, value, percentage }: StatCardProps) {
 }
 
 export function AudioManagementList() {
+  const groupDialogRef = useRef<HTMLDialogElement>(null);
+  const listRequest = useRef(0);
   const [records, setRecords] = useState<ManagedAudio[]>([]);
   const [query, setQuery] = useState("");
   const [groupName, setGroupName] = useState("");
   const [groupNames, setGroupNames] = useState<string[]>([]);
+  const [newGroupName, setNewGroupName] = useState("");
+  const [groupError, setGroupError] = useState("");
+  const [isCreatingGroup, setIsCreatingGroup] = useState(false);
   const [status, setStatus] = useState<StatusFilter>("all");
   const [visibility, setVisibility] = useState<VisibilityFilter>("all");
   const [selected, setSelected] = useState<Set<string>>(new Set());
@@ -86,18 +92,22 @@ export function AudioManagementList() {
   const [isMutating, setIsMutating] = useState(false);
 
   const loadRecords = useCallback(async () => {
+    const request = ++listRequest.current;
     setIsLoading(true);
     try {
       const result = await listAudioLessons({ search: query, groupName, status, visibility, page, limit: pageSize });
+      if (request !== listRequest.current) return;
       setRecords(result.items);
       setGroupNames(result.groupNames ?? []);
       setTotalItems(result.pagination.totalItems);
       setTotalPages(Math.max(1, result.pagination.totalPages));
       setSummary(result.summary);
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Audio list could not be loaded.");
+      if (request === listRequest.current) {
+        toast.error(error instanceof Error ? error.message : "Audio list could not be loaded.");
+      }
     } finally {
-      setIsLoading(false);
+      if (request === listRequest.current) setIsLoading(false);
     }
   }, [groupName, page, pageSize, query, status, visibility]);
 
@@ -105,6 +115,29 @@ export function AudioManagementList() {
     const timer = window.setTimeout(() => void loadRecords(), 250);
     return () => window.clearTimeout(timer);
   }, [loadRecords]);
+
+  const saveGroup = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (isCreatingGroup) return;
+    const name = newGroupName.trim();
+    if (!name) {
+      setGroupError("Enter a group name.");
+      return;
+    }
+
+    setGroupError("");
+    setIsCreatingGroup(true);
+    try {
+      await createAudioGroup(name);
+      await loadRecords();
+      groupDialogRef.current?.close();
+      toast.success("Group created.");
+    } catch (error) {
+      setGroupError(error instanceof Error ? error.message : "Group could not be created.");
+    } finally {
+      setIsCreatingGroup(false);
+    }
+  };
 
   const updateRecord = async (record: ManagedAudio, nextStatus: AudioPublicationStatus, nextPublic?: boolean) => {
     setIsMutating(true);
@@ -178,10 +211,62 @@ export function AudioManagementList() {
           </div>
           <p className="mt-1 text-[#4E5751]">Manage lesson audio, transcripts and translations.</p>
         </div>
-        <Link className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#0BA226] to-[#098016] px-6 font-extrabold text-white shadow-lg transition hover:-translate-y-0.5" href="/admin/audio-management/new">
-          <Plus size={23} /> Add Audio
-        </Link>
+        <div className="flex flex-wrap gap-3">
+          <button
+            aria-haspopup="dialog"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#0BA226] to-[#098016] px-6 font-extrabold text-white shadow-lg transition hover:-translate-y-0.5"
+            onClick={() => {
+              setNewGroupName("");
+              setGroupError("");
+              groupDialogRef.current?.showModal();
+            }}
+            type="button"
+          >
+            <Plus size={23} /> Create Group
+          </button>
+          <Link className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#0BA226] to-[#098016] px-6 font-extrabold text-white shadow-lg transition hover:-translate-y-0.5" href="/admin/audio-management/new">
+            <Plus size={23} /> Add Audio
+          </Link>
+        </div>
       </header>
+
+      <dialog
+        aria-labelledby="create-audio-group-title"
+        className="fixed inset-0 m-auto w-[calc(100%_-_2rem)] max-w-md rounded-2xl border border-[#CDE0CE] bg-white p-6 text-[#123C1D] shadow-lg backdrop:bg-black/40"
+        onCancel={(event) => {
+          if (isCreatingGroup) event.preventDefault();
+        }}
+        ref={groupDialogRef}
+      >
+        <form onSubmit={(event) => void saveGroup(event)}>
+          <h2 className="text-xl font-extrabold" id="create-audio-group-title">Create Group</h2>
+          <label className="mt-4 block font-bold">
+            Group Name
+            <input
+              aria-describedby={groupError ? "create-audio-group-error" : undefined}
+              className="mt-2 h-12 w-full rounded-xl border border-[#BFC9C0] px-4 font-normal outline-none focus:border-[#078A1A]"
+              disabled={isCreatingGroup}
+              maxLength={100}
+              onChange={(event) => {
+                setNewGroupName(event.target.value);
+                setGroupError("");
+              }}
+              placeholder="Enter group name"
+              required
+              value={newGroupName}
+            />
+          </label>
+          {groupError && <p className="mt-2 text-sm text-red-700" id="create-audio-group-error" role="alert">{groupError}</p>}
+          <div className="mt-5 flex flex-wrap justify-end gap-3">
+            <button className="rounded-xl border border-[#BDD7BF] px-4 py-2 font-bold" disabled={isCreatingGroup} onClick={() => groupDialogRef.current?.close()} type="button">
+              Cancel
+            </button>
+            <button className="rounded-xl bg-[#087C22] px-4 py-2 font-bold text-white disabled:opacity-60" disabled={isCreatingGroup} type="submit">
+              {isCreatingGroup ? "Creating…" : "Create Group"}
+            </button>
+          </div>
+        </form>
+      </dialog>
 
       <section className="mt-7 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard icon={<Headphones />} label="Total Audio" value={summary.total} />
