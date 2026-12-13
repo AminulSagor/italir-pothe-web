@@ -222,12 +222,17 @@ export function AudioManagementForm({ slug }: AudioManagementFormProps) {
             >
               <option value="">No Group</option>
               {groupName && !groupNames.includes(groupName) && (
-                <option value={groupName}>{groupName}</option>
+                <option hidden value={groupName}>Keep existing group</option>
               )}
               {groupNames.map((name) => (
                 <option key={name} value={name}>{name}</option>
               ))}
             </select>
+            {groupName && !groupNames.includes(groupName) && (
+              <span className="mt-1 block text-sm font-normal text-[#4E5751]">
+                Current assignment: {groupName}
+              </span>
+            )}
           </label>
 
           <label className="mt-5 block font-extrabold text-[#123C1D]">Short Description

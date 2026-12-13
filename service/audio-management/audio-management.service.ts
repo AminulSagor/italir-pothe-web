@@ -15,6 +15,9 @@ export const listAudioGroupNames = () =>
 export const createAudioGroup = (name: string) =>
   serviceClient.post<{ name: string }>(GROUP_OPTIONS_ENDPOINT, { name });
 
+export const deleteAudioGroup = (name: string) =>
+  serviceClient.deleteWithBody<{ deleted: boolean }>(GROUP_OPTIONS_ENDPOINT, { name });
+
 export interface AudioListParameters {
   search?: string;
   groupName?: string;

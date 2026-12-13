@@ -3,21 +3,21 @@
 import { ChevronDown, Folder, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-const hiddenGroupsKey = "audio-management.hidden-filter-groups";
-
 interface AudioGroupFilterProps {
   groupNames: string[];
   value: string;
   onChange: (name: string) => void;
+  onDelete: (name: string) => Promise<void>;
 }
 
-export function AudioGroupFilter({ groupNames, value, onChange }: AudioGroupFilterProps) {
+export function AudioGroupFilter({ groupNames, value, onChange, onDelete }: AudioGroupFilterProps) {
   const dropdown = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const confirmation = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
-  const [hidden, setHidden] = useState<string[]>([]);
   const [pendingGroup, setPendingGroup] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
 
   useEffect(() => {
     if (!open) return;
@@ -30,47 +30,26 @@ export function AudioGroupFilter({ groupNames, value, onChange }: AudioGroupFilt
     return () => document.removeEventListener("pointerdown", dismissOutside);
   }, [open]);
 
-  const toggle = () => {
-    if (!open) {
-      try {
-        const stored = window.localStorage.getItem(hiddenGroupsKey);
-        if (stored !== null) {
-          const names: unknown = JSON.parse(stored);
-          if (Array.isArray(names)) setHidden(names.filter((name): name is string => typeof name === "string"));
-        }
-      } catch {
-        // Keep the in-memory preference when browser storage is unavailable.
-      }
-    }
-    setOpen(!open);
-  };
-
-  const saveHidden = (names: string[]) => {
-    setHidden(names);
-    try {
-      window.localStorage.setItem(hiddenGroupsKey, JSON.stringify(names));
-    } catch {
-      // The dropdown still reflects the removal while this page is open.
-    }
-  };
-
   const chooseGroup = (name: string) => {
     onChange(name);
     setOpen(false);
     trigger.current?.focus();
   };
 
-  const deleteFromDropdown = () => {
-    if (!pendingGroup) return;
-    saveHidden([...hidden, pendingGroup]);
-    if (value === pendingGroup) onChange("");
-    confirmation.current?.close();
-    setOpen(false);
-    trigger.current?.focus();
+  const confirmDelete = async () => {
+    if (!pendingGroup || isDeleting) return;
+    setIsDeleting(true);
+    setDeleteError("");
+    try {
+      await onDelete(pendingGroup);
+      setOpen(false);
+      confirmation.current?.close();
+    } catch (error) {
+      setDeleteError(error instanceof Error ? error.message : "Group could not be deleted.");
+    } finally {
+      setIsDeleting(false);
+    }
   };
-
-  const availableGroups = value && !groupNames.includes(value) ? [value, ...groupNames] : groupNames;
-  const visibleGroups = availableGroups.filter((name) => !hidden.includes(name));
 
   return (
     <>
@@ -98,7 +77,7 @@ export function AudioGroupFilter({ groupNames, value, onChange }: AudioGroupFilt
           aria-expanded={open}
           aria-label={`Filter by group: ${value || "All Groups"}`}
           className="flex h-12 w-full items-center gap-2 rounded-xl border border-[#CDD7CF] bg-white px-4 text-left font-semibold focus:border-[#07931B]"
-          onClick={toggle}
+          onClick={() => setOpen((current) => !current)}
           ref={trigger}
           type="button"
         >
@@ -115,7 +94,7 @@ export function AudioGroupFilter({ groupNames, value, onChange }: AudioGroupFilt
             All Groups
           </button>
           <ul>
-            {visibleGroups.map((name) => (
+            {groupNames.map((name) => (
               <li className="flex items-center rounded-lg hover:bg-[#F0F8EF]" key={name}>
                 <button aria-pressed={value === name} className="min-w-0 flex-1 truncate rounded-lg px-3 py-2 text-left aria-pressed:bg-[#E7F8E5]" onClick={() => chooseGroup(name)} type="button">
                   {name}
@@ -125,6 +104,7 @@ export function AudioGroupFilter({ groupNames, value, onChange }: AudioGroupFilt
                   className="grid size-9 shrink-0 place-items-center rounded-lg text-[#4E5751] hover:bg-[#E7F8E5]"
                   onClick={() => {
                     setPendingGroup(name);
+                    setDeleteError("");
                     confirmation.current?.showModal();
                   }}
                   title="Delete from dropdown"
@@ -142,19 +122,23 @@ export function AudioGroupFilter({ groupNames, value, onChange }: AudioGroupFilt
         aria-describedby="delete-audio-group-description"
         aria-labelledby="delete-audio-group-title"
         className="fixed inset-0 m-auto w-[calc(100%_-_2rem)] max-w-md rounded-2xl border border-[#CDE0CE] bg-white p-6 text-[#123C1D] shadow-lg backdrop:bg-black/40"
+        onCancel={(event) => {
+          if (isDeleting) event.preventDefault();
+        }}
         onClose={() => trigger.current?.focus()}
         ref={confirmation}
       >
-        <h2 className="text-xl font-extrabold wrap-anywhere" id="delete-audio-group-title">Delete “{pendingGroup}” from the dropdown?</h2>
+        <h2 className="text-xl font-extrabold wrap-anywhere" id="delete-audio-group-title">Delete “{pendingGroup}”?</h2>
         <p className="mt-2 text-sm text-[#4E5751]" id="delete-audio-group-description">
-          This applies in this browser. Existing audio will keep its group.
+          The group will be removed from both dropdowns for everyone. Existing audio will keep its group.
         </p>
+        {deleteError && <p className="mt-2 text-sm text-red-700" role="alert">{deleteError}</p>}
         <div className="mt-5 flex flex-wrap justify-end gap-3">
-          <button className="rounded-xl border border-[#BDD7BF] px-4 py-2 font-bold" onClick={() => confirmation.current?.close()} type="button">
+          <button className="rounded-xl border border-[#BDD7BF] px-4 py-2 font-bold" disabled={isDeleting} onClick={() => confirmation.current?.close()} type="button">
             Cancel
           </button>
-          <button className="rounded-xl bg-red-700 px-4 py-2 font-bold text-white" onClick={deleteFromDropdown} type="button">
-            Delete
+          <button className="rounded-xl bg-red-700 px-4 py-2 font-bold text-white disabled:opacity-60" disabled={isDeleting} onClick={() => void confirmDelete()} type="button">
+            {isDeleting ? "Deleting…" : "Delete"}
           </button>
         </div>
       </dialog>

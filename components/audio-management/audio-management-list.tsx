@@ -29,6 +29,7 @@ import type {
 import {
   bulkUpdateAudioLessonStatus,
   createAudioGroup,
+  deleteAudioGroup,
   deleteAudioLessons,
   listAudioLessons,
   updateAudioLessonStatus,
@@ -116,6 +117,20 @@ export function AudioManagementList() {
     const timer = window.setTimeout(() => void loadRecords(), 250);
     return () => window.clearTimeout(timer);
   }, [loadRecords]);
+
+  const removeGroup = async (name: string) => {
+    await deleteAudioGroup(name);
+    if (name === groupName) {
+      ++listRequest.current;
+      setGroupName("");
+      setPage(1);
+      setSelected(new Set());
+      setGroupNames((names) => names.filter((group) => group !== name));
+    } else {
+      setGroupNames((names) => names.filter((group) => group !== name));
+      await loadRecords();
+    }
+  };
 
   const saveGroup = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -284,6 +299,7 @@ export function AudioManagementList() {
           </label>
           <AudioGroupFilter
             groupNames={groupNames}
+            onDelete={removeGroup}
             onChange={(name) => {
               setGroupName(name);
               setPage(1);
