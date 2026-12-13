@@ -21,6 +21,7 @@ import { type FormEvent, useCallback, useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom";
 import toast from "react-hot-toast";
 
+import { AudioGroupFilter } from "@/components/audio-management/audio-group-filter";
 import type {
   AudioPublicationStatus,
   ManagedAudio,
@@ -275,33 +276,21 @@ export function AudioManagementList() {
         <StatCard icon={<Radio />} label="Public Audio" percentage={percent(summary.public)} value={summary.public} />
       </section>
 
-      <section className="mt-6 overflow-hidden rounded-2xl border border-[#DDEBDD] bg-white shadow-[0_12px_40px_rgba(18,72,25,0.05)]">
+      <section className="mt-6 rounded-2xl border border-[#DDEBDD] bg-white shadow-[0_12px_40px_rgba(18,72,25,0.05)]">
         <div className="grid gap-3 p-4 lg:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,0.9fr))]">
           <label className="flex h-12 items-center gap-3 rounded-xl border border-[#CDD7CF] px-4 focus-within:border-[#07931B]">
             <Search size={20} />
             <input className="min-w-0 flex-1 border-0 bg-transparent outline-none" onChange={(event) => { setQuery(event.target.value); setPage(1); setSelected(new Set()); }} placeholder="Search audio by title or keyword..." value={query} />
           </label>
-          <div className="relative min-w-0">
-            <Folder aria-hidden="true" className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-[#07931B]" size={20} />
-            <select
-              aria-label="Filter by group"
-              className="h-12 w-full truncate rounded-xl border border-[#CDD7CF] bg-white pr-3 pl-11 font-semibold outline-none focus:border-[#07931B]"
-              onChange={(event) => {
-                setGroupName(event.target.value);
-                setPage(1);
-                setSelected(new Set());
-              }}
-              value={groupName}
-            >
-              <option value="">All Groups</option>
-              {groupName && !groupNames.includes(groupName) && (
-                <option value={groupName}>{groupName}</option>
-              )}
-              {groupNames.map((name) => (
-                <option key={name} value={name}>{name}</option>
-              ))}
-            </select>
-          </div>
+          <AudioGroupFilter
+            groupNames={groupNames}
+            onChange={(name) => {
+              setGroupName(name);
+              setPage(1);
+              setSelected(new Set());
+            }}
+            value={groupName}
+          />
           <select className="h-12 rounded-xl border border-[#CDD7CF] bg-white px-4 font-semibold outline-none focus:border-[#07931B]" onChange={(event) => { setStatus(event.target.value as StatusFilter); setPage(1); setSelected(new Set()); }} value={status}>
             <option value="all">All Status</option>
             <option value="published">Published</option>
