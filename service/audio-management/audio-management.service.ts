@@ -7,6 +7,13 @@ import type {
 } from "@/types/audio-management/audio-management.type";
 
 const ADMIN_ENDPOINT = "/admin/audio-lessons";
+const GROUP_OPTIONS_ENDPOINT = `${ADMIN_ENDPOINT}/groups/options`;
+
+export const listAudioGroupNames = () =>
+  serviceClient.get<string[]>(GROUP_OPTIONS_ENDPOINT);
+
+export const createAudioGroup = (name: string) =>
+  serviceClient.post<{ name: string }>(GROUP_OPTIONS_ENDPOINT, { name });
 
 export interface AudioListParameters {
   search?: string;

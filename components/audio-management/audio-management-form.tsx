@@ -24,6 +24,7 @@ import {
   createAudioLesson,
   getAdminAudioLesson,
   getAdminAudioPreviewUrl,
+  listAudioGroupNames,
   updateAudioLesson,
 } from "@/service/audio-management/audio-management.service";
 import type { ManagedAudio } from "@/types/audio-management/audio-management.type";
@@ -67,6 +68,7 @@ export function AudioManagementForm({ slug }: AudioManagementFormProps) {
   const [record, setRecord] = useState<ManagedAudio | null>(null);
   const [title, setTitle] = useState("");
   const [groupName, setGroupName] = useState("");
+  const [groupNames, setGroupNames] = useState<string[]>([]);
   const [description, setDescription] = useState("");
   const [transcript, setTranscript] = useState("");
   const [translation, setTranslation] = useState("");
@@ -79,6 +81,22 @@ export function AudioManagementForm({ slug }: AudioManagementFormProps) {
   const [isReady, setIsReady] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
   const [siteOrigin, setSiteOrigin] = useState(PUBLIC_SITE_CONFIG.siteUrl);
+
+  useEffect(() => {
+    let cancelled = false;
+    void listAudioGroupNames()
+      .then((names) => {
+        if (!cancelled) setGroupNames(names);
+      })
+      .catch((error: unknown) => {
+        if (!cancelled) {
+          toast.error(error instanceof Error ? error.message : "Audio groups could not be loaded.");
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     setSiteOrigin(window.location.origin);
@@ -197,13 +215,19 @@ export function AudioManagementForm({ slug }: AudioManagementFormProps) {
 
           <label className="mt-5 block font-extrabold text-[#123C1D]">
             Group Name
-            <input
+            <select
               className="mt-2 h-12 w-full rounded-xl border border-[#BFC9C0] px-4 font-normal text-black outline-none focus:border-[#078A1A] focus:ring-2 focus:ring-[#078A1A]/10"
-              maxLength={100}
               onChange={(event) => setGroupName(event.target.value)}
-              placeholder="Enter group name"
               value={groupName}
-            />
+            >
+              <option value="">No Group</option>
+              {groupName && !groupNames.includes(groupName) && (
+                <option value={groupName}>{groupName}</option>
+              )}
+              {groupNames.map((name) => (
+                <option key={name} value={name}>{name}</option>
+              ))}
+            </select>
           </label>
 
           <label className="mt-5 block font-extrabold text-[#123C1D]">Short Description
