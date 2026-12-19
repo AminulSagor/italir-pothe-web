@@ -35,6 +35,7 @@ interface CourseProductDraft {
   accessType: CourseAccessType;
   durationDays: string;
   basePlanId: string;
+  offerId: string;
   isActive: boolean;
 }
 
@@ -49,6 +50,7 @@ const createDraft = (
   accessType: product?.accessType || "lifetime",
   durationDays: product?.durationDays ? String(product.durationDays) : "",
   basePlanId: product?.basePlanId || "",
+  offerId: product?.offerId ?? "",
 
   isActive: product?.isActive ?? true,
 });
@@ -74,6 +76,10 @@ export default function CourseStoreProductDialog({
   );
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const isApple = draft.provider === "app_store";
+  const isLegacyAppleProduct =
+    isApple && draft.productId.trim().toLowerCase().startsWith("coupon_");
+  const offerId = isApple ? draft.offerId.trim() || null : null;
 
   useEffect(() => {
     if (!open) {
@@ -111,6 +117,11 @@ export default function CourseStoreProductDialog({
         "Product ID may contain only letters, numbers, dots, underscores and hyphens.",
       );
 
+      return false;
+    }
+
+    if (isLegacyAppleProduct && offerId) {
+      toast.error("Set the Apple Offer ID on the regular course product.");
       return false;
     }
 
@@ -160,7 +171,7 @@ export default function CourseStoreProductDialog({
             draft.provider === "google_play"
               ? draft.basePlanId.trim()
               : null,
-          offerId: null,
+          offerId,
 
           isActive: draft.isActive,
         });
@@ -183,7 +194,7 @@ export default function CourseStoreProductDialog({
             draft.provider === "google_play"
               ? draft.basePlanId.trim()
               : null,
-          offerId: null,
+          offerId,
 
           isActive: draft.isActive,
         });
@@ -257,6 +268,7 @@ export default function CourseStoreProductDialog({
                   ...current,
 
                   provider: event.target.value as CoursePaymentProvider,
+                  offerId: "",
                   basePlanId:
                     event.target.value === "google_play"
                       ? current.basePlanId
@@ -376,6 +388,43 @@ export default function CourseStoreProductDialog({
               </label>
             )}
 
+          {isApple && (
+            <div>
+              {isLegacyAppleProduct && (
+                <p className="text-sm text-[#8A5A00]">
+                  Map Apple offers on the regular product without the coupon_ prefix.
+                </p>
+              )}
+              {(!isLegacyAppleProduct || draft.offerId) && (
+                <label className="block">
+                  <span className="mb-2 block text-xs font-bold uppercase text-[#66736A]">
+                    Apple Offer ID (optional)
+                  </span>
+                  <input
+                    type="text"
+                    value={draft.offerId}
+                    maxLength={255}
+                    disabled={isSubmitting}
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    placeholder="App Store Connect offer reference name"
+                    onChange={(event) => {
+                      const offerId = event.target.value;
+                      setDraft((current) => ({ ...current, offerId }));
+                    }}
+                    className="h-12 w-full rounded-full bg-[#EEF3EC] px-5 text-sm outline-none"
+                  />
+                  <span className="mt-2 block text-xs text-[#66736A]">
+                    Enter the exact offer reference name from App Store Connect
+                    for this {draft.accessType === "lifetime" ? "lifetime" : "time-limited"} course
+                    coupon. Customers enter the redemption code separately.
+                    Clear this field to remove the reference for future orders.
+                  </span>
+                </label>
+              )}
+            </div>
+          )}
+
           <label className="flex items-center justify-between rounded-full bg-[#EEF3EC] px-5 py-4">
             <div>
               <p className="text-sm font-semibold text-[#202420]">
@@ -383,8 +432,9 @@ export default function CourseStoreProductDialog({
               </p>
 
               <p className="mt-1 text-xs text-[#8A948D]">
-                Keep both regular and coupon mappings active when coupon
-                checkout is enabled.
+                {isApple
+                  ? "Keep the regular product active for Apple offer codes."
+                  : "Keep both regular and coupon mappings active when coupon checkout is enabled."}
               </p>
             </div>
 
@@ -418,12 +468,10 @@ export default function CourseStoreProductDialog({
                 </strong>
               </div>
 
-              {draft.accessType === "time_limited" && (
+              {!isApple && draft.accessType === "time_limited" && (
                 <p className="pt-2 text-xs leading-5 text-[#8A948D]">
                   For the discounted mapping, use the same Google product ID
-                  with a <strong>coupon-</strong>-prefixed base plan ID. On
-                  Apple, use a separate <strong>coupon_</strong>-prefixed
-                  product ID with the same duration.
+                  with a <strong>coupon-</strong>-prefixed base plan ID.
                 </p>
               )}
 
@@ -438,8 +486,10 @@ export default function CourseStoreProductDialog({
               </div>
 
               <div className="flex items-center justify-between gap-4">
-                <span>Offer ID</span>
-                <strong>Not applicable</strong>
+                <span>{isApple ? "Apple Offer ID" : "Offer ID"}</span>
+                <strong className="break-all">
+                  {isApple ? offerId || "Not set" : "Not applicable"}
+                </strong>
               </div>
             </div>
           </div>
@@ -469,11 +519,10 @@ export default function CourseStoreProductDialog({
               prefix. Example: coupon-prepaid-3m.
             </li>
             <li>
-              Lifetime and App Store coupon product IDs use the coupon_ prefix.
+              Google Play lifetime coupon product IDs use the coupon_ prefix.
             </li>
             <li>
-              Regular and coupon-prefixed mappings can both stay active for the
-              same provider.
+              Apple offer codes use the regular product ID for both prices.
             </li>
           </ul>
 
