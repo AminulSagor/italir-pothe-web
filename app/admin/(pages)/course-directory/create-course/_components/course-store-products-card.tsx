@@ -281,6 +281,11 @@ export default function CourseStoreProductsCard({
                     <p className="mt-1 text-xs text-[#8A948D]">
                       Product type: {item.productType}
                     </p>
+                    {item.provider === "app_store" && !isCouponMapping(item) && (
+                      <p className="mt-1 break-all text-xs text-[#66736A]">
+                        Apple Offer ID: {item.offerId || "Not set"}
+                      </p>
+                    )}
                     {item.basePlanId && (
                       <p className="mt-1 break-all text-xs text-[#8A948D]">
                         Base plan: {item.basePlanId}
