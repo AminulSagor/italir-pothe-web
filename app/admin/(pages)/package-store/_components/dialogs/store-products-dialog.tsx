@@ -44,6 +44,7 @@ interface ProductDraft {
   productType: StoreProviderProductType;
   basePlanId: string;
   offerId: string;
+  appleCouponOfferId: string;
   isActive: boolean;
 }
 
@@ -68,6 +69,7 @@ const createEmptyDraft = (storePackage: StorePackage): ProductDraft => ({
   productType: getExpectedProductType(storePackage),
   basePlanId: "",
   offerId: "",
+  appleCouponOfferId: "",
   isActive: true,
 });
 
@@ -77,6 +79,7 @@ const createEditDraft = (item: StoreProviderProduct): ProductDraft => ({
   productType: item.productType,
   basePlanId: item.basePlanId || "",
   offerId: item.offerId || "",
+  appleCouponOfferId: item.appleCouponOfferId || "",
   isActive: item.isActive,
 });
 
@@ -155,6 +158,15 @@ export default function StoreProductsDialog({
   }
 
   const expectedProductType = getExpectedProductType(storePackage);
+  const supportsAppleCoupons =
+    (storePackage.billingModel === "one_time" &&
+      ["ai_bundle", "cv_credit"].includes(storePackage.type)) ||
+    (storePackage.type === "streak_freeze" &&
+      storePackage.billingModel === "monthly" &&
+      storePackage.streakProtectionMode === "monthly_unlimited");
+  const showAppleCoupon = supportsAppleCoupons &&
+    draft?.provider === "app_store" &&
+    !draft.productId.trim().toLowerCase().startsWith("coupon_");
 
   const loadItems = async () => {
     const response = await getStoreProviderProducts(storePackage.id);
@@ -284,6 +296,9 @@ export default function StoreProductsDialog({
             : null,
 
         offerId: draft.offerId.trim() || null,
+        appleCouponOfferId: showAppleCoupon
+          ? draft.appleCouponOfferId.trim() || null
+          : undefined,
 
         isActive: draft.isActive,
       };
@@ -305,6 +320,7 @@ export default function StoreProductsDialog({
           basePlanId: payload.basePlanId || undefined,
 
           offerId: payload.offerId || undefined,
+          appleCouponOfferId: payload.appleCouponOfferId || undefined,
 
           isActive: payload.isActive,
         });
@@ -576,6 +592,25 @@ export default function StoreProductsDialog({
                   />
                 </label>
 
+                {showAppleCoupon && (
+                  <label className="space-y-2 sm:col-span-2">
+                    <span className="text-xs font-semibold">Apple Offer ID for package coupon (optional)</span>
+                    <input
+                      value={draft.appleCouponOfferId}
+                      maxLength={255}
+                      disabled={isSubmitting}
+                      placeholder="Offer code reference name in App Store Connect"
+                      onChange={(event) => updateDraft("appleCouponOfferId", event.target.value)}
+                      className="h-12 w-full rounded-full bg-[#EEF2EC] px-5 text-sm outline-none"
+                    />
+                    <span className="block text-xs text-[#4F5B52]">
+                      Enable the package coupon and match its code and discount in App Store Connect.
+                      Enter the offer identifier here, separate from promotional offers.
+                      Clear this field to disable new iOS coupon checkouts.
+                    </span>
+                  </label>
+                )}
+
                 <label className="flex items-center justify-between rounded-full bg-[#EEF2EC] px-5 py-4 sm:col-span-2">
                   <span className="text-sm font-semibold text-[#202420]">
                     Active Mapping
@@ -617,8 +652,8 @@ export default function StoreProductsDialog({
                     meaning.
                   </li>
                   <li>
-                    Consumable coupon products use a separate coupon_ product
-                    ID. Apple subscription coupons use the regular product ID
+                    Apple package codes use the regular product and the package coupon field. Other consumable coupon products use a separate coupon_ product
+                    ID. Apple promotional subscriptions use the regular product ID
                     plus its promotional offer ID.
                   </li>
                   <li>
@@ -703,6 +738,9 @@ export default function StoreProductsDialog({
                           <span>Base plan: {item.basePlanId || "—"}</span>
 
                           <span>Offer: {item.offerId || "—"}</span>
+                          {item.appleCouponOfferId && (
+                            <span>Apple package coupon: {item.appleCouponOfferId}</span>
+                          )}
                         </div>
                       </div>
 

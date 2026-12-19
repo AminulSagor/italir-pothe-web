@@ -55,6 +55,7 @@ export interface StoreProviderProduct {
   productType: StoreProviderProductType;
   basePlanId: string | null;
   offerId: string | null;
+  appleCouponOfferId?: string | null;
   isActive: boolean;
 }
 
@@ -68,6 +69,7 @@ export interface CreateStoreProviderProductPayload {
   productType: StoreProviderProductType;
   basePlanId?: string;
   offerId?: string;
+  appleCouponOfferId?: string;
   isActive?: boolean;
 }
 
@@ -76,6 +78,7 @@ export interface UpdateStoreProviderProductPayload {
   productType?: StoreProviderProductType;
   basePlanId?: string | null;
   offerId?: string | null;
+  appleCouponOfferId?: string | null;
   isActive?: boolean;
 }
 
