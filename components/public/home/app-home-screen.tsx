@@ -1,5 +1,4 @@
 import {
-  ArrowRight,
   BadgeCheck,
   Bell,
   BriefcaseBusiness,
@@ -105,8 +104,8 @@ export function AppHomeScreen({ className = "" }: { className?: string }) {
             <Compass size={18} />
           </span>
           <span className="flex-1 text-[13px] font-bold">Play &amp; Learn</span>
-          <span className="grid size-7 place-items-center rounded-full bg-white">
-            <ArrowRight size={15} />
+          <span className="rounded-full bg-white px-3 py-1.5 text-[11px] font-bold">
+            Coming soon
           </span>
         </div>
 
