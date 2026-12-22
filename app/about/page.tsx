@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 
 const founders = [
   { name: "Fahid Hasan", role: "Founder", initials: "FH" },
-  { name: "Shakil Ahmed", role: "Co-founder", initials: "SA" },
+  { name: "Shakil Ahammed", role: "Co-founder", initials: "SA" },
 ] as const;
 
 const beliefs = [
