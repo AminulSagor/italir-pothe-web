@@ -89,7 +89,6 @@ export default function AboutPage() {
     <PublicPageShell>
       <div lang="bn">
         <PageHero
-          description="বাংলাভাষীদের জন্য ইতালিয়ান শেখার একটা সহজ, গোছানো পথ। প্রথম শব্দ থেকে CILS A2 আর কাজের জায়গা পর্যন্ত।"
           eyebrow="About Italir Pothe"
           title="One path, one destination"
         />

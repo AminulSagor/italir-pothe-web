@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 interface PageHeroProps {
   eyebrow: string;
   title: string;
-  description: string;
+  description?: string;
   actions?: ReactNode;
 }
 
@@ -23,9 +23,11 @@ export function PageHero({
           <h1 className="mt-4 max-w-4xl text-4xl font-extrabold leading-[1.25] tracking-[-0.01em] text-[#12240A] sm:text-5xl lg:text-6xl">
             {title}
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-[#55634D] sm:text-xl">
-            {description}
-          </p>
+          {description && (
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-[#55634D] sm:text-xl">
+              {description}
+            </p>
+          )}
           {actions && (
             <div className="mt-8 flex flex-wrap gap-3">{actions}</div>
           )}
