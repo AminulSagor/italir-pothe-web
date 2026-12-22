@@ -1,181 +1,212 @@
 import type { Metadata } from "next";
 import {
-  ArrowUpRight,
-  BookOpenText,
-  Compass,
-  GraduationCap,
-  HeartHandshake,
-  UsersRound,
+  ArrowRight,
+  BookOpen,
+  BriefcaseBusiness,
+  FileUser,
+  Languages,
+  MonitorPlay,
+  Repeat2,
+  Scale,
+  Smartphone,
+  Sprout,
 } from "lucide-react";
+import Link from "next/link";
 
 import { PublicPageShell } from "@/components/public/layout/public-page-shell";
 import { DownloadAppButton } from "@/components/public/shared/download-app-button";
 import { PageHero } from "@/components/public/shared/page-hero";
-import { PUBLIC_SITE_CONFIG } from "@/constant/public-site.constant";
 import { YouTubeIcon } from "@/components/public/shared/youtube-icon";
+import { PUBLIC_SITE_CONFIG } from "@/constant/public-site.constant";
+
+const description =
+  "Italir Pothe বাংলাভাষীদের জন্য ইতালিয়ান শেখার প্ল্যাটফর্ম। আমরা কীসে বিশ্বাস করি আর কীভাবে শেখাই, জেনে নিন।";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/about" },
   title: "About",
-  description:
-    "Learn about Italir Pothe and its practical approach to Italian language and career learning.",
+  description,
+  alternates: { canonical: "/about" },
+  openGraph: { title: "About Italir Pothe", description, url: "/about" },
 };
 
-const values = [
+const beliefs = [
   {
-    title: "Practical learning",
-    description: "বাস্তব জীবনে কাজে লাগে এমন ভাষা ও দক্ষতা শেখা।",
-    icon: Compass,
+    title: "অনুশীলন সবচেয়ে বেশি",
+    text: "পড়ার চেয়ে বলা, শোনা আর লেখায় বেশি সময় দিলে ভাষা মুখে আসে।",
+    icon: Repeat2,
   },
   {
-    title: "Clear guidance",
-    description: "কঠিন বিষয় ধাপে ধাপে সহজ করে শেখা।",
-    icon: BookOpenText,
+    title: "গ্রামার যতটুকু দরকার",
+    text: "অল্প নিয়ম শিখুন, তারপর সেই নিয়ম দিয়ে অনেক বাক্য বানান।",
+    icon: Scale,
   },
   {
-    title: "Measurable progress",
-    description: "অনুশীলন ও পরীক্ষা দিয়ে নিজের অগ্রগতি দেখা।",
-    icon: GraduationCap,
+    title: "শুধু মুখস্থ নয়",
+    text: "শব্দ বা বাক্য মুখস্থ করলেই হয় না। বাক্য কীভাবে তৈরি হয়, সেটা বুঝলে নিজের কথা নিজেই বলা যায়।",
+    icon: Sprout,
   },
   {
-    title: "Learner support",
-    description: "সহজ, উৎসাহ দেয় এবং কাজে লাগে এমনভাবে শেখা।",
-    icon: HeartHandshake,
+    title: "বাংলায় বুঝুন, ইতালিয়ানে বলুন",
+    text: "নিয়ম বুঝবেন মায়ের ভাষায়, অনুশীলন করবেন ইতালিয়ানে।",
+    icon: Languages,
+  },
+  {
+    title: "যা কাজে লাগে, তা আগে",
+    text: "দোকান, ডাক্তার, অফিস আর কাজের জায়গার কথা আগে শিখুন।",
+    icon: BriefcaseBusiness,
   },
 ] as const;
 
-const communityLinks = [
+const offers = [
   {
-    title: "YouTube Channel",
-    description: "ইতালিয়ান লেসন, শেখার পরামর্শ ও দরকারি ভিডিও দেখুন।",
-    href: PUBLIC_SITE_CONFIG.youtubeUrl,
-    linkLabel: "Visit YouTube Channel",
-    icon: YouTubeIcon,
+    title: "মোবাইল অ্যাপ",
+    text: "১০টি পেশার ৯,০০০-এর বেশি বাক্য, ফ্রি।",
+    icon: Smartphone,
+    href: "/app",
   },
   {
-    title: "Join our learning community",
-    description:
-      "অন্য শিক্ষার্থীদের সঙ্গে যুক্ত হন, প্রশ্ন করুন এবং সাহায্য পান।",
-    href: PUBLIC_SITE_CONFIG.facebookGroupUrl,
-    linkLabel: "Join Facebook Group",
-    icon: UsersRound,
+    title: "কোর্স",
+    text: "ভিডিও ক্লাস, কুইজ আর CILS সিমুলেশন।",
+    icon: MonitorPlay,
+    href: "/courses",
+  },
+  {
+    title: "বই",
+    text: "ইতালিয়ান ভাষা সহজ পাঠ, শূন্য থেকে CILS A2।",
+    icon: BookOpen,
+    href: "/books",
+  },
+  {
+    title: "Europass CV গাইড",
+    text: "ইতালির চাকরির CV, ধাপে ধাপে।",
+    icon: FileUser,
+    href: "/blog/europass-cv-italy-bangla",
   },
 ] as const;
 
 export default function AboutPage() {
   return (
     <PublicPageShell>
-      <PageHero
-        description="বাংলাভাষীদের জন্য ইতালিয়ান শেখা সহজ, ব্যবহারিক এবং জীবন ও কাজের সঙ্গে যুক্ত করতেই Italir Pothe।"
-        eyebrow="About Italir Pothe"
-        title="A clearer path to language confidence"
-      />
+      <div lang="bn">
+        <PageHero
+          description="বাংলাভাষীদের জন্য ইতালিয়ান শেখার একটা সহজ, গোছানো পথ। প্রথম শব্দ থেকে CILS A2 আর কাজের জায়গা পর্যন্ত।"
+          eyebrow="About Italir Pothe"
+          title="One path, one destination"
+        />
 
-      <section className="bg-white py-20 sm:py-24">
-        <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
-          <div>
-            <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#276302]">
-              Our purpose
-            </p>
-
-            <h2 className="mt-3 text-3xl font-black tracking-[-0.045em] text-[#12240A] sm:text-4xl">
-              Help learners move from understanding to confident action
+        <section className="bg-white py-16 sm:py-24">
+          <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:px-8">
+            <h2 className="text-3xl font-bold leading-[1.35] text-[#12240A] sm:text-4xl">
+              আমরা কেন শুরু করেছি
             </h2>
-
-            <p className="mt-5 text-lg leading-8 text-[#55634D]" lang="bn">
-              ইতালিয়ান কোর্স, প্রতিদিনের ভাষার অনুশীলন, কাজের প্রস্তুতি, CV
-              তৈরি, লাইভ ওয়েবিনার ও পরীক্ষা, সব Italir Pothe-তে একসঙ্গে।
-            </p>
-
-            <p className="mt-4 leading-8 text-[#55634D]" lang="bn">
-              অ্যাপের পাশাপাশি আছে ছাপা বই, যাতে নিয়মিত পড়া আরও সহজ হয়।
-            </p>
-
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <DownloadAppButton size="lg" />
-              <DownloadAppButton store="app-store" size="lg" />
+            <div className="space-y-5 text-lg leading-[1.85] text-[#34422C] sm:text-xl sm:leading-[1.8]">
+              <p>
+                ইতালিতে ভাষা জানলে অনেক কিছু সহজ হয়: কাজ, ডাক্তার, অফিস আর
+                নতুন বন্ধু। কিন্তু বেশির ভাগ বই আর অ্যাপে বাংলায় ব্যাখ্যা থাকে
+                না।
+              </p>
+              <p>
+                তাই Italir Pothe। এখানে সবকিছু বাংলায় বোঝানো, ধাপে ধাপে সাজানো,
+                আর প্রতিদিনের জীবনে কাজে লাগে এমনভাবে তৈরি।
+              </p>
             </div>
           </div>
+        </section>
 
-          <div className="grid gap-5 sm:grid-cols-2">
-            {values.map(({ title, description, icon: Icon }) => (
-              <article
-                key={title}
-                className="rounded-[1.75rem] border border-[#E4E8E1] bg-[#FFFFFF] p-6"
-              >
-                <span className="grid size-12 place-items-center rounded-2xl bg-[#E9ECE6] text-[#276302]">
-                  <Icon aria-hidden="true" size={23} />
-                </span>
-
-                <h3 className="mt-5 text-xl font-black tracking-[-0.03em] text-[#12240A]">
-                  {title}
-                </h3>
-
-                <p className="mt-3 leading-7 text-[#55634D]" lang="bn">
-                  {description}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-[#F3F5F1] py-20 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#276302]">
-              Our community
-            </p>
-
-            <h2 className="mt-3 text-3xl font-black tracking-[-0.045em] text-[#12240A] sm:text-4xl">
-              Learn together and stay connected
+        <section className="bg-[#12240A] py-16 text-white sm:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 className="text-3xl font-bold leading-[1.35] sm:text-4xl">
+              আমরা কীসে বিশ্বাস করি
             </h2>
-
-            <p className="mt-5 text-lg leading-8 text-[#55634D]" lang="bn">
-              নতুন খবরের জন্য আমাদের পেজ ফলো করুন, আর অন্য শিক্ষার্থীদের সঙ্গে
-              যুক্ত হতে Facebook গ্রুপে যোগ দিন।
-            </p>
-          </div>
-
-          <div className="mx-auto mt-10 grid max-w-5xl gap-5 md:grid-cols-2">
-            {communityLinks.map(
-              ({ title, description, href, linkLabel, icon: Icon }) => (
-                <article
-                  key={title}
-                  className="group rounded-[1.75rem] border border-[#E4E8E1] bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
-                >
-                  <span className="grid size-12 place-items-center rounded-2xl bg-[#E9ECE6] text-[#276302]">
-                    <Icon aria-hidden="true" size={23} />
-                  </span>
-
-                  <h3 className="mt-5 text-xl font-black tracking-[-0.03em] text-[#12240A]">
+            <ol className="mt-10 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+              {beliefs.map(({ title, text, icon: Icon }) => (
+                <li className="border-t border-white/20 pt-6" key={title}>
+                  <Icon
+                    aria-hidden="true"
+                    className="text-[#F8C84A]"
+                    size={30}
+                  />
+                  <h3 className="mt-4 text-xl font-bold leading-[1.45] sm:text-2xl">
                     {title}
                   </h3>
-
-                  <p className="mt-3 leading-7 text-[#55634D]" lang="bn">
-                    {description}
+                  <p className="mt-2 text-lg leading-[1.75] text-white/80">
+                    {text}
                   </p>
-
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-6 inline-flex items-center gap-2 font-bold text-[#276302] underline-offset-4 transition hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#276302] focus-visible:ring-offset-4"
-                  >
-                    {linkLabel}
-
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                      size={18}
-                    />
-                  </a>
-                </article>
-              ),
-            )}
+                </li>
+              ))}
+              <li className="flex border-t border-white/20 pt-6">
+                <Link
+                  className="group inline-flex items-center gap-2 self-start text-lg font-bold !text-[#F8C84A] underline-offset-4 hover:underline"
+                  href="/blog/best-platform-learn-italian-bangladeshi"
+                >
+                  কীভাবে শেখার পথ বাছবেন, পড়ুন
+                  <ArrowRight aria-hidden="true" size={20} />
+                </Link>
+              </li>
+            </ol>
           </div>
-        </div>
-      </section>
+        </section>
+
+        <section className="bg-white py-16 sm:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 className="text-3xl font-bold leading-[1.35] text-[#12240A] sm:text-4xl">
+              আপনার জন্য যা আছে
+            </h2>
+            <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {offers.map(({ title, text, icon: Icon, href }) => (
+                <li key={title}>
+                  <Link
+                    className="group flex h-full flex-col rounded-[1.75rem] border border-[#E4E8E1] bg-white p-6 transition hover:bg-[#F3F5F1] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#276302]/40"
+                    href={href}
+                  >
+                    <Icon
+                      aria-hidden="true"
+                      className="text-[#276302]"
+                      size={30}
+                    />
+                    <span className="mt-5 text-xl font-bold text-[#12240A]">
+                      {title}
+                    </span>
+                    <span className="mt-2 flex-1 text-lg leading-[1.7] text-[#55634D]">
+                      {text}
+                    </span>
+                    <ArrowRight
+                      aria-hidden="true"
+                      className="mt-5 text-[#276302] transition group-hover:translate-x-1"
+                      size={22}
+                    />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-12 flex flex-col gap-7 rounded-[1.75rem] bg-[#1C4A04] p-7 text-white sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+              <div>
+                <h2 className="text-2xl font-bold leading-[1.4] sm:text-3xl">
+                  আজ থেকেই শুরু করুন, ফ্রিতে
+                </h2>
+                <p className="mt-2 text-lg leading-8 text-white/85">
+                  অ্যাপ ডাউনলোড করুন, অথবা YouTube-এ A0 থেকে A1 ফ্রি কোর্স
+                  দেখুন।
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <DownloadAppButton size="lg" />
+                <DownloadAppButton size="lg" store="app-store" />
+                <a
+                  className="inline-flex h-14 items-center gap-2.5 rounded-xl bg-white px-5 text-lg font-bold !text-[#12240A] transition hover:bg-[#F3F5F1] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/50"
+                  href={PUBLIC_SITE_CONFIG.youtubeCourseUrl}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <YouTubeIcon className="size-6 text-[#E11D1D]" />
+                  ফ্রি কোর্স
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
     </PublicPageShell>
   );
 }

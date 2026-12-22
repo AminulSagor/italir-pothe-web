@@ -13,6 +13,9 @@ export const PUBLIC_SITE_CONFIG = {
   whatsappNumber: "+39 351 006 6920",
   whatsappUrl: "https://wa.me/393510066920",
   youtubeUrl: "https://www.youtube.com/@italirpothe",
+  /** The free A0 to A1 course. */
+  youtubeCourseUrl:
+    "https://www.youtube.com/playlist?list=PLCguzgILAqsy2GQr74fD-Hh4w8esKA-GX",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://italirpothe.com",
   googlePlayUrl:
     "https://play.google.com/store/apps/details?id=com.shafacode.italir_pothe&pcampaignid=web_share",
@@ -28,6 +31,7 @@ export const PUBLIC_NAVIGATION: PublicNavigationItem[] = [
   { label: "Books", href: "/books" },
   { label: "Webinars", href: "/webinars" },
   { label: "Blog", href: "/blog" },
+  { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 

@@ -1,11 +1,21 @@
+import { JOB_POSTS } from "@/constant/blog/job-posts";
 import { LANGUAGE_POSTS } from "@/constant/blog/language-posts";
+import { PRACTICE_POSTS } from "@/constant/blog/practice-posts";
+import { VISA_POSTS } from "@/constant/blog/visa-posts";
 import { WORK_POSTS } from "@/constant/blog/work-posts";
 import type { BlogCategory, BlogPost } from "@/types/blog/blog.type";
 
-export const BLOG_POSTS: BlogPost[] = [...WORK_POSTS, ...LANGUAGE_POSTS];
+export const BLOG_POSTS: BlogPost[] = [
+  ...WORK_POSTS,
+  ...VISA_POSTS,
+  ...JOB_POSTS,
+  ...LANGUAGE_POSTS,
+  ...PRACTICE_POSTS,
+];
 
 export const BLOG_CATEGORIES: Record<BlogCategory, string> = {
-  work: "ইতালি যাওয়া ও কাজ",
+  visa: "ভিসা ও ইতালি যাওয়া",
+  work: "চাকরি ও ইতালির জীবন",
   language: "ভাষা ও পরীক্ষা",
 };
 

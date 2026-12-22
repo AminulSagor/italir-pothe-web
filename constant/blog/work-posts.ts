@@ -35,7 +35,7 @@ export const WORK_POSTS: BlogPost[] = [
     seoTitle: "ইতালি কাজের ভিসা ও স্পন্সর ভিসা ২০২৭: আবেদনের নিয়ম",
     description:
       "ইতালি স্পন্সর ভিসা ২০২৭-এর কোটা, ক্লিক ডে-র তারিখ, কে আবেদন করেন আর বাংলাদেশ থেকে আপনার কাজ কী, সহজ বাংলায়।",
-    category: "work",
+    category: "visa",
     icon: "visa",
     coverText: "Decreto Flussi",
     intro:
@@ -141,7 +141,7 @@ export const WORK_POSTS: BlogPost[] = [
     seoTitle: "ইতালি যেতে কত টাকা লাগে: কাজের ভিসার আসল খরচ",
     description:
       "ইতালি কাজের ভিসায় সরকারি ফি কত, ইতালি গিয়ে আর কী খরচ আছে, আর দালালের ফাঁদ চেনার উপায়, সহজ বাংলায়।",
-    category: "work",
+    category: "visa",
     icon: "coins",
     coverText: "Quanto costa?",
     intro:
@@ -340,7 +340,7 @@ export const WORK_POSTS: BlogPost[] = [
     seoTitle: "Nulla Osta চেক: ইতালির নুল্লা ওস্তা আসল কি না বোঝার উপায়",
     description:
       "Nulla Osta কী, মেয়াদ কত দিন, আসল না নকল কীভাবে যাচাই করবেন আর এরপর ভিসার জন্য কী করতে হয়, সহজ বাংলায়।",
-    category: "work",
+    category: "visa",
     icon: "document",
     coverText: "Nulla Osta",
     intro:

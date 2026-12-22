@@ -57,7 +57,7 @@ const OFFERS: Record<Offer, OfferContent> = {
   },
   pdf: {
     title: "ফ্রি ইতালিয়ান শেখার PDF",
-    text: "একদম শুরু থেকে, সহজ বাংলায়। পেতে চাইলে WhatsApp-এ যোগাযোগ করুন। আমাদের YouTube চ্যানেলে A0 থেকে A1 ফ্রি কোর্সও আছে।",
+    text: "A0 থেকে A1, সহজ বাংলায়। পেতে চাইলে WhatsApp-এ যোগাযোগ করুন। এই PDF ধরেই আমাদের YouTube চ্যানেলে পুরো ফ্রি কোর্স আছে।",
     icon: FileDown,
     tone: "bg-[#F8C84A]",
     link: {
@@ -107,7 +107,7 @@ function OfferAction({ offer, onDark }: { offer: Offer; onDark: boolean }) {
       </a>
       <a
         className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-base font-bold !text-[#12240A] transition hover:bg-[#F3F5F1] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#276302]/40"
-        href={PUBLIC_SITE_CONFIG.youtubeUrl}
+        href={PUBLIC_SITE_CONFIG.youtubeCourseUrl}
         rel="noopener noreferrer"
         target="_blank"
       >

@@ -36,7 +36,7 @@ export function PublicNavbar() {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-1 lg:flex"
+          className="hidden items-center gap-1 xl:flex"
         >
           {PUBLIC_NAVIGATION.map((item) => {
             const active = isActivePath(pathname, item.href);
@@ -58,7 +58,7 @@ export function PublicNavbar() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="hidden items-center gap-2 xl:flex">
           <DownloadAppButton />
           <DownloadAppButton store="app-store" />
         </div>
@@ -68,7 +68,7 @@ export function PublicNavbar() {
           aria-label={
             isMenuOpen ? "Close navigation menu" : "Open navigation menu"
           }
-          className="grid size-11 place-items-center rounded-full border border-[#E4E8E1] bg-white text-[#12240A] transition hover:bg-[#F3F5F1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#276302] lg:hidden"
+          className="grid size-11 place-items-center rounded-full border border-[#E4E8E1] bg-white text-[#12240A] transition hover:bg-[#F3F5F1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#276302] xl:hidden"
           onClick={() => setIsMenuOpen((current) => !current)}
           type="button"
         >
@@ -81,7 +81,7 @@ export function PublicNavbar() {
       </div>
 
       {isMenuOpen && (
-        <div className="fixed inset-x-0 bottom-0 top-[76px] z-50 overflow-y-auto border-t border-[#E4E8E1] bg-white px-4 py-6 lg:hidden">
+        <div className="fixed inset-x-0 bottom-0 top-[76px] z-50 overflow-y-auto border-t border-[#E4E8E1] bg-white px-4 py-6 xl:hidden">
           <nav
             aria-label="Mobile navigation"
             className="mx-auto flex max-w-2xl flex-col gap-2"

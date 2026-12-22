@@ -7,19 +7,30 @@ export type BlogBlock =
   | { type: "note"; title: string; text: string }
   | { type: "promo"; offer: BlogOffer };
 
-export type BlogCategory = "work" | "language";
+export type BlogCategory = "visa" | "work" | "language";
 
 export type BlogIcon =
   | "alphabet"
   | "book"
   | "calendar"
   | "coins"
+  | "compass"
   | "cv"
   | "document"
   | "exam"
+  | "family"
+  | "interview"
   | "job"
+  | "letter"
+  | "licence"
+  | "numbers"
+  | "payslip"
   | "permit"
   | "phrases"
+  | "restaurant"
+  | "season"
+  | "student"
+  | "verbs"
   | "visa";
 
 /** What the reader is offered inside or at the end of a post. */
