@@ -1,6 +1,7 @@
 import {
   Check,
   Factory,
+  Mic,
   Play,
   Sparkles,
   Star,
@@ -128,6 +129,22 @@ export function ListeningVisual() {
             style={{ height: `${height}%` }}
           />
         ))}
+      </span>
+    </div>
+  );
+}
+
+export function SpeakingVisual() {
+  return (
+    <div className="flex items-end gap-3">
+      <span className="grid size-14 shrink-0 place-items-center rounded-full bg-[var(--tone)] text-white">
+        <Mic className="size-6" />
+      </span>
+      <span
+        className="mb-6 rounded-2xl rounded-bl-sm bg-white px-4 py-2.5 text-base font-bold shadow-[0_6px_18px_rgba(18,36,10,0.10)]"
+        lang="it"
+      >
+        Mi chiamo Rafi.
       </span>
     </div>
   );

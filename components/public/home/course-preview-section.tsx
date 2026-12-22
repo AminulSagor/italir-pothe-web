@@ -1,107 +1,156 @@
-import { BookOpen, Headphones, Mic, type LucideIcon } from "lucide-react";
+import { Check, X } from "lucide-react";
+import type { ComponentType, CSSProperties } from "react";
+
+import {
+  CourseVisual,
+  ListeningVisual,
+  SpeakingVisual,
+} from "@/components/public/home/feature-visuals";
+
+/** Everything a course can have. Each course shows the full list. */
+const parts = [
+  "ভিডিও ক্লাস",
+  "থিওরি",
+  "ভোকাবুলারি",
+  "কুইজ",
+  "CILS A2 সিমুলেশন",
+  "CEFR লেভেল টেস্ট",
+] as const;
+
+type Part = (typeof parts)[number];
 
 interface Course {
   title: string;
   description: string;
-  icon: LucideIcon;
-  /** Colour of the icon square. */
-  color: string;
+  visual: ComponentType;
   tag: "PRO" | "FREE";
-  /** What comes with the course, shown in small under it. */
-  extras?: string[];
+  included: readonly Part[];
 }
 
 const courses: Course[] = [
   {
     title: "ইতালিয়ান ভাষা সহজ পাঠ",
-    description: "A0 থেকে A2 পর্যন্ত আমাদের পূর্ণাঙ্গ কোর্স।",
-    icon: BookOpen,
-    color: "bg-[#276302]",
+    description: "A0 থেকে A2, পূর্ণাঙ্গ কোর্স",
+    visual: CourseVisual,
     tag: "PRO",
-    extras: [
-      "থিওরি",
-      "ভোকাবুলারি",
-      "প্র্যাকটিস হাব",
-      "কুইজ",
-      "CILS A2 সিমুলেশন",
-      "CEFR লেভেল টেস্ট",
-    ],
+    included: parts,
   },
   {
     title: "Listening A1–A2",
-    description: "ইতালিয়ান শোনা ও বোঝার কোর্স।",
-    icon: Headphones,
-    color: "bg-[#9D1F63]",
+    description: "ইতালিয়ান শোনা ও বোঝা",
+    visual: ListeningVisual,
     tag: "FREE",
+    included: ["ভিডিও ক্লাস", "থিওরি", "ভোকাবুলারি", "কুইজ"],
   },
   {
     title: "Speaking CILS A2",
-    description: "CILS A2 পরীক্ষার জন্য ইতালিয়ান বলার কোর্স।",
-    icon: Mic,
-    color: "bg-[#0B4A86]",
+    description: "পরীক্ষার জন্য ইতালিয়ান বলা",
+    visual: SpeakingVisual,
     tag: "FREE",
+    included: ["ভিডিও ক্লাস", "থিওরি", "ভোকাবুলারি"],
   },
 ];
 
-const tagColors = {
-  PRO: "bg-[#5B3AB0]",
-  FREE: "bg-[#276302]",
+/** The pro card is dark and the free cards are white; the rest is the same. */
+const cardStyles = {
+  PRO: {
+    card: "bg-[#12240A] text-white",
+    muted: "text-white/70",
+    tag: "bg-white text-[#12240A]",
+    line: "border-white/15",
+    check: "bg-white text-[#12240A]",
+  },
+  FREE: {
+    card: "bg-white text-[#12240A]",
+    muted: "text-[#55634D]",
+    tag: "bg-[#276302] text-white",
+    line: "border-[#E4E8E1]",
+    check: "bg-[#276302] text-white",
+  },
 };
 
 export function CoursePreviewSection() {
   return (
-    <section className="bg-white py-14 text-[#12240A] sm:py-20" lang="bn">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-bold leading-[1.35] sm:text-5xl sm:leading-[1.25]">
+    <section className="bg-[#F3F5F1] pb-16 text-[#12240A] sm:pb-24" lang="bn">
+      <div className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 sm:pt-20 lg:px-8">
+        <h2 className="text-4xl font-bold leading-[1.3] sm:text-6xl sm:leading-[1.2]">
           মোবাইল অ্যাপের রেকর্ডেড কোর্স
         </h2>
-        <p className="mt-2 text-lg leading-8 text-[#55634D]">
+        <p className="mt-3 text-lg leading-8 text-[#55634D] sm:text-xl">
           Italir Pothe অ্যাপে এখন যে কোর্সগুলো আছে।
         </p>
 
-        <ul className="mt-8 grid gap-4">
+        <ul className="mt-10 grid gap-5 lg:grid-cols-3">
           {courses.map(
-            ({ title, description, icon: Icon, color, tag, extras }) => (
-              <li className="rounded-3xl bg-[#F3F5F1] p-4 sm:p-6" key={title}>
-                <div className="flex items-center gap-4 sm:gap-6">
-                  <span
-                    className={`grid size-12 shrink-0 place-items-center rounded-2xl text-white sm:size-16 ${color}`}
+            ({ title, description, visual: Visual, tag, included }) => {
+              const style = cardStyles[tag];
+
+              return (
+                <li
+                  className={`rounded-[1.75rem] p-2.5 ${style.card}`}
+                  key={title}
+                  style={{ "--tone": "#276302" } as CSSProperties}
+                >
+                  <div
+                    aria-hidden="true"
+                    className="grid h-40 place-items-center overflow-hidden rounded-[1.3rem] bg-[#EAF0E7] px-3 text-[#12240A] sm:h-44"
                   >
-                    <Icon
-                      aria-hidden="true"
-                      className="size-6 sm:size-8"
-                      strokeWidth={1.8}
-                    />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-lg font-bold leading-snug sm:text-2xl">
+                    <Visual />
+                  </div>
+
+                  <div className="p-4 pt-6 sm:p-5 sm:pt-6">
+                    <span
+                      className={`inline-block rounded-full px-5 py-1 text-base font-extrabold tracking-wide ${style.tag}`}
+                      lang="en"
+                    >
+                      {tag}
+                    </span>
+                    <h3 className="mt-4 text-2xl font-bold leading-snug sm:text-[1.7rem]">
                       {title}
                     </h3>
-                    <p className="mt-0.5 leading-6 text-[#55634D] sm:text-lg sm:leading-7">
+                    <p className={`mt-1 text-lg leading-7 ${style.muted}`}>
                       {description}
                     </p>
+
+                    <ul className="mt-5">
+                      {parts.map((part) => {
+                        const has = included.includes(part);
+
+                        return (
+                          <li
+                            className={`flex items-center gap-3 border-t py-3 text-lg font-medium ${style.line}`}
+                            key={part}
+                          >
+                            <span
+                              aria-hidden="true"
+                              className={`grid size-6 shrink-0 place-items-center rounded-full ${
+                                has
+                                  ? style.check
+                                  : "bg-[#E9ECE6] text-[#6B7566]"
+                              }`}
+                            >
+                              {has ? (
+                                <Check size={15} strokeWidth={3} />
+                              ) : (
+                                <X size={14} strokeWidth={3} />
+                              )}
+                            </span>
+                            {has ? (
+                              part
+                            ) : (
+                              <>
+                                <s className="text-[#6B7566]">{part}</s>
+                                <span className="sr-only">নেই</span>
+                              </>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
                   </div>
-                  <span
-                    className={`w-[4.5rem] shrink-0 rounded-full py-1.5 text-center text-sm font-extrabold tracking-wide text-white sm:w-24 sm:text-lg ${tagColors[tag]}`}
-                    lang="en"
-                  >
-                    {tag}
-                  </span>
-                </div>
-                {extras && (
-                  <ul className="mt-4 flex flex-wrap gap-2 sm:ml-[5.5rem]">
-                    {extras.map((extra) => (
-                      <li
-                        className="rounded-full bg-white px-3.5 py-1 text-[15px] font-medium text-[#34422C]"
-                        key={extra}
-                      >
-                        {extra}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ),
+                </li>
+              );
+            },
           )}
         </ul>
       </div>

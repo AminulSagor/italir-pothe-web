@@ -2,9 +2,9 @@ import { ArrowRight, Check } from "lucide-react";
 import Link from "next/link";
 
 const included = [
+  "ভিডিও ক্লাস",
   "থিওরি",
   "ভোকাবুলারি",
-  "প্র্যাকটিস হাব",
   "কুইজ",
   "CILS A2 সিমুলেশন",
   "CEFR লেভেল টেস্ট",
