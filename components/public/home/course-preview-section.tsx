@@ -29,7 +29,7 @@ export function CoursePreviewSection() {
             title="Courses built for real progress"
           />
           <Link
-            className="inline-flex w-fit items-center gap-2 text-sm font-black text-[#087448] underline-offset-4 hover:underline"
+            className="inline-flex w-fit items-center gap-2 text-sm font-black text-[#276302] underline-offset-4 hover:underline"
             href="/courses"
           >
             See all course details
@@ -46,13 +46,13 @@ export function CoursePreviewSection() {
                 className="rounded-[1.75rem] border border-[#E0E8E3] bg-white p-6 shadow-[0_12px_35px_rgba(22,60,39,0.06)]"
                 key={course.title}
               >
-                <span className="grid size-12 place-items-center rounded-2xl bg-[#17211D] text-white">
+                <span className="grid size-12 place-items-center rounded-2xl bg-[#12240A] text-white">
                   <Icon aria-hidden="true" size={23} />
                 </span>
-                <p className="mt-6 text-xs font-extrabold uppercase tracking-[0.15em] text-[#0A7C58]">
+                <p className="mt-6 text-xs font-extrabold uppercase tracking-[0.15em] text-[#276302]">
                   {course.level}
                 </p>
-                <h3 className="mt-2 text-xl font-black tracking-[-0.03em] text-[#17211D]">
+                <h3 className="mt-2 text-xl font-black tracking-[-0.03em] text-[#12240A]">
                   {course.title}
                 </h3>
                 <p className="mt-3 text-sm leading-7 text-[#647168]">

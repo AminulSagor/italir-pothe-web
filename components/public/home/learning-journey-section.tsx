@@ -32,7 +32,7 @@ const journey = [
 
 export function LearningJourneySection() {
   return (
-    <section className="bg-[#F3F8F4] py-20 sm:py-24">
+    <section className="bg-[#F3F5F1] py-20 sm:py-24">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
         <div>
           <SectionHeading
@@ -43,7 +43,7 @@ export function LearningJourneySection() {
 
           <Link
             href="/courses"
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#067647] to-[#0A8F65] px-6 py-3 text-sm font-bold !text-white shadow-[0_10px_24px_rgba(6,118,71,0.22)] transition-all hover:-translate-y-0.5 hover:from-[#055F3A] hover:to-[#087A56] hover:shadow-[0_14px_30px_rgba(6,118,71,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399] focus-visible:ring-offset-2"
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#276302] to-[#3A7F0D] px-6 py-3 text-sm font-bold !text-white shadow-[0_10px_24px_rgba(39,99,2,0.22)] transition-all hover:-translate-y-0.5 hover:from-[#1C4A04] hover:to-[#2F6A0A] hover:shadow-[0_14px_30px_rgba(39,99,2,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#84FA42] focus-visible:ring-offset-2"
           >
             View learning programs
             <ArrowRight aria-hidden="true" size={17} />
@@ -61,10 +61,10 @@ export function LearningJourneySection() {
               </span>
               <CheckCircle2
                 aria-hidden="true"
-                className="text-[#0A7C58]"
+                className="text-[#276302]"
                 size={26}
               />
-              <h3 className="relative mt-8 text-xl font-black tracking-[-0.03em] text-[#17211D]">
+              <h3 className="relative mt-8 text-xl font-black tracking-[-0.03em] text-[#12240A]">
                 {item.title}
               </h3>
               <p className="relative mt-3 leading-7 text-[#627067]">

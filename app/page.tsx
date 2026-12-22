@@ -1,14 +1,31 @@
 import type { Metadata } from "next";
+import { Plus_Jakarta_Sans } from "next/font/google";
+import type { CSSProperties } from "react";
 
 import { BookSection } from "@/components/public/home/book-section";
+import { CareerTracksSection } from "@/components/public/home/career-tracks-section";
 import { CertificateSection } from "@/components/public/home/certificate-section";
 import { CoursePreviewSection } from "@/components/public/home/course-preview-section";
-import { FeatureSection } from "@/components/public/home/feature-section";
+import { DailyPracticeSection } from "@/components/public/home/daily-practice-section";
 import { FinalCtaSection } from "@/components/public/home/final-cta-section";
+import { FreeSection } from "@/components/public/home/free-section";
 import { HeroSection } from "@/components/public/home/hero-section";
 import { LearningJourneySection } from "@/components/public/home/learning-journey-section";
 import { WebinarSection } from "@/components/public/home/webinar-section";
 import { PublicPageShell } from "@/components/public/layout/public-page-shell";
+
+// The mobile app's typeface, used on the home page only.
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const homeTheme = {
+  fontFamily:
+    "var(--font-jakarta), var(--font-noto-sans-bengali), sans-serif",
+  "--eyebrow-color": "#276302",
+} as CSSProperties;
 
 export const metadata: Metadata = {
   title: "Learn Italian with Bangla-Friendly Guidance",
@@ -18,15 +35,19 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <PublicPageShell>
-      <HeroSection />
-      <FeatureSection />
-      <LearningJourneySection />
-      <CoursePreviewSection />
-      <BookSection />
-      <CertificateSection />
-      <WebinarSection />
-      <FinalCtaSection />
-    </PublicPageShell>
+    <div className={jakarta.variable} style={homeTheme}>
+      <PublicPageShell>
+        <HeroSection />
+        <FreeSection />
+        <CareerTracksSection />
+        <DailyPracticeSection />
+        <CoursePreviewSection />
+        <LearningJourneySection />
+        <BookSection />
+        <CertificateSection />
+        <WebinarSection />
+        <FinalCtaSection />
+      </PublicPageShell>
+    </div>
   );
 }

@@ -29,7 +29,7 @@ export function BrandLogo({ compact = false, showTagline = true }: BrandLogoProp
           </span>
           {showTagline && (
             <span className="mt-1 block text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[#65726B]">
-              Learn. Prepare. Grow.
+              One path, one destination
             </span>
           )}
         </span>

@@ -10,9 +10,9 @@ export function WebinarSection() {
   return (
     <section className="bg-white py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-10 rounded-[2.25rem] bg-gradient-to-br from-[#006B3F] to-[#064E3B] px-6 py-10 text-white shadow-[0_24px_70px_rgba(0,82,49,0.20)] sm:px-10 sm:py-12 lg:grid-cols-[1fr_0.8fr] lg:px-14">
+        <div className="grid items-center gap-10 rounded-[2.25rem] bg-gradient-to-br from-[#276302] to-[#1C4A04] px-6 py-10 text-white shadow-[0_24px_70px_rgba(0,82,49,0.20)] sm:px-10 sm:py-12 lg:grid-cols-[1fr_0.8fr] lg:px-14">
           <div>
-            <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#9BE7BA]">
+            <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#84FA42]">
               Live learning
             </p>
 
@@ -27,7 +27,7 @@ export function WebinarSection() {
 
             <Link
               href="/webinars"
-              className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white bg-white px-6 font-black !text-[#064E3B] shadow-sm transition hover:bg-[#E4F7EB] hover:!text-[#064E3B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#064E3B]"
+              className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white bg-white px-6 font-black !text-[#1C4A04] shadow-sm transition hover:bg-[#E6EFDD] hover:!text-[#1C4A04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1C4A04]"
             >
               Explore Webinars
               <ArrowRight aria-hidden="true" size={18} />
@@ -44,7 +44,7 @@ export function WebinarSection() {
                 className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur"
                 key={label}
               >
-                <span className="grid size-11 place-items-center rounded-2xl bg-white text-[#006B3F]">
+                <span className="grid size-11 place-items-center rounded-2xl bg-white text-[#276302]">
                   <Icon aria-hidden="true" size={21} />
                 </span>
                 <span className="font-bold">{label}</span>

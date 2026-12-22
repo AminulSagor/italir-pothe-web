@@ -50,7 +50,7 @@ export default function BooksPage() {
             </div>
 
             <h2 className="mt-5 text-balance text-4xl font-black leading-[1.12] tracking-[-0.05em] text-[#17211D] sm:text-5xl">
-              ইতালিয়ান ভাষা সহজে পাঠ
+              ইতালিয়ান ভাষা সহজ পাঠ
             </h2>
 
             <p className="mt-3 text-xl font-bold text-[#3C4A42]">
