@@ -1,4 +1,4 @@
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Anek_Bangla, Plus_Jakarta_Sans } from "next/font/google";
 import type { CSSProperties, ReactNode } from "react";
 
 import { PublicFooter } from "@/components/public/layout/public-footer";
@@ -13,8 +13,15 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+// Bangla text on the public pages.
+const anekBangla = Anek_Bangla({
+  variable: "--font-anek-bangla",
+  subsets: ["bengali"],
+  display: "swap",
+});
+
 const publicTheme = {
-  fontFamily: "var(--font-jakarta), var(--font-noto-sans-bengali), sans-serif",
+  fontFamily: "var(--font-jakarta), var(--font-anek-bangla), sans-serif",
   "--eyebrow-color": "#276302",
 } as CSSProperties;
 
@@ -31,7 +38,7 @@ export function PublicPageShell({
 }: PublicPageShellProps) {
   return (
     <div
-      className={`${jakarta.variable} min-h-screen bg-white text-[#12240A]`}
+      className={`${jakarta.variable} ${anekBangla.variable} min-h-screen bg-white text-[#12240A]`}
       style={publicTheme}
     >
       <PublicToaster />

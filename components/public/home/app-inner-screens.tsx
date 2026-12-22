@@ -13,7 +13,10 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { CourseChapters } from "@/components/public/home/course-screens";
+import {
+  CourseChapters,
+  CourseLesson,
+} from "@/components/public/home/course-screens";
 
 /** Order in which the phone opens its screens. Each one takes 5 seconds. */
 export const APP_SCENES = {
@@ -21,12 +24,27 @@ export const APP_SCENES = {
   survival: 1,
   career: 2,
   course: 3,
+  lesson: 4,
 } as const;
 
 export type AppScene = keyof typeof APP_SCENES;
 
 export function sceneDelay(scene: AppScene) {
   return { animationDelay: `${APP_SCENES[scene] * 5}s` };
+}
+
+/** The finger tap shown on a tile just before its screen opens. */
+export function Tap({ scene }: { scene?: AppScene }) {
+  if (!scene) return null;
+
+  return (
+    <span className="absolute inset-0 grid place-items-center">
+      <span
+        className="app-scene-finger size-11 rounded-full border-2 border-white bg-[#12240A]/45 shadow-lg"
+        style={sceneDelay(scene)}
+      />
+    </span>
+  );
 }
 
 interface InnerScreenProps {
@@ -39,7 +57,7 @@ interface InnerScreenProps {
 function InnerScreen({ scene, title, subtitle, children }: InnerScreenProps) {
   return (
     <div
-      className="app-scene-screen absolute inset-0 bg-[#FAFAFA] px-4 pt-6"
+      className={`${scene === "course" ? "app-scene-screen-long" : "app-scene-screen"} absolute inset-0 bg-[#FAFAFA] px-4 pt-6`}
       style={sceneDelay(scene)}
     >
       <div className="flex items-center gap-3">
@@ -230,7 +248,17 @@ export function AppInnerScreens() {
             <span className="block h-full w-[30%] rounded-full bg-white" />
           </span>
         </div>
-        <CourseChapters />
+        <CourseChapters tap={<Tap scene="lesson" />} />
+      </InnerScreen>
+
+      <InnerScreen
+        scene="lesson"
+        subtitle="ইতালিয়ান ভাষা সহজ পাঠ"
+        title="অধ্যায় ১"
+      >
+        <div className="-mx-4">
+          <CourseLesson />
+        </div>
       </InnerScreen>
     </>
   );

@@ -19,6 +19,7 @@ import {
 import {
   AppInnerScreens,
   sceneDelay,
+  Tap,
   type AppScene,
 } from "@/components/public/home/app-inner-screens";
 
@@ -31,20 +32,6 @@ interface TileProps {
   tileColor: string;
   /** Screen that opens when this tile is tapped in the animation. */
   scene?: AppScene;
-}
-
-/** The finger tap shown on a tile just before its screen opens. */
-function Tap({ scene }: { scene?: AppScene }) {
-  if (!scene) return null;
-
-  return (
-    <span className="absolute inset-0 grid place-items-center">
-      <span
-        className="app-scene-finger size-11 rounded-full border-2 border-white bg-[#12240A]/45 shadow-lg"
-        style={sceneDelay(scene)}
-      />
-    </span>
-  );
 }
 
 function SmallTile({

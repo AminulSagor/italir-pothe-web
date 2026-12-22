@@ -32,7 +32,7 @@ export default function CoursesPage() {
 
       <section className="bg-[#F3F5F1] py-20 sm:py-24">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-black tracking-[-0.045em] text-[#12240A] sm:text-4xl">
+          <h2 className="text-3xl font-bold leading-[1.35] text-[#12240A] sm:text-4xl">
             আজই অ্যাপে শেখা শুরু করুন
           </h2>
           <p

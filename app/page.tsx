@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { AppFeaturesSection } from "@/components/public/home/app-features-section";
 import { BookSection } from "@/components/public/home/book-section";
 import { CareerTracksSection } from "@/components/public/home/career-tracks-section";
-import { ContactStrip } from "@/components/public/home/contact-strip";
 import { CvBuilderSection } from "@/components/public/home/cv-builder-section";
 import { DailyPracticeSection } from "@/components/public/home/daily-practice-section";
 import { FinalCtaSection } from "@/components/public/home/final-cta-section";
@@ -23,7 +22,6 @@ export default function HomePage() {
       <HeroSection />
       <AppFeaturesSection />
       <CvBuilderSection />
-      <ContactStrip />
       <CareerTracksSection />
       <ProCourseSection />
       <BookSection />

@@ -1,91 +1,97 @@
 import { Check } from "lucide-react";
 
 const features = [
-  "Europass ফরম্যাটে নিজের CV বানাতে পারবেন",
-  "ATS-সহ, তাই কোম্পানির কম্পিউটার সহজে পড়তে পারে",
-  "৭টি ডিজাইন থেকে পছন্দেরটা বেছে নিতে পারবেন",
-  "Professional আর Standard, দুই ধরনের CV বানাতে পারবেন",
-  "Professional CV-তে GitHub, ওয়েবসাইটের মতো লিংক যোগ করতে পারবেন",
-  "ড্রাফট রেখে পরে শেষ করতে পারবেন, PDF-ও নামাতে পারবেন",
+  "Europass ফরম্যাট",
+  "ATS-সহ",
+  "Professional আর Standard, দুটোই আছে",
 ];
 
 export function CvBuilderSection() {
   return (
     <section className="bg-white py-16 text-[#12240A] sm:py-20">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8">
-        <div>
-          <p className="mb-4 flex items-center gap-3 text-lg font-bold text-[#276302]">
-            CV Builder
-            <span
-              className="rounded-full bg-[#276302] px-4 py-1 text-base font-extrabold text-white"
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-12 rounded-[2rem] bg-[#EDF3FA] p-6 pt-9 sm:p-12 lg:grid-cols-[1.1fr_0.9fr] lg:px-16">
+          <div>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+              <h2 className="text-[2.75rem] font-extrabold leading-none tracking-[-0.03em] text-[#12305A] sm:text-7xl">
+                CV Builder
+              </h2>
+              <span
+                className="rounded-full bg-[#276302] px-7 py-2 text-2xl font-bold text-white sm:text-3xl"
+                lang="bn"
+              >
+                ফ্রি
+              </span>
+            </div>
+            <p
+              className="mt-6 text-balance text-3xl font-bold leading-[1.35] sm:text-[2.5rem] sm:leading-[1.3]"
               lang="bn"
             >
-              ফ্রি
-            </span>
-          </p>
-          <h2
-            className="text-3xl font-extrabold leading-[1.35] sm:text-[2.75rem] sm:leading-[1.3]"
-            lang="bn"
-          >
-            নিজের Europass CV নিজেই বানান
-          </h2>
-          <p
-            className="mt-4 max-w-xl text-lg leading-8 text-[#55634D]"
-            lang="bn"
-          >
-            অ্যাপে ডিজাইন বেছে নিন, নিজের তথ্য দিন, আর মালিকের কাছে পাঠানোর মতো
-            CV তৈরি করুন।
-          </p>
-          <ul className="mt-7 grid gap-3 text-lg font-semibold" lang="bn">
-            {features.map((feature) => (
-              <li className="flex items-start gap-3" key={feature}>
-                <Check
-                  aria-hidden="true"
-                  className="mt-1 shrink-0 text-[#276302]"
-                  size={22}
-                />
-                {feature}
-              </li>
-            ))}
-          </ul>
-        </div>
+              নিজের Europass CV নিজেই তৈরি করুন
+            </p>
+            <ul
+              className="mt-8 grid gap-5 text-xl font-semibold sm:text-2xl"
+              lang="bn"
+            >
+              {features.map((feature) => (
+                <li className="flex items-center gap-4" key={feature}>
+                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#276302] text-white">
+                    <Check aria-hidden="true" size={19} strokeWidth={3} />
+                  </span>
+                  {feature}
+                </li>
+              ))}
+            </ul>
+          </div>
 
-        <CvIllustration />
+          <CvIllustration />
+        </div>
       </div>
     </section>
   );
 }
 
-const sections = [
+const INK = "#12305A";
+
+const sideBlocks = [
   {
-    title: "PROFILO",
-    top: 146,
-    lines: [
-      "Aiuto cuoco con 3 anni di esperienza,",
-      "preciso e abituato al lavoro di squadra.",
-    ],
+    title: "CONTATTI",
+    top: 172,
+    lines: ["Bologna, Italia", "rafi@example.com"],
   },
   {
-    title: "ESPERIENZA",
-    top: 212,
+    title: "LINGUE",
+    top: 248,
+    lines: ["Bengalese", "Italiano A2", "Inglese B1"],
+  },
+  { title: "PATENTE", top: 340, lines: ["Categoria B"] },
+];
+
+const mainBlocks = [
+  {
+    title: "Profilo",
+    top: 116,
+    lines: ["Aiuto cuoco preciso, abituato", "al lavoro di squadra."],
+  },
+  {
+    title: "Esperienza",
+    top: 194,
     lines: [
-      "Aiuto cuoco, ristorante a Bologna",
       "2023 – oggi",
-      "Lavapiatti, pizzeria a Bologna",
+      "Aiuto cuoco, Bologna",
+      "2021 – 2023",
+      "Lavapiatti, Bologna",
     ],
   },
   {
-    title: "FORMAZIONE",
-    top: 294,
-    lines: ["Corso di italiano, livello A2", "Diploma di scuola superiore"],
+    title: "Formazione",
+    top: 308,
+    lines: ["Corso di italiano A2", "Diploma di scuola superiore"],
   },
   {
-    title: "COMPETENZE",
-    top: 360,
-    lines: [
-      "Italiano A2 · Inglese B1 · Bengalese",
-      "Igiene alimentare (HACCP)",
-    ],
+    title: "Competenze",
+    top: 386,
+    lines: ["Igiene alimentare (HACCP)", "Preparazione dei piatti"],
   },
 ];
 
@@ -93,56 +99,63 @@ const sections = [
 function CvIllustration() {
   return (
     <svg
-      aria-label="Example of a CV made in the app, with an invented name"
-      className="mx-auto w-full max-w-[380px]"
+      aria-label="Example of a Europass CV made in the app, with an invented name"
+      className="mx-auto w-full max-w-[400px] rounded-xl bg-white shadow-[0_24px_60px_rgba(18,48,90,0.18)]"
       fontFamily="inherit"
       role="img"
-      viewBox="0 0 340 452"
+      viewBox="0 0 360 460"
     >
-      <rect fill="#DDE1D9" height="420" rx="14" width="300" x="34" y="26" />
-      <rect
-        fill="#fff"
-        height="420"
-        rx="14"
-        stroke="#DDE1D9"
-        width="300"
-        x="14"
-        y="8"
-      />
-      <path
-        d="M14 22a14 14 0 0 1 14-14h272a14 14 0 0 1 14 14v92H14Z"
-        fill="#0B4A86"
-      />
-      <circle cx="266" cy="61" fill="#fff" r="32" />
-      <circle cx="266" cy="52" fill="#0B4A86" r="11" />
-      <path d="M246 80a20 16 0 0 1 40 0Z" fill="#0B4A86" />
-      <g fill="#fff">
-        <text fontSize="21" fontWeight="800" x="34" y="47">
-          Rafi Ahmed
-        </text>
-        <text fontSize="12" fontWeight="600" x="34" y="66">
-          Aiuto cuoco
-        </text>
-        <text fontSize="10" opacity=".85" x="34" y="86">
-          Bologna, Italia
-        </text>
-        <text fontSize="10" opacity=".85" x="34" y="100">
-          rafi@example.com
-        </text>
-      </g>
-      {sections.map(({ title, top, lines }) => (
+      <rect fill="#F4F7FB" height="460" width="132" />
+      <circle cx="66" cy="78" fill="#D9E4F1" r="38" />
+      <circle cx="66" cy="68" fill={INK} r="13" />
+      <path d="M42 101a24 19 0 0 1 48 0Z" fill={INK} />
+
+      {sideBlocks.map(({ title, top, lines }) => (
         <g key={title}>
-          <text fill="#0B4A86" fontSize="12" fontWeight="800" x="34" y={top}>
+          <text
+            fill={INK}
+            fontSize="9.5"
+            fontWeight="800"
+            letterSpacing="1"
+            x="18"
+            y={top}
+          >
             {title}
           </text>
-          <path d={`M34 ${top + 7}H294`} stroke="#C9D9E8" />
           {lines.map((line, index) => (
             <text
-              fill="#34422C"
+              fill="#3D4A5C"
+              fontSize="10.5"
+              key={line}
+              x="18"
+              y={top + 19 + index * 17}
+            >
+              {line}
+            </text>
+          ))}
+        </g>
+      ))}
+
+      <text fill={INK} fontSize="24" fontWeight="800" x="154" y="58">
+        Rafi Ahmed
+      </text>
+      <text fill="#3D4A5C" fontSize="13" fontWeight="600" x="154" y="79">
+        Aiuto cuoco
+      </text>
+
+      {mainBlocks.map(({ title, top, lines }) => (
+        <g key={title}>
+          <text fill={INK} fontSize="13" fontWeight="800" x="154" y={top}>
+            {title}
+          </text>
+          <path d={`M154 ${top + 8}H340`} stroke="#D9E4F1" strokeWidth="1.5" />
+          {lines.map((line, index) => (
+            <text
+              fill="#3D4A5C"
               fontSize="11.5"
               key={line}
-              x="34"
-              y={top + 24 + index * 16}
+              x="154"
+              y={top + 26 + index * 17}
             >
               {line}
             </text>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Sparkles } from "lucide-react";
 
+import { BookAvailability } from "@/components/public/home/book-availability";
 import { BookCover } from "@/components/public/home/book-cover";
 import { BOOK_FEATURES } from "@/components/public/home/book-features";
 import { BookPreview } from "@/components/public/home/book-preview";
@@ -50,6 +51,7 @@ export default function BooksPage() {
               একদম শুরু থেকে CILS A2 পর্যন্ত, এক বইয়েই, সহজ বাংলায়। নিজে নিজে
               পড়ার জন্য ধাপে ধাপে সাজানো।
             </p>
+            <BookAvailability className="mt-6 rounded-2xl bg-[#E9ECE6] px-5 py-4 text-[#1C4A04]" />
 
             <h3
               className="mt-8 text-2xl font-extrabold text-[#12240A]"

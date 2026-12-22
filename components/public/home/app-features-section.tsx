@@ -1,116 +1,116 @@
+import type { ComponentType, CSSProperties } from "react";
+
 import {
-  BookA,
-  BookOpen,
-  BriefcaseBusiness,
-  FileUser,
-  Gauge,
-  GraduationCap,
-  Headphones,
-  LifeBuoy,
-  Route,
-  type LucideIcon,
-} from "lucide-react";
-import type { CSSProperties } from "react";
+  CareerVisual,
+  CourseVisual,
+  CvVisual,
+  ExamVisual,
+  LevelVisual,
+  ListeningVisual,
+  PlayVisual,
+  SurvivalVisual,
+  VerbsVisual,
+} from "@/components/public/home/feature-visuals";
 
 type Label = "ফ্রি" | "প্রো" | "শীঘ্রই আসছে";
 
 interface AppFeature {
   title: string;
   description: string;
-  icon: LucideIcon;
+  visual: ComponentType;
   label: Label;
-  /** Colour of the icon and of the highlight around the card. */
+  /** Colour of the picture and of the highlight around the card. */
   tone: string;
 }
 
 const features: AppFeature[] = [
   {
+    title: "ইতালিয়ান ভাষা সহজ পাঠ",
+    description: "A0 থেকে A2 পর্যন্ত আমাদের পূর্ণাঙ্গ কোর্স।",
+    visual: CourseVisual,
+    tone: "#276302",
+    label: "প্রো",
+  },
+  {
     title: "CV Builder",
-    description: "নিজের Europass CV নিজেই বানান, ৭টি ডিজাইন থেকে।",
-    icon: FileUser,
-    tone: "#0E6BA8",
+    description: "নিজের Europass CV নিজেই তৈরি করুন।",
+    visual: CvVisual,
+    tone: "#0B4A86",
     label: "ফ্রি",
   },
   {
     title: "Career Tracks",
     description: "১০টি পেশার ৯০০০+ কাজের বাক্য।",
-    icon: BriefcaseBusiness,
-    tone: "#1F7AEA",
+    visual: CareerVisual,
+    tone: "#2A5BB0",
     label: "ফ্রি",
   },
   {
     title: "Important Verbs",
     description: "২০০০+ ইতালিয়ান ভার্ব, সব রূপ ও বাংলা অর্থসহ।",
-    icon: BookA,
-    tone: "#0F8A68",
+    visual: VerbsVisual,
+    tone: "#0F6B55",
     label: "ফ্রি",
   },
   {
     title: "Survival Italian",
     description: "প্রতিদিনের জরুরি পরিস্থিতির ইতালিয়ান, PDF গাইডসহ।",
-    icon: LifeBuoy,
-    tone: "#D96F00",
+    visual: SurvivalVisual,
+    tone: "#B0540A",
     label: "ফ্রি",
   },
   {
-    title: "Listening A1–A2",
+    title: "Listening A1\u2060–\u2060A2",
     description: "ইতালিয়ান শোনা ও বোঝার কোর্স।",
-    icon: Headphones,
-    tone: "#C2257A",
+    visual: ListeningVisual,
+    tone: "#9D1F63",
     label: "ফ্রি",
-  },
-  {
-    title: "ইতালিয়ান ভাষা সহজ পাঠ",
-    description: "A0 থেকে A2 পর্যন্ত আমাদের পূর্ণাঙ্গ কোর্স।",
-    icon: BookOpen,
-    tone: "#276302",
-    label: "প্রো",
   },
   {
     title: "CILS A2 Simulation",
     description: "আসল পরীক্ষার আগে পুরো পরীক্ষার অনুশীলন।",
-    icon: GraduationCap,
-    tone: "#DB4325",
+    visual: ExamVisual,
+    tone: "#A5341C",
     label: "প্রো",
   },
   {
     title: "CEFR Level Test",
     description: "নিজের ইতালিয়ান লেভেল জানুন।",
-    icon: Gauge,
-    tone: "#8242E8",
+    visual: LevelVisual,
+    tone: "#5B3AB0",
     label: "প্রো",
   },
   {
     title: "Play & Learn",
     description: "কুইজ আর গেম খেলতে খেলতে শিখুন।",
-    icon: Route,
-    tone: "#5B7F12",
+    visual: PlayVisual,
+    tone: "#4C6B10",
     label: "শীঘ্রই আসছে",
   },
 ];
 
 const labelStyles: Record<Label, string> = {
   ফ্রি: "bg-[#276302] text-white",
-  প্রো: "border-2 border-[#12240A] text-[#12240A]",
-  "শীঘ্রই আসছে": "border border-[#CDD4C8] text-[#55634D]",
+  প্রো: "bg-[#12240A] text-white",
+  "শীঘ্রই আসছে": "bg-[#E9ECE6] text-[#55634D]",
 };
 
 export function AppFeaturesSection() {
   return (
-    <section className="bg-[#F3F5F1] py-16 text-[#12240A] sm:py-20">
+    <section className="bg-[#F3F5F1] py-16 text-[#12240A] sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" lang="bn">
-        <h2 className="text-3xl font-extrabold leading-[1.35] sm:text-[2.75rem] sm:leading-[1.3]">
+        <h2 className="text-4xl font-bold leading-[1.3] sm:text-6xl sm:leading-[1.2]">
           এক অ্যাপেই সবকিছু
         </h2>
-        <p className="mt-3 max-w-2xl text-lg leading-8 text-[#55634D]">
+        <p className="mt-3 max-w-2xl text-lg leading-8 text-[#55634D] sm:text-xl">
           ভাষা শেখা, কাজের প্রস্তুতি, CV আর পরীক্ষা, সব Italir Pothe অ্যাপে।
         </p>
 
-        <ul className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
           {features.map(
-            ({ title, description, icon: Icon, label, tone }, index) => (
+            ({ title, description, visual: Visual, label, tone }, index) => (
               <li
-                className="app-feature-card rounded-2xl bg-white p-6"
+                className="app-feature-card flex flex-col rounded-[1.5rem] bg-white p-2 first:col-span-2 sm:rounded-[1.75rem] sm:p-2.5 lg:first:col-span-1"
                 key={title}
                 style={
                   {
@@ -119,20 +119,25 @@ export function AppFeaturesSection() {
                   } as CSSProperties
                 }
               >
-                <div className="flex items-center justify-between gap-3">
-                  <span className="grid size-14 place-items-center rounded-2xl bg-[var(--tone)] text-white">
-                    <Icon aria-hidden="true" size={28} strokeWidth={1.9} />
-                  </span>
+                <div
+                  aria-hidden="true"
+                  className="grid h-32 place-items-center overflow-hidden rounded-[1.1rem] bg-[color-mix(in_srgb,var(--tone)_9%,white)] px-3 sm:h-44 sm:rounded-[1.3rem]"
+                >
+                  <Visual />
+                </div>
+                <div className="flex flex-1 flex-col items-start p-2.5 pt-4 sm:p-4 sm:pt-5">
+                  <h3 className="text-lg font-bold leading-snug sm:text-2xl">
+                    {title}
+                  </h3>
+                  <p className="mb-4 mt-1 text-[15px] leading-6 text-[#55634D] sm:text-lg sm:leading-7">
+                    {description}
+                  </p>
                   <span
-                    className={`rounded-full px-4 py-1 text-base font-extrabold ${labelStyles[label]}`}
+                    className={`mt-auto rounded-full px-4 py-1 text-base font-bold ${labelStyles[label]}`}
                   >
                     {label}
                   </span>
                 </div>
-                <h3 className="mt-4 text-xl font-extrabold leading-snug">
-                  {title}
-                </h3>
-                <p className="mt-1 leading-7 text-[#55634D]">{description}</p>
               </li>
             ),
           )}

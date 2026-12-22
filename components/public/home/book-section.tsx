@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
+import { BookAvailability } from "@/components/public/home/book-availability";
 import { BookCover } from "@/components/public/home/book-cover";
 import { BOOK_FEATURES } from "@/components/public/home/book-features";
 
@@ -27,6 +28,7 @@ export function BookSection() {
             “ইতালিয়ান ভাষা সহজ পাঠ”: একদম শুরু থেকে CILS A2 পর্যন্ত, এক বইয়েই,
             সহজ বাংলায়।
           </p>
+          <BookAvailability className="mt-5" />
 
           <ul className="mt-8 grid gap-3 sm:grid-cols-2" lang="bn">
             {BOOK_FEATURES.map(({ title, description, icon: Icon }) => (
