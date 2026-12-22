@@ -85,9 +85,9 @@ export const WORK_POSTS: BlogPost[] = [
         ordered: true,
         items: [
           "ইতালির একজন নিয়োগকর্তা আপনাকে কাজ দিতে রাজি হন।",
-          "তিনি ক্লিক ডে-তে সরকারি পোর্টালে আপনার নামে কাজের অনুমতির আবেদন করেন।",
+          "তিনি ক্লিক ডে-তে [সরকারি ALI পোর্টালে](https://portaleservizi.dlci.interno.it/) আপনার নামে কাজের অনুমতির আবেদন করেন।",
           "অনুমোদন হলে **Nulla Osta** (নুল্লা ওস্তা) বের হয়। এটি কাজের অনুমতি, ভিসা নয়।",
-          "আপনি VFS-এর ওয়েব পোর্টালে কাজের ভিসার আবেদন শুরু করেন এবং VFS সেন্টারে কাগজ জমা দেন।",
+          "আপনি VFS-এর ওয়েব পোর্টালে কাজের ভিসার আবেদন শুরু করেন (লিংক আছে [দূতাবাসের সাইটে](https://ambdhaka.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/)) এবং VFS সেন্টারে কাগজ জমা দেন।",
           "ভিসার যাচাই শেষ হলে নিয়োগকর্তাকে ১৫ দিনের মধ্যে আবার নিশ্চিত করতে হয় যে তিনি আপনাকে কাজ দেবেন। না করলে Nulla Osta বাতিল হয়।",
           "ভিসা পেলে ইতালি গিয়ে নিয়োগকর্তার সাথে চুক্তি সই করেন এবং [পেরমেসো দি সোজর্নো](/blog/permesso-carta-di-soggiorno-a2) করেন।",
         ],
@@ -97,6 +97,7 @@ export const WORK_POSTS: BlogPost[] = [
         title: "পুরোনো Nulla Osta থাকলে",
         text: "২২ অক্টোবর ২০২৪-এর আগের Nulla Osta ইতালির আইনে স্থগিত করা হয়েছিল। ইতালির অফিস আবার যাচাই করে নিশ্চিত করলে দূতাবাস নিজেই যোগাযোগ করে। VFS-এর নতুন ওয়েব পোর্টালটি ২২ অক্টোবর ২০২৪-এর পরের Nulla Osta-র জন্য।",
       },
+      { type: "promo", offer: "cv" },
       { type: "heading", text: "বাংলাদেশ থেকে সুযোগ কতটা" },
       {
         type: "paragraph",
@@ -204,12 +205,13 @@ export const WORK_POSTS: BlogPost[] = [
         title: "টাকা দেওয়ার আগে",
         text: "আগে কোম্পানি আসল কি না দেখুন, তারপর [Nulla Osta যাচাই](/blog/nulla-osta-check-bangla) করুন। জাল কাগজ জমা দেওয়া অপরাধ, আর এর দায় আবেদনকারীর ওপরও পড়তে পারে।",
       },
+      { type: "promo", offer: "app" },
       { type: "heading", text: "টাকা বাঁচানোর সহজ উপায়" },
       {
         type: "list",
         items: [
           "নিয়োগকর্তার সাথে নিজে কথা বলুন। কয়েকটি [দরকারি ইতালিয়ান বাক্য](/blog/italian-words-sentences-bangla) জানলেই শুরু করা যায়।",
-          "ফরম আর ফি-র তথ্য সরাসরি দূতাবাস ও VFS-এর সাইট থেকে নিন।",
+          "ফরম আর ফি-র তথ্য সরাসরি [দূতাবাস](https://ambdhaka.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/) ও [VFS](https://visa.vfsglobal.com/bgd/it/ita)-এর সাইট থেকে নিন।",
           "যেকোনো টাকা দেওয়ার আগে লিখিত রসিদ নিন।",
         ],
       },
@@ -222,7 +224,7 @@ export const WORK_POSTS: BlogPost[] = [
       },
     ],
     sources: [EMBASSY_FEES, POLICE_PERMIT, EU_WORKER, EMBASSY_INTERVIEW],
-    offer: "app",
+    offer: "book",
   },
   {
     ...DATES,
@@ -292,6 +294,7 @@ export const WORK_POSTS: BlogPost[] = [
           "**Scadenza**: চুক্তি কবে শেষ।",
         ],
       },
+      { type: "promo", offer: "cv" },
       { type: "heading", text: "ভাষা জানলে বেতনে কী লাভ" },
       {
         type: "paragraph",
@@ -389,12 +392,13 @@ export const WORK_POSTS: BlogPost[] = [
         type: "paragraph",
         text: "২২ অক্টোবর ২০২৪-এর আগে দেওয়া Nulla Osta ইতালির আইন (Decreto Legge 145/2024) অনুযায়ী স্থগিত করা হয়েছিল। ইতালির অফিস আবার যাচাই করে নিশ্চিত করলে দূতাবাস নিজেই আবেদনকারীকে ডাকে। কেউ টাকার বিনিময়ে “আগে ডাক এনে দেবে” বললে বিশ্বাস করবেন না।",
       },
+      { type: "promo", offer: "app" },
       { type: "heading", text: "Nulla Osta হাতে পাওয়ার পর" },
       {
         type: "list",
         ordered: true,
         items: [
-          "২২ অক্টোবর ২০২৪-এর পরের কাগজ হলে VFS-এর ওয়েব পোর্টালে আবেদন শুরু করুন। লিংক দূতাবাসের সাইটে আছে।",
+          "২২ অক্টোবর ২০২৪-এর পরের কাগজ হলে VFS-এর ওয়েব পোর্টালে আবেদন শুরু করুন। লিংক [দূতাবাসের সাইটে](https://ambdhaka.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/) আছে।",
           "ঢাকা, চট্টগ্রাম বা সিলেটের VFS সেন্টারে কাগজ জমা দিন।",
           "নিয়োগকর্তাকে জানিয়ে রাখুন: ভিসার যাচাই শেষে ১৫ দিনের মধ্যে তাঁকে চাকরি নিশ্চিত করতে হবে।",
         ],
@@ -425,7 +429,7 @@ export const WORK_POSTS: BlogPost[] = [
       CIRCULAR_2027,
       EU_WORKER,
     ],
-    offer: "app",
+    offer: "cv",
   },
   {
     ...DATES,
@@ -443,7 +447,7 @@ export const WORK_POSTS: BlogPost[] = [
       { type: "heading", text: "Europass CV কী" },
       {
         type: "paragraph",
-        text: "Europass হলো ইউরোপীয় ইউনিয়নের CV ফরম্যাট। ইউরোপের নিয়োগকর্তারা এটি চেনেন, তাই আপনার তথ্য খুঁজে পেতে তাঁদের সুবিধা হয়। সরকারি সাইটে ৩১টি ভাষায় এই CV বানানো যায়।",
+        text: "Europass হলো ইউরোপীয় ইউনিয়নের CV ফরম্যাট। ইউরোপের নিয়োগকর্তারা এটি চেনেন, তাই আপনার তথ্য খুঁজে পেতে তাঁদের সুবিধা হয়। [Europass-এর সরকারি সাইটে](https://europass.europa.eu/en/create-europass-cv) ৩১টি ভাষায় এই CV বানানো যায়।",
       },
       { type: "heading", text: "CV-তে কী কী থাকবে" },
       {
@@ -471,6 +475,7 @@ export const WORK_POSTS: BlogPost[] = [
           "একজন ইতালিয়ান জানা মানুষকে দিয়ে একবার পড়িয়ে নিন, তারপর PDF করুন।",
         ],
       },
+      { type: "promo", offer: "cv" },
       { type: "heading", text: "কাজের লাইনে লেখার মতো কিছু বাক্য" },
       {
         type: "table",
@@ -528,6 +533,6 @@ export const WORK_POSTS: BlogPost[] = [
         href: "https://europass.europa.eu/en/create-europass-cv",
       },
     ],
-    offer: "cv",
+    offer: "app",
   },
 ];

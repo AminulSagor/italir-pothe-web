@@ -1,5 +1,6 @@
 import { Lightbulb } from "lucide-react";
 
+import { BlogPromo } from "@/components/public/blog/blog-offer";
 import { RichText } from "@/components/public/blog/rich-text";
 import type { BlogBlock } from "@/types/blog/blog.type";
 
@@ -97,6 +98,8 @@ export function BlogContent({ blocks }: { blocks: BlogBlock[] }) {
             </table>
           </div>
         );
+      case "promo":
+        return <BlogPromo key={index} offer={block.offer} />;
       case "note":
         return (
           <aside

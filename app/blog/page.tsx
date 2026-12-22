@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { BlogCard } from "@/components/public/blog/blog-card";
+import { BlogPromo } from "@/components/public/blog/blog-offer";
 import { PublicPageShell } from "@/components/public/layout/public-page-shell";
 import { PageHero } from "@/components/public/shared/page-hero";
 import { BLOG_CATEGORIES, BLOG_POSTS } from "@/constant/blog/blog-posts";
@@ -31,7 +32,7 @@ export default function BlogPage() {
 
         {sections.map(([category, label]) => (
           <section
-            className="bg-white pt-14 last:pb-20 sm:pt-20 sm:last:pb-24"
+            className="bg-white pt-14 sm:pt-20"
             key={category}
           >
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -50,6 +51,13 @@ export default function BlogPage() {
             </div>
           </section>
         ))}
+
+        <div className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 sm:pb-24 lg:px-8">
+          <div className="grid gap-x-6 lg:grid-cols-2">
+            <BlogPromo offer="pdf" />
+            <BlogPromo offer="cv" />
+          </div>
+        </div>
       </div>
     </PublicPageShell>
   );

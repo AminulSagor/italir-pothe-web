@@ -6,7 +6,10 @@ import { notFound } from "next/navigation";
 import { BlogCard } from "@/components/public/blog/blog-card";
 import { BlogContent, headingId } from "@/components/public/blog/blog-content";
 import { BlogCover } from "@/components/public/blog/blog-cover";
-import { BlogOffer } from "@/components/public/blog/blog-offer";
+import {
+  BlogOffer,
+  BlogYouTubeLink,
+} from "@/components/public/blog/blog-offer";
 import { PublicPageShell } from "@/components/public/layout/public-page-shell";
 import {
   BLOG_CATEGORIES,
@@ -197,6 +200,7 @@ export default async function BlogPostPage({
           </section>
 
           <BlogOffer offer={post.offer} />
+          <BlogYouTubeLink />
 
           {post.sources.length > 0 && (
             <section className="mt-12 text-[#55634D]">

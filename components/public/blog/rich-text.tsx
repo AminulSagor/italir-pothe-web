@@ -3,7 +3,7 @@ import { Fragment } from "react";
 
 const TOKEN = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/;
 
-/** Shows **bold** and [label](/path) inside a line of post text. */
+/** Shows **bold** and [label](href) inside a line of post text. */
 export function RichText({ text }: { text: string }) {
   return text.split(TOKEN).map((part, index) => {
     if (part.startsWith("**")) {
@@ -22,6 +22,10 @@ export function RichText({ text }: { text: string }) {
           className="font-bold !text-[#276302] underline decoration-[#276302]/35 decoration-2 underline-offset-4 transition hover:decoration-[#276302]"
           href={link[2]}
           key={index}
+          {...(link[2].startsWith("http") && {
+            rel: "noopener noreferrer",
+            target: "_blank",
+          })}
         >
           {link[1]}
         </Link>

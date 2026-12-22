@@ -4,13 +4,15 @@ export type BlogBlock =
   | { type: "paragraph"; text: string }
   | { type: "list"; items: string[]; ordered?: boolean }
   | { type: "table"; head: string[]; rows: string[][] }
-  | { type: "note"; title: string; text: string };
+  | { type: "note"; title: string; text: string }
+  | { type: "promo"; offer: BlogOffer };
 
 export type BlogCategory = "work" | "language";
 
 export type BlogIcon =
   | "alphabet"
   | "book"
+  | "calendar"
   | "coins"
   | "cv"
   | "document"
@@ -20,8 +22,8 @@ export type BlogIcon =
   | "phrases"
   | "visa";
 
-/** What the reader is offered at the end of the post. */
-export type BlogOffer = "app" | "book" | "course" | "cv";
+/** What the reader is offered inside or at the end of a post. */
+export type BlogOffer = "app" | "book" | "course" | "cv" | "pdf";
 
 export interface BlogPost {
   slug: string;

@@ -1,6 +1,7 @@
 import {
   BookOpen,
   BriefcaseBusiness,
+  CalendarDays,
   CaseSensitive,
   Coins,
   FileCheck,
@@ -20,6 +21,7 @@ const COVERS: Record<BlogIcon, { icon: typeof BookOpen; tone: string }> = {
   document: { icon: FileCheck, tone: "bg-[#12304F] text-white" },
   cv: { icon: FileUser, tone: "bg-[#276302] text-white" },
   book: { icon: BookOpen, tone: "bg-[#276302] text-white" },
+  calendar: { icon: CalendarDays, tone: "bg-[#DCE8F5] text-[#12304F]" },
   alphabet: { icon: CaseSensitive, tone: "bg-[#F8C84A] text-[#12240A]" },
   phrases: { icon: MessageCircle, tone: "bg-[#12304F] text-white" },
   exam: { icon: GraduationCap, tone: "bg-[#1C4A04] text-white" },
