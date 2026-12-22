@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   },
 
   description:
-    "Learn Italian with Bangla pronunciation, practical courses, quizzes, live webinars, career preparation, books and verifiable certificates.",
+    "Learn Italian with Bangla pronunciation, practical courses, quizzes, live webinars, career preparation, CILS A2 exam practice and books.",
 
   applicationName: "Italir Pothe",
 
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     "Italian language book",
     "Survival Italian",
     "Italian webinars",
-    "Italian certificate",
+    "CILS A2 preparation",
   ],
 
   authors: [
@@ -81,14 +81,14 @@ export const metadata: Metadata = {
     siteName: "Italir Pothe",
     title: "Italir Pothe | Learn Italian with Bangla Guidance",
     description:
-      "Learn Italian through Bangla pronunciation, practical lessons, webinars, books, career preparation and verified certification.",
+      "Learn Italian through Bangla pronunciation, practical lessons, webinars, books, career preparation and exam practice.",
   },
 
   twitter: {
     card: "summary_large_image",
     title: "Italir Pothe | Learn Italian with Bangla Guidance",
     description:
-      "Learn Italian through Bangla pronunciation, practical lessons, webinars, books, career preparation and verified certification.",
+      "Learn Italian through Bangla pronunciation, practical lessons, webinars, books, career preparation and exam practice.",
   },
 
   robots: {

@@ -36,7 +36,7 @@ const values = [
   {
     title: "Measurable progress",
     description:
-      "Use activities, examinations and certificates to make progress visible.",
+      "Use activities and examinations to make progress visible.",
     icon: GraduationCap,
   },
   {
@@ -88,8 +88,8 @@ export default function AboutPage() {
 
             <p className="mt-5 text-lg leading-8 text-[#5F6C65]">
               Italir Pothe brings together Italian courses, everyday language
-              practice, career preparation, CV support, live webinars,
-              assessments and verified certificates.
+              practice, career preparation, CV support, live webinars
+              and assessments.
             </p>
 
             <p className="mt-4 leading-8 text-[#627067]">

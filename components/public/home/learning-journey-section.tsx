@@ -22,12 +22,6 @@ const journey = [
     description:
       "Measure progress through quizzes, final exams and guided evaluation.",
   },
-  {
-    step: "04",
-    title: "Earn your certificate",
-    description:
-      "Receive a certificate that can be verified through the public website.",
-  },
 ];
 
 export function LearningJourneySection() {
@@ -36,7 +30,7 @@ export function LearningJourneySection() {
       <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
         <div>
           <SectionHeading
-            description="A clear path keeps learning practical and progress visible from the first lesson to certification."
+            description="A clear path keeps learning practical and progress visible from the first lesson to the final exam."
             eyebrow="How it works"
             title="A guided learning journey"
           />
@@ -50,7 +44,7 @@ export function LearningJourneySection() {
           </Link>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4">
           {journey.map((item) => (
             <article
               className="relative overflow-hidden rounded-2xl border border-[#DBE7DF] bg-white p-6 shadow-sm"
@@ -64,7 +58,7 @@ export function LearningJourneySection() {
                 className="text-[#276302]"
                 size={26}
               />
-              <h3 className="relative mt-8 text-xl font-black tracking-[-0.03em] text-[#12240A]">
+              <h3 className="relative mt-4 text-xl font-black tracking-[-0.03em] text-[#12240A]">
                 {item.title}
               </h3>
               <p className="relative mt-3 leading-7 text-[#627067]">

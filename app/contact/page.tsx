@@ -4,7 +4,7 @@ import {
   BookOpen,
   Mail,
   Megaphone,
-  ShieldCheck,
+  Presentation,
   UsersRound,
 } from "lucide-react";
 
@@ -16,7 +16,7 @@ import { PUBLIC_SITE_CONFIG } from "@/constant/public-site.constant";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact Italir Pothe for course, book, webinar, certificate or business enquiries.",
+    "Contact Italir Pothe for course, book, webinar or business enquiries.",
 };
 
 const enquiryTypes = [
@@ -31,9 +31,9 @@ const enquiryTypes = [
     icon: BookOpen,
   },
   {
-    title: "Certificates",
-    description: "Help with certificate IDs and public verification.",
-    icon: ShieldCheck,
+    title: "Webinars",
+    description: "Questions about live online sessions.",
+    icon: Presentation,
   },
 ] as const;
 
@@ -60,7 +60,7 @@ export default function ContactPage() {
   return (
     <PublicPageShell>
       <PageHero
-        description="Contact us about learning programs, books, webinars, certificates or business enquiries."
+        description="Contact us about learning programs, books, webinars or business enquiries."
         eyebrow="Contact Italir Pothe"
         title="How can we help?"
       />

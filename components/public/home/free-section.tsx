@@ -16,7 +16,7 @@ const freeTools = [
   {
     title: "Survival Italian",
     bangla: "জরুরি মুহূর্তের ইতালিয়ান",
-    description: "Study with the PDF guide. Video lessons are coming soon.",
+    description: "Prepare for everyday situations with the PDF guide.",
     icon: LifeBuoy,
   },
 ];

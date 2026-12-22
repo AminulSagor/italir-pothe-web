@@ -10,7 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/courses",
     "/books",
     "/webinars",
-    "/certificates/verify",
     "/about",
     "/contact",
     "/privacy-policy",

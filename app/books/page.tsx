@@ -30,14 +30,14 @@ export default function BooksPage() {
         <div className="mx-auto grid max-w-6xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-16 lg:px-8">
           <div className="mx-auto w-full max-w-[420px] lg:sticky lg:top-28">
             <div className="overflow-hidden rounded-[2rem] border border-[#DCE7E0] bg-[#F4F8F5] p-4 shadow-[0_22px_60px_rgba(24,70,44,0.12)]">
-              <div className="relative aspect-[0.73/1] overflow-hidden rounded-[1.4rem] bg-white">
+              <div className="relative aspect-[908/1309] overflow-hidden rounded-[1.4rem] bg-white">
                 <Image
                   fill
                   priority
                   alt="Cover of the Italir Pothe Italian language learning book"
                   className="object-cover"
                   sizes="(max-width: 640px) 90vw, (max-width: 1024px) 420px, 38vw"
-                  src="/images/italir-pothe-book-cover.png"
+                  src="/images/italir-pothe-book-cover-2026.webp"
                 />
               </div>
             </div>

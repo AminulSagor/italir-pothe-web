@@ -15,13 +15,13 @@ export function BookSection() {
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:px-8">
         <div className="relative mx-auto w-full max-w-[430px]">
           <div className="relative overflow-hidden rounded-[2rem] border border-white/15 bg-white/5 p-4 shadow-2xl">
-            <div className="relative aspect-[0.73/1] overflow-hidden rounded-[1.4rem] bg-white">
+            <div className="relative aspect-[908/1309] overflow-hidden rounded-[1.4rem] bg-white">
               <Image
                 alt="Italir Pothe Italian language learning book cover"
                 className="object-cover"
                 fill
                 sizes="(max-width: 640px) 90vw, 430px"
-                src="/images/italir-pothe-book-cover.png"
+                src="/images/italir-pothe-book-cover-2026.webp"
               />
             </div>
           </div>
@@ -35,8 +35,8 @@ export function BookSection() {
             Continue learning with our printed guide
           </h2>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-white/70">
-            “ইতালিয়ান ভাষা সহজ পাঠ” supports learners with Bangla pronunciation
-            and step-by-step guidance for studying Italian.
+            “ইতালিয়ান ভাষা সহজ পাঠ” takes you from A0 to A2 in 32 chapters, with
+            grammar in simple Bangla and practice for the CILS A2 exam.
           </p>
 
           <div className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -46,7 +46,7 @@ export function BookSection() {
                 className="text-white/70"
                 size={22}
               />
-              <span className="font-bold">Bangla-friendly explanations</span>
+              <span className="font-bold">1000+ words with pronunciation</span>
             </div>
             <div className="flex items-center gap-3 rounded-2xl bg-white/[0.08] p-4">
               <BookOpenCheck
@@ -54,7 +54,7 @@ export function BookSection() {
                 className="text-white/70"
                 size={22}
               />
-              <span className="font-bold">Grammar and guided learning</span>
+              <span className="font-bold">QR code listening on your phone</span>
             </div>
           </div>
 

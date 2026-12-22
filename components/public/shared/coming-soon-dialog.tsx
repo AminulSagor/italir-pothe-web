@@ -150,7 +150,7 @@ export function ComingSoonDialog({
           className="mt-4 max-w-lg leading-7 text-[#5F6C65]"
         >
           We are preparing both versions of the app. Courses, webinars,
-          examinations, certificates and learning progress will be available
+          examinations and learning progress will be available
           across supported mobile devices.
         </p>
 

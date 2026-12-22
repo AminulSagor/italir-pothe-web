@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import {
-  ArrowRight,
   BriefcaseBusiness,
   Check,
   Languages,
@@ -36,13 +34,6 @@ export default function CoursesPage() {
           <>
             <DownloadAppButton size="lg" />
             <DownloadAppButton store="app-store" size="lg" />
-            <Link
-              className="inline-flex h-[3.25rem] items-center justify-center gap-2 rounded-full border border-[#BFD3C6] bg-white px-7 font-bold text-[#25302B] transition hover:bg-[#EEF6F0]"
-              href="/certificates/verify"
-            >
-              Verify a Certificate
-              <ArrowRight aria-hidden="true" size={18} />
-            </Link>
           </>
         }
         description="Learn through structured lessons, practical examples, speaking activities, quizzes and measurable progress."

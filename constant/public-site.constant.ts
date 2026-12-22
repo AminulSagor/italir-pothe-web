@@ -8,7 +8,7 @@ import type {
 export const PUBLIC_SITE_CONFIG = {
   name: "Italir Pothe",
   shortDescription:
-    "A practical learning platform for Italian language, career preparation, live webinars, examinations and verified certificates.",
+    "A practical learning platform for Italian language, career preparation, live webinars and exam practice.",
   contactEmail:
     process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@italirpothe.com",
   youtubeUrl: "https://www.youtube.com/@italirpothe",
@@ -26,7 +26,6 @@ export const PUBLIC_NAVIGATION: PublicNavigationItem[] = [
   { label: "Courses", href: "/courses" },
   { label: "Books", href: "/books" },
   { label: "Webinars", href: "/webinars" },
-  { label: "Verify", href: "/certificates/verify" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -57,9 +56,9 @@ export const PUBLIC_FEATURES: PublicFeature[] = [
     icon: "file-text",
   },
   {
-    title: "Exams and certificates",
+    title: "Exam practice",
     description:
-      "Complete final assessments and receive certificates that can be verified online.",
+      "Check your level and prepare for exams with guided practice.",
     icon: "badge-check",
   },
   {
