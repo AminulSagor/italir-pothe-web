@@ -30,6 +30,7 @@ export type BlogIcon =
   | "restaurant"
   | "season"
   | "student"
+  | "talent"
   | "verbs"
   | "visa";
 

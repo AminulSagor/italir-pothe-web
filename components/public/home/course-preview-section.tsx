@@ -26,6 +26,8 @@ interface Course {
   visual: ComponentType;
   tag: "PRO" | "FREE";
   included: readonly Part[];
+  /** How many of the first videos are free in a paid course. */
+  freeVideos?: string;
 }
 
 const courses: Course[] = [
@@ -35,6 +37,7 @@ const courses: Course[] = [
     visual: CourseVisual,
     tag: "PRO",
     included: parts,
+    freeVideos: "প্রথম ৪টি ভিডিও ফ্রি",
   },
   {
     title: "Listening A1–A2",
@@ -84,7 +87,14 @@ export function CoursePreviewSection() {
 
         <ul className="mt-10 grid gap-5 lg:grid-cols-3">
           {courses.map(
-            ({ title, description, visual: Visual, tag, included }) => {
+            ({
+              title,
+              description,
+              visual: Visual,
+              tag,
+              included,
+              freeVideos,
+            }) => {
               const style = cardStyles[tag];
 
               return (
@@ -138,7 +148,14 @@ export function CoursePreviewSection() {
                               )}
                             </span>
                             {has ? (
-                              part
+                              <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                                {part}
+                                {freeVideos && part === "ভিডিও ক্লাস" && (
+                                  <span className="rounded-full bg-[#F8C84A] px-3 py-0.5 text-base font-bold text-[#12240A]">
+                                    {freeVideos}
+                                  </span>
+                                )}
+                              </span>
                             ) : (
                               <>
                                 <s className="text-[#6B7566]">{part}</s>
