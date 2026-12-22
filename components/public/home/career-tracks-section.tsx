@@ -11,7 +11,7 @@ import { PhoneFrame } from "@/components/public/home/phone-frame";
 interface CareerTrack {
   italian: string;
   bangla: string;
-  sentences?: string;
+  sentences: string;
   icon: LucideIcon;
 }
 
@@ -37,6 +37,7 @@ const tracks: CareerTrack[] = [
   {
     italian: "Pulizie",
     bangla: "পরিষ্কার-পরিচ্ছন্নতার কাজ",
+    sentences: "৯০০ বাক্য",
     icon: SprayCan,
   },
 ];
@@ -77,14 +78,12 @@ export function CareerTracksSection() {
                     {bangla}
                   </span>
                 </span>
-                {sentences && (
-                  <span
-                    className="rounded-full bg-white px-4 py-1.5 text-sm font-bold text-[#276302]"
-                    lang="bn"
-                  >
-                    {sentences}
-                  </span>
-                )}
+                <span
+                  className="rounded-full bg-white px-4 py-1.5 text-sm font-bold text-[#276302]"
+                  lang="bn"
+                >
+                  {sentences}
+                </span>
               </li>
             ))}
           </ul>
