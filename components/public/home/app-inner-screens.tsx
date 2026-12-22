@@ -1,23 +1,19 @@
 import {
   ArrowLeft,
   ArrowRight,
-  BadgeCheck,
-  BookOpen,
   ChevronRight,
   Factory,
-  FileQuestion,
-  Languages,
-  ListChecks,
   Package,
   Search,
   SprayCan,
   Store,
-  Target,
   Utensils,
   Volume2,
   type LucideIcon,
 } from "lucide-react";
 import type { ReactNode } from "react";
+
+import { CourseChapters } from "@/components/public/home/course-screens";
 
 /** Order in which the phone opens its screens. Each one takes 5 seconds. */
 export const APP_SCENES = {
@@ -65,7 +61,12 @@ function InnerScreen({ scene, title, subtitle, children }: InnerScreenProps) {
 const verbs = [
   { verb: "abitare", bangla: "বাস করা", type: "Regular", group: "-ARE" },
   { verb: "andare", bangla: "যাওয়া", type: "Irregular", group: "-ARE" },
-  { verb: "avere", bangla: "থাকা (মালিকানা)", type: "Irregular", group: "-ERE" },
+  {
+    verb: "avere",
+    bangla: "থাকা (মালিকানা)",
+    type: "Irregular",
+    group: "-ERE",
+  },
   { verb: "dormire", bangla: "ঘুমানো", type: "Regular", group: "-IRE" },
   { verb: "essere", bangla: "হওয়া", type: "Irregular", group: "-ERE" },
 ];
@@ -121,15 +122,6 @@ const jobs: {
     icon: Store,
     color: "bg-[#F6DADD] text-[#B52B40]",
   },
-];
-
-const courseParts: { label: string; icon: LucideIcon }[] = [
-  { label: "থিওরি", icon: BookOpen },
-  { label: "ভোকাবুলারি", icon: Languages },
-  { label: "প্র্যাকটিস হাব", icon: Target },
-  { label: "কুইজ", icon: ListChecks },
-  { label: "CILS A2 সিমুলেশন", icon: BadgeCheck },
-  { label: "CEFR লেভেল টেস্ট", icon: FileQuestion },
 ];
 
 /** The screens that slide in over the app home screen, one after another. */
@@ -235,29 +227,10 @@ export function AppInnerScreens() {
             ইতালিয়ান ভাষা সহজ পাঠ
           </span>
           <span className="mt-4 block h-1.5 overflow-hidden rounded-full bg-white/25">
-            <span className="block h-full w-3/5 rounded-full bg-white" />
-          </span>
-          <span
-            className="mt-4 block rounded-full bg-white py-2 text-center text-[12px] font-bold text-[#1C4A04]"
-            lang="bn"
-          >
-            শেখা চালিয়ে যান
+            <span className="block h-full w-[30%] rounded-full bg-white" />
           </span>
         </div>
-        {courseParts.map(({ label, icon: Icon }) => (
-          <div
-            className="flex items-center gap-3 rounded-[1.2rem] bg-white px-3.5 py-2.5 shadow-sm"
-            key={label}
-          >
-            <span className="grid size-8 place-items-center rounded-xl bg-[#276302] text-white">
-              <Icon size={16} />
-            </span>
-            <span className="flex-1 text-[13px] font-bold" lang="bn">
-              {label}
-            </span>
-            <ChevronRight className="text-[#276302]" size={15} />
-          </div>
-        ))}
+        <CourseChapters />
       </InnerScreen>
     </>
   );

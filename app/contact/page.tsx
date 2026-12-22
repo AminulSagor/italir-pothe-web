@@ -1,17 +1,12 @@
 import type { Metadata } from "next";
-import {
-  ArrowUpRight,
-  BookOpen,
-  Mail,
-  Megaphone,
-  Presentation,
-  UsersRound,
-} from "lucide-react";
+import { ArrowUpRight, BookOpen, Mail, Presentation } from "lucide-react";
 
 import { ContactForm } from "@/components/public/contact/contact-form";
 import { PublicPageShell } from "@/components/public/layout/public-page-shell";
+import { FacebookIcon } from "@/components/public/shared/facebook-icon";
 import { PageHero } from "@/components/public/shared/page-hero";
 import { WhatsAppLink } from "@/components/public/shared/whatsapp-link";
+import { YouTubeIcon } from "@/components/public/shared/youtube-icon";
 import { PUBLIC_SITE_CONFIG } from "@/constant/public-site.constant";
 
 export const metadata: Metadata = {
@@ -28,7 +23,7 @@ const enquiryTypes = [
   },
   {
     title: "Books",
-    description: "ছাপা বই নিয়ে প্রশ্ন।",
+    description: "বই নিয়ে প্রশ্ন।",
     icon: BookOpen,
   },
   {
@@ -41,17 +36,17 @@ const enquiryTypes = [
 const socialLinks = [
   {
     title: "Facebook Page",
-    description: "নতুন খবর, শেখার কনটেন্ট ও ইভেন্টের জন্য আমাদের পেজ ফলো করুন।",
+    description: "নতুন খবর ও শেখার কনটেন্ট দেখুন।",
     href: PUBLIC_SITE_CONFIG.facebookPageUrl,
-    linkLabel: "Visit Facebook Page",
-    icon: Megaphone,
+    icon: FacebookIcon,
+    iconColor: "text-[#1877F2]",
   },
   {
-    title: "Facebook Community",
-    description: "অন্য শিক্ষার্থীদের সঙ্গে প্রশ্ন ও লেসন নিয়ে কথা বলুন।",
-    href: PUBLIC_SITE_CONFIG.facebookGroupUrl,
-    linkLabel: "Join Facebook Group",
-    icon: UsersRound,
+    title: "YouTube Channel",
+    description: "ইতালিয়ান শেখার ভিডিও দেখুন।",
+    href: PUBLIC_SITE_CONFIG.youtubeUrl,
+    icon: YouTubeIcon,
+    iconColor: "text-[#E62117]",
   },
 ] as const;
 
@@ -118,58 +113,33 @@ export default function ContactPage() {
           <ContactForm />
         </div>
 
-        <div className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#276302]">
-              Connect with us
-            </p>
-
-            <h2 className="mt-3 text-3xl font-black tracking-[-0.04em] text-[#12240A] sm:text-4xl">
-              Follow updates and join the community
-            </h2>
-
-            <p className="mt-4 leading-7 text-[#55634D]" lang="bn">
-              নতুন খবরের জন্য Facebook পেজ ফলো করুন, আর প্রশ্ন ও আলোচনার জন্য
-              গ্রুপে যোগ দিন।
-            </p>
-          </div>
-
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
-            {socialLinks.map(
-              ({ title, description, href, linkLabel, icon: Icon }) => (
-                <article
-                  key={title}
-                  className="group rounded-[1.75rem] border border-[#E4E8E1] bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md sm:p-7"
-                >
-                  <span className="grid size-12 place-items-center rounded-2xl bg-[#E9ECE6] text-[#276302]">
-                    <Icon aria-hidden="true" size={23} />
-                  </span>
-
-                  <h3 className="mt-5 text-xl font-black text-[#12240A]">
+        <div className="mx-auto mt-8 grid max-w-7xl gap-5 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
+          {socialLinks.map(
+            ({ title, description, href, icon: Icon, iconColor }) => (
+              <a
+                className="group flex items-center gap-5 rounded-3xl border border-[#E4E8E1] bg-white p-6 transition hover:border-[#276302] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#276302] focus-visible:ring-offset-2"
+                href={href}
+                key={title}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <Icon className={`size-10 shrink-0 ${iconColor}`} />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-xl font-extrabold text-[#12240A]">
                     {title}
-                  </h3>
-
-                  <p className="mt-3 leading-7 text-[#55634D]" lang="bn">
+                  </span>
+                  <span className="mt-1 block text-[#55634D]" lang="bn">
                     {description}
-                  </p>
-
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-6 inline-flex items-center gap-2 font-bold text-[#276302] underline-offset-4 transition hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#276302] focus-visible:ring-offset-4"
-                  >
-                    {linkLabel}
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      size={18}
-                    />
-                  </a>
-                </article>
-              ),
-            )}
-          </div>
+                  </span>
+                </span>
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="shrink-0 text-[#276302] transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  size={22}
+                />
+              </a>
+            ),
+          )}
         </div>
       </section>
     </PublicPageShell>

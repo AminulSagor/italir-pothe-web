@@ -20,7 +20,7 @@ export default function BooksPage() {
       <PageHero
         eyebrow="Printed learning resources"
         title="A0 থেকে CILS A2, এক বইয়েই"
-        description="বাংলা উচ্চারণ, সহজ গ্রামার আর ধাপে ধাপে অনুশীলনসহ ছাপা বই দিয়ে ইতালিয়ান শিখুন।"
+        description="বাংলা উচ্চারণ, সহজ গ্রামার আর ধাপে ধাপে অনুশীলনসহ বই দিয়ে ইতালিয়ান শিখুন।"
       />
 
       <section className="bg-white py-16 sm:py-20 lg:py-24">
