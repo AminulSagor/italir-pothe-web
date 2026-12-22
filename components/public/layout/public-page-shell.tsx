@@ -4,6 +4,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { PublicFooter } from "@/components/public/layout/public-footer";
 import { PublicNavbar } from "@/components/public/layout/public-navbar";
 import { PublicToaster } from "@/components/public/shared/public-toaster";
+import { WhatsAppFloatingButton } from "@/components/public/shared/whatsapp-link";
 
 // The mobile app's typeface, used on all public pages.
 const jakarta = Plus_Jakarta_Sans({
@@ -47,6 +48,8 @@ export function PublicPageShell({
       <main id="main-content">{children}</main>
 
       {showFooter && <PublicFooter />}
+
+      <WhatsAppFloatingButton />
     </div>
   );
 }

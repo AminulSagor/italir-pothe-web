@@ -1,13 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  BookOpenCheck,
-  Languages,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
-import { PUBLIC_SITE_CONFIG } from "@/constant/public-site.constant";
+import { BOOK_FEATURES } from "@/components/public/home/book-features";
+import { WhatsAppLink } from "@/components/public/shared/whatsapp-link";
 
 export function BookSection() {
   return (
@@ -31,41 +27,51 @@ export function BookSection() {
           <p className="text-sm font-extrabold uppercase tracking-[0.2em] text-white/70">
             Italir Pothe books
           </p>
-          <h2 className="mt-4 max-w-2xl text-4xl font-black tracking-[-0.05em] sm:text-5xl lg:text-6xl">
-            Continue learning with our printed guide
+          <h2
+            className="mt-3 max-w-2xl text-3xl font-extrabold leading-[1.35] sm:text-[2.75rem] sm:leading-[1.3]"
+            lang="bn"
+          >
+            ইতালিয়ান শেখার পূর্ণাঙ্গ বই, সহজ বাংলায়
           </h2>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-white/70">
-            “ইতালিয়ান ভাষা সহজ পাঠ” takes you from A0 to A2 in 32 chapters, with
-            grammar in simple Bangla and practice for the CILS A2 exam.
+          <p
+            className="mt-6 max-w-2xl text-lg leading-8 text-white/75"
+            lang="bn"
+          >
+            “ইতালিয়ান ভাষা সহজ পাঠ”: একদম শুরু থেকে CILS A2 পর্যন্ত, এক বইয়েই,
+            সহজ বাংলায়।
           </p>
 
-          <div className="mt-8 grid gap-3 sm:grid-cols-2">
-            <div className="flex items-center gap-3 rounded-2xl bg-white/[0.08] p-4">
-              <Languages
-                aria-hidden="true"
-                className="text-white/70"
-                size={22}
-              />
-              <span className="font-bold">1000+ words with pronunciation</span>
-            </div>
-            <div className="flex items-center gap-3 rounded-2xl bg-white/[0.08] p-4">
-              <BookOpenCheck
-                aria-hidden="true"
-                className="text-white/70"
-                size={22}
-              />
-              <span className="font-bold">QR code listening on your phone</span>
-            </div>
-          </div>
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2" lang="bn">
+            {BOOK_FEATURES.map(({ title, description, icon: Icon }) => (
+              <li
+                className="flex items-start gap-3 rounded-2xl bg-white/[0.08] p-4"
+                key={title}
+              >
+                <Icon
+                  aria-hidden="true"
+                  className="mt-1 shrink-0 text-white/70"
+                  size={22}
+                />
+                <span>
+                  <span className="block text-lg font-bold">{title}</span>
+                  <span className="block leading-7 text-white/70">
+                    {description}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/25 px-6 font-bold text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-              href="/books"
+              className="inline-flex h-14 items-center justify-center gap-2 rounded-xl bg-white px-7 text-lg font-bold !text-[#1C4A04] transition hover:bg-[#E9ECE6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#12240A]"
+              href="/books#preview"
+              lang="bn"
             >
-              View book details
+              কিছু পৃষ্ঠা পড়ে দেখুন
               <ArrowRight aria-hidden="true" size={18} />
             </Link>
+            <WhatsAppLink className="justify-center" onDark />
           </div>
         </div>
       </div>

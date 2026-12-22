@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { BookOpenCheck, Check, Languages, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 
+import { BOOK_FEATURES } from "@/components/public/home/book-features";
+import { BookPreview } from "@/components/public/home/book-preview";
 import { PublicPageShell } from "@/components/public/layout/public-page-shell";
 import { PageHero } from "@/components/public/shared/page-hero";
+import { WhatsAppLink } from "@/components/public/shared/whatsapp-link";
 
 export const metadata: Metadata = {
   title: "Books",
@@ -11,19 +14,13 @@ export const metadata: Metadata = {
     "Discover Italir Pothe printed resources for learning Italian with Bangla-friendly guidance.",
 };
 
-const bookBenefits = [
-  "Grammar-focused learning",
-  "Pronunciation guidance",
-  "Suitable for self-study",
-] as const;
-
 export default function BooksPage() {
   return (
     <PublicPageShell>
       <PageHero
         eyebrow="Printed learning resources"
-        title="Learn beyond the screen with Italir Pothe books"
-        description="Study Italian with a printed guide created around Bangla pronunciation, grammar and step-by-step learning."
+        title="A0 থেকে CILS A2, এক বইয়েই"
+        description="বাংলা উচ্চারণ, সহজ গ্রামার আর ধাপে ধাপে অনুশীলনসহ ছাপা বই দিয়ে ইতালিয়ান শিখুন।"
       />
 
       <section className="bg-white py-16 sm:py-20 lg:py-24">
@@ -57,66 +54,47 @@ export default function BooksPage() {
               Italir Pothe
             </p>
 
-            <p className="mt-5 max-w-2xl text-pretty text-lg leading-8 text-[#55634D]">
-              A pronunciation and step-by-step learning guide for learners who
-              want to study Italian with clear Bangla-friendly support.
+            <p
+              className="mt-5 max-w-2xl text-pretty text-lg leading-8 text-[#55634D]"
+              lang="bn"
+            >
+              একদম শুরু থেকে CILS A2 পর্যন্ত, এক বইয়েই, সহজ বাংলায়। নিজে নিজে
+              পড়ার জন্য ধাপে ধাপে সাজানো।
             </p>
 
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              <article className="h-full rounded-[1.5rem] border border-[#E4E8E1] bg-[#FFFFFF] p-5">
-                <span className="grid size-11 place-items-center rounded-2xl bg-[#E9ECE6] text-[#276302]">
-                  <Languages aria-hidden="true" size={23} />
-                </span>
+            <h3
+              className="mt-8 text-2xl font-extrabold text-[#12240A]"
+              lang="bn"
+            >
+              বইয়ে যা যা পাচ্ছেন
+            </h3>
+            <ul className="mt-5 grid gap-4 sm:grid-cols-2" lang="bn">
+              {BOOK_FEATURES.map(({ title, description, icon: Icon }) => (
+                <li className="rounded-2xl bg-[#F3F5F1] p-5" key={title}>
+                  <Icon
+                    aria-hidden="true"
+                    className="text-[#276302]"
+                    size={25}
+                  />
+                  <span className="mt-3 block text-lg font-extrabold text-[#12240A]">
+                    {title}
+                  </span>
+                  <span className="mt-1 block leading-7 text-[#55634D]">
+                    {description}
+                  </span>
+                </li>
+              ))}
+            </ul>
 
-                <h3 className="mt-4 text-lg font-black text-[#12240A]">
-                  Bangla-friendly support
-                </h3>
-
-                <p className="mt-2 text-sm leading-6 text-[#55634D]">
-                  Designed to make Italian pronunciation, vocabulary and
-                  sentence structure easier to understand.
-                </p>
-              </article>
-
-              <article className="h-full rounded-[1.5rem] border border-[#E4E8E1] bg-[#FFFFFF] p-5">
-                <span className="grid size-11 place-items-center rounded-2xl bg-[#E9ECE6] text-[#276302]">
-                  <BookOpenCheck aria-hidden="true" size={23} />
-                </span>
-
-                <h3 className="mt-4 text-lg font-black text-[#12240A]">
-                  Step-by-step learning
-                </h3>
-
-                <p className="mt-2 text-sm leading-6 text-[#55634D]">
-                  Follow a structured printed guide alongside regular language
-                  lessons and personal practice.
-                </p>
-              </article>
-            </div>
-
-            <div className="mt-8 rounded-[1.5rem] border border-[#E4E8E1] bg-[#F3F5F1] p-5 sm:p-6">
-              <h3 className="font-black text-[#12240A]">
-                What the guide supports
-              </h3>
-
-              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                {bookBenefits.map((item) => (
-                  <li
-                    key={item}
-                    className="flex min-w-0 items-center gap-3 font-semibold text-[#34422C]"
-                  >
-                    <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[#E9ECE6] text-[#276302]">
-                      <Check aria-hidden="true" size={15} strokeWidth={3} />
-                    </span>
-
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <p className="mt-8 font-semibold text-[#34422C]" lang="bn">
+              বই সম্পর্কে জানতে আমাদের লিখুন:
+            </p>
+            <WhatsAppLink className="mt-3" />
           </article>
         </div>
       </section>
+
+      <BookPreview />
     </PublicPageShell>
   );
 }

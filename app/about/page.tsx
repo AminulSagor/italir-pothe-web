@@ -23,26 +23,22 @@ export const metadata: Metadata = {
 const values = [
   {
     title: "Practical learning",
-    description:
-      "Focus on language and skills learners can apply in real situations.",
+    description: "বাস্তব জীবনে কাজে লাগে এমন ভাষা ও দক্ষতা শেখা।",
     icon: Compass,
   },
   {
     title: "Clear guidance",
-    description:
-      "Make complex topics easier through structured, step-by-step learning.",
+    description: "কঠিন বিষয় ধাপে ধাপে সহজ করে শেখা।",
     icon: BookOpenText,
   },
   {
     title: "Measurable progress",
-    description:
-      "Use activities and examinations to make progress visible.",
+    description: "অনুশীলন ও পরীক্ষা দিয়ে নিজের অগ্রগতি দেখা।",
     icon: GraduationCap,
   },
   {
     title: "Learner support",
-    description:
-      "Build a learning experience that is approachable, motivating and useful.",
+    description: "সহজ, উৎসাহ দেয় এবং কাজে লাগে এমনভাবে শেখা।",
     icon: HeartHandshake,
   },
 ] as const;
@@ -50,8 +46,7 @@ const values = [
 const communityLinks = [
   {
     title: "YouTube Channel",
-    description:
-      "Watch Italian lessons, learning guidance, webinar content and useful video resources.",
+    description: "ইতালিয়ান লেসন, শেখার পরামর্শ ও দরকারি ভিডিও দেখুন।",
     href: PUBLIC_SITE_CONFIG.youtubeUrl,
     linkLabel: "Visit YouTube Channel",
     icon: YouTubeIcon,
@@ -59,7 +54,7 @@ const communityLinks = [
   {
     title: "Join our learning community",
     description:
-      "Connect with other learners, ask questions, discuss lessons and receive community support.",
+      "অন্য শিক্ষার্থীদের সঙ্গে যুক্ত হন, প্রশ্ন করুন এবং সাহায্য পান।",
     href: PUBLIC_SITE_CONFIG.facebookGroupUrl,
     linkLabel: "Join Facebook Group",
     icon: UsersRound,
@@ -70,7 +65,7 @@ export default function AboutPage() {
   return (
     <PublicPageShell>
       <PageHero
-        description="Italir Pothe is built to make Italian learning more practical, understandable and connected to real personal and professional goals."
+        description="বাংলাভাষীদের জন্য ইতালিয়ান শেখা সহজ, ব্যবহারিক এবং জীবন ও কাজের সঙ্গে যুক্ত করতেই Italir Pothe।"
         eyebrow="About Italir Pothe"
         title="A clearer path to language confidence"
       />
@@ -86,16 +81,13 @@ export default function AboutPage() {
               Help learners move from understanding to confident action
             </h2>
 
-            <p className="mt-5 text-lg leading-8 text-[#55634D]">
-              Italir Pothe brings together Italian courses, everyday language
-              practice, career preparation, CV support, live webinars
-              and assessments.
+            <p className="mt-5 text-lg leading-8 text-[#55634D]" lang="bn">
+              ইতালিয়ান কোর্স, প্রতিদিনের ভাষার অনুশীলন, কাজের প্রস্তুতি, CV
+              তৈরি, লাইভ ওয়েবিনার ও পরীক্ষা, সব Italir Pothe-তে একসঙ্গে।
             </p>
 
-            <p className="mt-4 leading-8 text-[#55634D]">
-              Printed learning materials extend that experience beyond the app
-              and provide learners with another practical way to study
-              consistently.
+            <p className="mt-4 leading-8 text-[#55634D]" lang="bn">
+              অ্যাপের পাশাপাশি আছে ছাপা বই, যাতে নিয়মিত পড়া আরও সহজ হয়।
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -118,7 +110,9 @@ export default function AboutPage() {
                   {title}
                 </h3>
 
-                <p className="mt-3 leading-7 text-[#55634D]">{description}</p>
+                <p className="mt-3 leading-7 text-[#55634D]" lang="bn">
+                  {description}
+                </p>
               </article>
             ))}
           </div>
@@ -136,9 +130,9 @@ export default function AboutPage() {
               Learn together and stay connected
             </h2>
 
-            <p className="mt-5 text-lg leading-8 text-[#55634D]">
-              Follow our official page for Italir Pothe updates and join our
-              Facebook group to connect with other Italian-language learners.
+            <p className="mt-5 text-lg leading-8 text-[#55634D]" lang="bn">
+              নতুন খবরের জন্য আমাদের পেজ ফলো করুন, আর অন্য শিক্ষার্থীদের সঙ্গে
+              যুক্ত হতে Facebook গ্রুপে যোগ দিন।
             </p>
           </div>
 
@@ -157,7 +151,9 @@ export default function AboutPage() {
                     {title}
                   </h3>
 
-                  <p className="mt-3 leading-7 text-[#55634D]">{description}</p>
+                  <p className="mt-3 leading-7 text-[#55634D]" lang="bn">
+                    {description}
+                  </p>
 
                   <a
                     href={href}

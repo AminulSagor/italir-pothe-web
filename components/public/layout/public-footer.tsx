@@ -6,6 +6,7 @@ import {
   PUBLIC_NAVIGATION,
   PUBLIC_SITE_CONFIG,
 } from "@/constant/public-site.constant";
+import { WhatsAppIcon } from "../shared/whatsapp-link";
 import { YouTubeIcon } from "../shared/youtube-icon";
 
 const legalLinks = [
@@ -55,7 +56,7 @@ export function PublicFooter() {
           </h2>
 
           <ul className="mt-5 space-y-3">
-            {PUBLIC_NAVIGATION.slice(0, 5).map((item) => (
+            {PUBLIC_NAVIGATION.slice(0, 4).map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
@@ -74,7 +75,7 @@ export function PublicFooter() {
           </h2>
 
           <ul className="mt-5 space-y-3">
-            {[...PUBLIC_NAVIGATION.slice(5), ...legalLinks].map((item) => (
+            {[...PUBLIC_NAVIGATION.slice(4), ...legalLinks].map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
@@ -140,6 +141,22 @@ export function PublicFooter() {
             </a>
 
             <a
+              href={PUBLIC_SITE_CONFIG.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Contact Italir Pothe on WhatsApp"
+              className="flex items-center gap-3 rounded-2xl bg-white/5 p-4 text-sm text-white/75 transition hover:bg-white/10 hover:text-white"
+            >
+              <WhatsAppIcon className="shrink-0 text-[#C9D6C1]" size={19} />
+
+              <span className="flex-1">
+                WhatsApp {PUBLIC_SITE_CONFIG.whatsappNumber}
+              </span>
+
+              <ArrowUpRight aria-hidden="true" size={17} />
+            </a>
+
+            <a
               href={`mailto:${PUBLIC_SITE_CONFIG.contactEmail}`}
               className="flex items-center gap-3 rounded-2xl bg-white/5 p-4 text-sm text-white/75 transition hover:bg-white/10 hover:text-white"
             >
@@ -161,7 +178,7 @@ export function PublicFooter() {
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-white/50 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
           <p>© {new Date().getFullYear()} Italir Pothe. All rights reserved.</p>
 
-          <p>Practical Italian learning with Bangla-friendly guidance.</p>
+          <p>বাংলায় সহজে ইতালিয়ান শিখুন।</p>
         </div>
       </div>
     </footer>

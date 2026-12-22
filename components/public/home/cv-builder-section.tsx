@@ -1,27 +1,31 @@
 import { Check } from "lucide-react";
 
 const features = [
-  "7 CV designs, professional and standard",
-  "Save a draft and finish it later",
-  "Get your CV as a PDF",
+  "৭টি CV ডিজাইন",
+  "ড্রাফট সেভ করে পরে শেষ করুন",
+  "PDF হিসেবে CV নিন",
 ];
 
 export function CvBuilderSection() {
   return (
-    <section className="bg-[#F3F5F1] py-20 text-[#12240A] sm:py-24">
+    <section className="bg-white py-16 text-[#12240A] sm:py-20">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8">
         <div>
+          <p className="mb-3 text-lg font-bold text-[#276302]">CV Builder</p>
           <h2
             className="text-3xl font-extrabold leading-[1.35] sm:text-[2.75rem] sm:leading-[1.3]"
             lang="bn"
           >
             কাজের জন্য নিজের CV নিজেই বানান
           </h2>
-          <p className="mt-4 max-w-xl text-lg leading-8 text-[#55634D]">
-            Choose a design, fill in your details and your CV is ready to send
-            to employers. You make it yourself, right in the app.
+          <p
+            className="mt-4 max-w-xl text-lg leading-8 text-[#55634D]"
+            lang="bn"
+          >
+            অ্যাপে ডিজাইন বেছে নিন, নিজের তথ্য দিন, আর মালিকের কাছে পাঠানোর মতো
+            CV তৈরি করুন।
           </p>
-          <ul className="mt-7 grid gap-3 text-lg font-semibold">
+          <ul className="mt-7 grid gap-3 text-lg font-semibold" lang="bn">
             {features.map((feature) => (
               <li className="flex items-start gap-3" key={feature}>
                 <Check
@@ -52,7 +56,10 @@ function CvIllustration() {
     >
       <rect fill="#DDE1D9" height="410" rx="18" width="300" x="34" y="26" />
       <rect fill="#fff" height="410" rx="18" width="300" x="14" y="8" />
-      <path d="M14 26a18 18 0 0 1 18-18h264a18 18 0 0 1 18 18v84H14Z" fill="#12240A" />
+      <path
+        d="M14 26a18 18 0 0 1 18-18h264a18 18 0 0 1 18 18v84H14Z"
+        fill="#12240A"
+      />
       <circle cx="262" cy="59" fill="#fff" r="32" />
       <circle cx="262" cy="50" fill="#12240A" r="11" />
       <path d="M242 78a20 16 0 0 1 40 0Z" fill="#12240A" />

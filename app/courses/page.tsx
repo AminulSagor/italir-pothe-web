@@ -22,22 +22,25 @@ export default function CoursesPage() {
             <DownloadAppButton store="app-store" size="lg" />
           </>
         }
-        description="Learn through structured lessons, practical examples, speaking activities, quizzes and measurable progress."
+        description="ধাপে ধাপে লেসন, বাস্তব উদাহরণ, কথা বলার অনুশীলন ও কুইজ দিয়ে ইতালিয়ান শিখুন, আমাদের মোবাইল অ্যাপে।"
         eyebrow="Italian learning programs"
-        title="Build skills for everyday life and professional growth"
+        title="জীবন ও কাজের জন্য ইতালিয়ান শিখুন, ধাপে ধাপে"
       />
 
-      <CoursePreviewSection showLink={false} />
+      <CoursePreviewSection />
       <ExamPracticeSection />
 
       <section className="bg-[#F3F5F1] py-20 sm:py-24">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <h2 className="text-3xl font-black tracking-[-0.045em] text-[#12240A] sm:text-4xl">
-            Continue learning in the Italir Pothe app
+            আজই অ্যাপে শেখা শুরু করুন
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-[#55634D]">
-            Italir Pothe is available on Google Play and the Apple App Store
-            with courses, activities and progress tracking in one place.
+          <p
+            className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-[#55634D]"
+            lang="bn"
+          >
+            সব কোর্স, অনুশীলন আর আপনার অগ্রগতি এক অ্যাপে। Google Play ও App
+            Store থেকে ডাউনলোড করুন।
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <DownloadAppButton size="lg" />

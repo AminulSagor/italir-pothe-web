@@ -11,6 +11,7 @@ import {
 import { ContactForm } from "@/components/public/contact/contact-form";
 import { PublicPageShell } from "@/components/public/layout/public-page-shell";
 import { PageHero } from "@/components/public/shared/page-hero";
+import { WhatsAppLink } from "@/components/public/shared/whatsapp-link";
 import { PUBLIC_SITE_CONFIG } from "@/constant/public-site.constant";
 
 export const metadata: Metadata = {
@@ -22,17 +23,17 @@ export const metadata: Metadata = {
 const enquiryTypes = [
   {
     title: "Courses & app",
-    description: "Questions about learning programs or the mobile app.",
+    description: "কোর্স বা মোবাইল অ্যাপ নিয়ে প্রশ্ন।",
     icon: Mail,
   },
   {
     title: "Books",
-    description: "Questions about the printed learning guide.",
+    description: "ছাপা বই নিয়ে প্রশ্ন।",
     icon: BookOpen,
   },
   {
     title: "Webinars",
-    description: "Questions about live online sessions.",
+    description: "অনলাইন লাইভ সেশন নিয়ে প্রশ্ন।",
     icon: Presentation,
   },
 ] as const;
@@ -40,16 +41,14 @@ const enquiryTypes = [
 const socialLinks = [
   {
     title: "Facebook Page",
-    description:
-      "Follow our official page for announcements, learning content and upcoming events.",
+    description: "নতুন খবর, শেখার কনটেন্ট ও ইভেন্টের জন্য আমাদের পেজ ফলো করুন।",
     href: PUBLIC_SITE_CONFIG.facebookPageUrl,
     linkLabel: "Visit Facebook Page",
     icon: Megaphone,
   },
   {
     title: "Facebook Community",
-    description:
-      "Join other learners to ask questions, discuss lessons and receive community updates.",
+    description: "অন্য শিক্ষার্থীদের সঙ্গে প্রশ্ন ও লেসন নিয়ে কথা বলুন।",
     href: PUBLIC_SITE_CONFIG.facebookGroupUrl,
     linkLabel: "Join Facebook Group",
     icon: UsersRound,
@@ -60,9 +59,9 @@ export default function ContactPage() {
   return (
     <PublicPageShell>
       <PageHero
-        description="Contact us about learning programs, books, webinars or business enquiries."
+        description="কোর্স, বই, ওয়েবিনার বা ব্যবসায়িক যেকোনো বিষয়ে আমাদের সঙ্গে যোগাযোগ করুন।"
         eyebrow="Contact Italir Pothe"
-        title="How can we help?"
+        title="আমরা কীভাবে সাহায্য করতে পারি?"
       />
 
       <section className="bg-[#F3F5F1] py-20 sm:py-24">
@@ -70,17 +69,18 @@ export default function ContactPage() {
           <div>
             <div className="rounded-[2rem] bg-[#12240A] p-7 text-white sm:p-8">
               <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#C9D6C1]">
-                Direct email
+                WhatsApp &amp; email
               </p>
 
               <h2 className="mt-3 text-3xl font-black tracking-[-0.04em]">
                 Talk to our team
               </h2>
 
-              <p className="mt-4 leading-7 text-white/65">
-                Send your enquiry and include enough detail so we can respond
-                clearly.
+              <p className="mt-4 leading-7 text-white/65" lang="bn">
+                আপনার প্রশ্ন WhatsApp বা ইমেইলে লিখুন।
               </p>
+
+              <WhatsAppLink className="mt-6" onDark />
 
               <a
                 href={`mailto:${PUBLIC_SITE_CONFIG.contactEmail}`}
@@ -103,7 +103,10 @@ export default function ContactPage() {
                   <div>
                     <h3 className="font-black text-[#12240A]">{title}</h3>
 
-                    <p className="mt-1 text-sm leading-6 text-[#55634D]">
+                    <p
+                      className="mt-1 text-sm leading-6 text-[#55634D]"
+                      lang="bn"
+                    >
                       {description}
                     </p>
                   </div>
@@ -125,9 +128,9 @@ export default function ContactPage() {
               Follow updates and join the community
             </h2>
 
-            <p className="mt-4 leading-7 text-[#55634D]">
-              Follow our official Facebook page for announcements and join our
-              learner group for discussions, questions and community support.
+            <p className="mt-4 leading-7 text-[#55634D]" lang="bn">
+              নতুন খবরের জন্য Facebook পেজ ফলো করুন, আর প্রশ্ন ও আলোচনার জন্য
+              গ্রুপে যোগ দিন।
             </p>
           </div>
 
@@ -146,7 +149,9 @@ export default function ContactPage() {
                     {title}
                   </h3>
 
-                  <p className="mt-3 leading-7 text-[#55634D]">{description}</p>
+                  <p className="mt-3 leading-7 text-[#55634D]" lang="bn">
+                    {description}
+                  </p>
 
                   <a
                     href={href}

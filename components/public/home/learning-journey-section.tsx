@@ -7,20 +7,17 @@ const journey = [
   {
     step: "01",
     title: "Start with your level",
-    description:
-      "Follow structured lessons designed to build a clear foundation.",
+    description: "ধাপে ধাপে লেসন করে শক্ত ভিত্তি তৈরি করুন।",
   },
   {
     step: "02",
     title: "Practice real Italian",
-    description:
-      "Use vocabulary, grammar, speaking and everyday situation exercises.",
+    description: "শব্দ, গ্রামার, কথা বলা ও প্রতিদিনের পরিস্থিতির অনুশীলন করুন।",
   },
   {
     step: "03",
     title: "Complete assessments",
-    description:
-      "Measure progress through quizzes, final exams and guided evaluation.",
+    description: "কুইজ ও ফাইনাল পরীক্ষা দিয়ে নিজের অগ্রগতি দেখুন।",
   },
 ];
 
@@ -30,7 +27,7 @@ export function LearningJourneySection() {
       <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
         <div>
           <SectionHeading
-            description="A clear path keeps learning practical and progress visible from the first lesson to the final exam."
+            description="প্রথম লেসন থেকে ফাইনাল পরীক্ষা পর্যন্ত একটি পরিষ্কার পথ।"
             eyebrow="How it works"
             title="A guided learning journey"
           />
@@ -61,7 +58,7 @@ export function LearningJourneySection() {
               <h3 className="relative mt-4 text-xl font-black tracking-[-0.03em] text-[#12240A]">
                 {item.title}
               </h3>
-              <p className="relative mt-3 leading-7 text-[#55634D]">
+              <p className="relative mt-3 leading-7 text-[#55634D]" lang="bn">
                 {item.description}
               </p>
             </article>

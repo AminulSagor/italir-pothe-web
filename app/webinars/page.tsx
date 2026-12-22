@@ -29,9 +29,9 @@ export default function WebinarsPage() {
             <DownloadAppButton store="app-store" size="lg" />
           </>
         }
-        description="Interactive online sessions for practical language learning, career preparation and direct questions."
+        description="ভাষা শেখা, কাজের প্রস্তুতি আর সরাসরি প্রশ্নোত্তরের জন্য অনলাইন লাইভ সেশন।"
         eyebrow="Live learning experiences"
-        title="Learn together through focused webinars"
+        title="লাইভ ওয়েবিনারে একসঙ্গে শিখুন"
       />
 
       <section className="bg-white py-20 sm:py-24">
@@ -51,7 +51,7 @@ export default function WebinarsPage() {
                   <h2 className="mt-6 text-2xl font-black tracking-[-0.04em] text-[#12240A]">
                     {category.title}
                   </h2>
-                  <p className="mt-3 leading-7 text-[#55634D]">
+                  <p className="mt-3 leading-7 text-[#55634D]" lang="bn">
                     {category.description}
                   </p>
                 </article>
@@ -68,9 +68,9 @@ export default function WebinarsPage() {
                 <h2 className="text-2xl font-black tracking-[-0.04em]">
                   Webinar schedule coming soon
                 </h2>
-                <p className="mt-3 leading-7 text-white/65">
-                  Dates, topics and joining instructions will be announced
-                  through official Italir Pothe channels and the mobile app.
+                <p className="mt-3 leading-7 text-white/65" lang="bn">
+                  তারিখ, বিষয় ও যোগ দেওয়ার নিয়ম আমাদের অফিসিয়াল পেজ ও মোবাইল
+                  অ্যাপে জানানো হবে।
                 </p>
               </div>
             </div>

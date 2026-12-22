@@ -20,7 +20,7 @@ export function PageHero({
           <p className="text-sm font-extrabold uppercase tracking-[0.2em] text-[#276302]">
             {eyebrow}
           </p>
-          <h1 className="mt-4 max-w-4xl text-4xl font-extrabold tracking-[-0.03em] text-[#12240A] sm:text-5xl lg:text-6xl">
+          <h1 className="mt-4 max-w-4xl text-4xl font-extrabold leading-[1.25] tracking-[-0.01em] text-[#12240A] sm:text-5xl lg:text-6xl">
             {title}
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-[#55634D] sm:text-xl">

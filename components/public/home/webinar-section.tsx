@@ -20,9 +20,12 @@ export function WebinarSection() {
               Webinars that make learning more interactive
             </h2>
 
-            <p className="mt-5 max-w-2xl text-base leading-8 text-[#E9ECE6] sm:text-lg">
-              Join interactive sessions for language practice, career
-              preparation and live questions with the learning community.
+            <p
+              className="mt-5 max-w-2xl text-base leading-8 text-[#E9ECE6] sm:text-lg"
+              lang="bn"
+            >
+              ভাষার অনুশীলন, কাজের প্রস্তুতি আর সরাসরি প্রশ্নোত্তরের জন্য লাইভ
+              সেশনে যোগ দিন।
             </p>
 
             <Link
@@ -36,9 +39,9 @@ export function WebinarSection() {
 
           <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
             {[
-              { icon: Video, label: "Live guided sessions" },
-              { icon: MessageSquareText, label: "Interactive questions" },
-              { icon: CalendarDays, label: "Upcoming schedule announcements" },
+              { icon: Video, label: "লাইভ সেশন" },
+              { icon: MessageSquareText, label: "সরাসরি প্রশ্নোত্তর" },
+              { icon: CalendarDays, label: "আগামী সেশনের সময়সূচি" },
             ].map(({ icon: Icon, label }) => (
               <div
                 className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur"
@@ -47,7 +50,9 @@ export function WebinarSection() {
                 <span className="grid size-11 place-items-center rounded-2xl bg-white text-[#276302]">
                   <Icon aria-hidden="true" size={21} />
                 </span>
-                <span className="font-bold">{label}</span>
+                <span className="font-bold" lang="bn">
+                  {label}
+                </span>
               </div>
             ))}
           </div>
