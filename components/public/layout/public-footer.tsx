@@ -34,7 +34,7 @@ export function PublicFooter() {
           </h2>
 
           <ul className="mt-5 space-y-3">
-            {PUBLIC_NAVIGATION.slice(0, 4).map((item) => (
+            {PUBLIC_NAVIGATION.slice(0, 5).map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
@@ -53,7 +53,7 @@ export function PublicFooter() {
           </h2>
 
           <ul className="mt-5 space-y-3">
-            {[...PUBLIC_NAVIGATION.slice(4), ...legalLinks].map((item) => (
+            {[...PUBLIC_NAVIGATION.slice(5), ...legalLinks].map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}

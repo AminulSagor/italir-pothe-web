@@ -1,0 +1,43 @@
+/** Text may contain **bold** and [label](href). */
+export type BlogBlock =
+  | { type: "heading"; text: string }
+  | { type: "paragraph"; text: string }
+  | { type: "list"; items: string[]; ordered?: boolean }
+  | { type: "table"; head: string[]; rows: string[][] }
+  | { type: "note"; title: string; text: string };
+
+export type BlogCategory = "work" | "language";
+
+export type BlogIcon =
+  | "alphabet"
+  | "book"
+  | "coins"
+  | "cv"
+  | "document"
+  | "exam"
+  | "job"
+  | "permit"
+  | "phrases"
+  | "visa";
+
+/** What the reader is offered at the end of the post. */
+export type BlogOffer = "app" | "book" | "course" | "cv";
+
+export interface BlogPost {
+  slug: string;
+  title: string;
+  /** Shorter title for the Google result. */
+  seoTitle: string;
+  description: string;
+  category: BlogCategory;
+  icon: BlogIcon;
+  /** Short Italian words shown on the cover. */
+  coverText: string;
+  publishedAt: string;
+  updatedAt: string;
+  intro: string;
+  blocks: BlogBlock[];
+  faq: { question: string; answer: string }[];
+  sources: { label: string; href: string }[];
+  offer: BlogOffer;
+}

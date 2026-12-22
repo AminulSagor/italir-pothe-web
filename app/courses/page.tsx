@@ -7,6 +7,7 @@ import { DownloadAppButton } from "@/components/public/shared/download-app-butto
 import { PageHero } from "@/components/public/shared/page-hero";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/courses" },
   title: "Courses",
   description:
     "Explore practical Italian language, speaking and career-focused learning programs from Italir Pothe.",

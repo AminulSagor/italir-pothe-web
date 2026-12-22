@@ -10,6 +10,7 @@ import { YouTubeIcon } from "@/components/public/shared/youtube-icon";
 import { PUBLIC_SITE_CONFIG } from "@/constant/public-site.constant";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact",
   description:
     "Contact Italir Pothe for course, book, webinar or business enquiries.",

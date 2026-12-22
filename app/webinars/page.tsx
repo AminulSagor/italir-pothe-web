@@ -8,6 +8,7 @@ import { WEBINAR_CATEGORIES } from "@/constant/public-site.constant";
 import type { WebinarCategory } from "@/types/public-site/public-site.type";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/webinars" },
   title: "Webinars",
   description:
     "Learn about upcoming Italir Pothe language workshops, career discussions and live question sessions.",

@@ -6,6 +6,7 @@ import { PublicPageShell } from "@/components/public/layout/public-page-shell";
 import { supportEmail } from "@/components/legal/legal-content";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/account-deletion" },
   title: "Account Deletion",
   description:
     "Permanently delete an Italir Pothe account using email or phone verification.",

@@ -27,6 +27,7 @@ export const PUBLIC_NAVIGATION: PublicNavigationItem[] = [
   { label: "Courses", href: "/courses" },
   { label: "Books", href: "/books" },
   { label: "Webinars", href: "/webinars" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 

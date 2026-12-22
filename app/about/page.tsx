@@ -15,6 +15,7 @@ import { PUBLIC_SITE_CONFIG } from "@/constant/public-site.constant";
 import { YouTubeIcon } from "@/components/public/shared/youtube-icon";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About",
   description:
     "Learn about Italir Pothe and its practical approach to Italian language and career learning.",

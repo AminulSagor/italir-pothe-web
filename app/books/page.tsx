@@ -10,6 +10,7 @@ import { PageHero } from "@/components/public/shared/page-hero";
 import { WhatsAppLink } from "@/components/public/shared/whatsapp-link";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/books" },
   title: "Books",
   description:
     "Discover Italir Pothe printed resources for learning Italian with Bangla-friendly guidance.",

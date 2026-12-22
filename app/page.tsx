@@ -12,6 +12,7 @@ import { PublicPageShell } from "@/components/public/layout/public-page-shell";
 import { WhatsAppBanner } from "@/components/public/shared/whatsapp-banner";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/" },
   title: "Learn Italian with Bangla-Friendly Guidance",
   description:
     "Explore Italir Pothe courses, career learning, CILS A2 exam practice, CV builder, live webinars and printed Italian-learning books.",

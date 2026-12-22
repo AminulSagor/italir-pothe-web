@@ -27,7 +27,7 @@ const notoSansBengali = Noto_Sans_Bengali({
 });
 
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000";
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://italirpothe.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -70,14 +70,9 @@ export const metadata: Metadata = {
     telephone: false,
   },
 
-  alternates: {
-    canonical: "/",
-  },
-
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "/",
     siteName: "Italir Pothe",
     title: "Italir Pothe | Learn Italian with Bangla Guidance",
     description:
