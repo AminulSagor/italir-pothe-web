@@ -6,6 +6,7 @@ import {
   ListeningVisual,
   SpeakingVisual,
 } from "@/components/public/home/feature-visuals";
+import { WhatsAppBanner } from "@/components/public/shared/whatsapp-banner";
 
 /** Everything a course can have. Each course shows the full list. */
 const parts = [
@@ -51,14 +52,14 @@ const courses: Course[] = [
   },
 ];
 
-/** The pro card is dark and the free cards are white; the rest is the same. */
+/** The pro card is green and the free cards are white; the rest is the same. */
 const cardStyles = {
   PRO: {
-    card: "bg-[#12240A] text-white",
-    muted: "text-white/70",
-    tag: "bg-white text-[#12240A]",
-    line: "border-white/15",
-    check: "bg-white text-[#12240A]",
+    card: "bg-[#276302] text-white",
+    muted: "text-white/85",
+    tag: "bg-white text-[#276302]",
+    line: "border-white/25",
+    check: "bg-white text-[#276302]",
   },
   FREE: {
     card: "bg-white text-[#12240A]",
@@ -72,7 +73,8 @@ const cardStyles = {
 export function CoursePreviewSection() {
   return (
     <section className="bg-[#F3F5F1] pb-16 text-[#12240A] sm:pb-24" lang="bn">
-      <div className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 sm:pt-20 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 sm:pt-8 lg:px-8">
+        <WhatsAppBanner className="mb-14 sm:mb-20" topic="কোর্সের জন্য" />
         <h2 className="text-4xl font-bold leading-[1.3] sm:text-6xl sm:leading-[1.2]">
           মোবাইল অ্যাপের রেকর্ডেড কোর্স
         </h2>

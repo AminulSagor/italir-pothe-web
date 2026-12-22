@@ -9,6 +9,7 @@ import { FinalCtaSection } from "@/components/public/home/final-cta-section";
 import { HeroSection } from "@/components/public/home/hero-section";
 import { ProCourseSection } from "@/components/public/home/pro-course-section";
 import { PublicPageShell } from "@/components/public/layout/public-page-shell";
+import { WhatsAppBanner } from "@/components/public/shared/whatsapp-banner";
 
 export const metadata: Metadata = {
   title: "Learn Italian with Bangla-Friendly Guidance",
@@ -24,6 +25,9 @@ export default function HomePage() {
       <CvBuilderSection />
       <CareerTracksSection />
       <ProCourseSection />
+      <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8">
+        <WhatsAppBanner topic="প্রো কোর্স ও বইয়ের জন্য" />
+      </div>
       <BookSection />
       <DailyPracticeSection />
       <FinalCtaSection />

@@ -1,10 +1,6 @@
 import { Check } from "lucide-react";
 
-const features = [
-  "Europass ফরম্যাট",
-  "ATS-সহ",
-  "Professional আর Standard, দুটোই আছে",
-];
+const features = ["ATS", "Professional & Standard"];
 
 export function CvBuilderSection() {
   return (
