@@ -16,6 +16,12 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import {
+  AppInnerScreens,
+  sceneDelay,
+  type AppScene,
+} from "@/components/public/home/app-inner-screens";
+
 interface TileProps {
   label: string;
   icon: LucideIcon;
@@ -23,25 +29,58 @@ interface TileProps {
   iconColor: string;
   /** Background, border and text colours of the tile. */
   tileColor: string;
+  /** Screen that opens when this tile is tapped in the animation. */
+  scene?: AppScene;
 }
 
-function SmallTile({ label, icon: Icon, iconColor, tileColor }: TileProps) {
+/** The finger tap shown on a tile just before its screen opens. */
+function Tap({ scene }: { scene?: AppScene }) {
+  if (!scene) return null;
+
   return (
-    <div className={`rounded-[1.4rem] border-b-[3px] p-3 ${tileColor}`}>
+    <span className="absolute inset-0 grid place-items-center">
+      <span
+        className="app-scene-finger size-11 rounded-full border-2 border-white bg-[#12240A]/45 shadow-lg"
+        style={sceneDelay(scene)}
+      />
+    </span>
+  );
+}
+
+function SmallTile({
+  label,
+  icon: Icon,
+  iconColor,
+  tileColor,
+  scene,
+}: TileProps) {
+  return (
+    <div
+      className={`relative rounded-[1.4rem] border-b-[3px] p-3 ${tileColor} ${scene ? "app-scene-press" : ""}`}
+      style={scene && sceneDelay(scene)}
+    >
       <span
         className={`grid size-9 place-items-center rounded-xl text-white ${iconColor}`}
       >
         <Icon size={18} />
       </span>
       <span className="mt-2.5 block text-[13px] font-bold">{label}</span>
+      <Tap scene={scene} />
     </div>
   );
 }
 
-function WideTile({ label, icon: Icon, iconColor, tileColor }: TileProps) {
+function WideTile({
+  label,
+  icon: Icon,
+  iconColor,
+  tileColor,
+  scene,
+}: TileProps) {
   return (
     <div
-      className={`flex items-center gap-3 rounded-[1.6rem] border-b-[3px] p-3 ${tileColor}`}
+      className={`relative flex items-center gap-3 rounded-[1.6rem] border-b-[3px] p-3 ${tileColor} ${scene ? "app-scene-press" : ""}`}
+      style={scene && sceneDelay(scene)}
     >
       <span
         className={`grid size-9 place-items-center rounded-xl text-white ${iconColor}`}
@@ -52,6 +91,7 @@ function WideTile({ label, icon: Icon, iconColor, tileColor }: TileProps) {
       <span className="grid size-7 place-items-center rounded-full bg-white">
         <ChevronRight size={15} />
       </span>
+      <Tap scene={scene} />
     </div>
   );
 }
@@ -60,13 +100,14 @@ const weekDays = ["M", "T", "W", "T", "F", "S", "S"];
 
 /**
  * The app's new home screen, drawn in code from the app design so that it
- * stays sharp at every size. It is a picture, so nothing in it is clickable.
+ * stays sharp at every size. It plays a short loop that taps a tile and opens
+ * its screen. It is a picture, so nothing in it is clickable.
  */
 export function AppHomeScreen({ className = "" }: { className?: string }) {
   return (
     <div
       aria-label="Home screen of the Italir Pothe app, with courses, skill builders, CEFR level test, CILS practice and a daily streak"
-      className={`overflow-hidden rounded-[2.5rem] border-[9px] border-[#0E1C07] bg-[#FAFAFA] text-left text-[#1B1F19] ${className}`}
+      className={`app-scene relative overflow-hidden rounded-[2.5rem] border-[9px] border-[#0E1C07] bg-[#FAFAFA] text-left text-[#1B1F19] ${className}`}
       role="img"
     >
       <div aria-hidden="true" className="space-y-3 px-4 pb-5 pt-6">
@@ -84,7 +125,10 @@ export function AppHomeScreen({ className = "" }: { className?: string }) {
           <MessageSquare className="text-[#3A7F0D]" size={19} />
         </div>
 
-        <div className="rounded-[1.4rem] bg-[linear-gradient(120deg,#12240A,#2C5E12)] p-4 text-white">
+        <div
+          className="app-scene-press relative rounded-[1.4rem] bg-[linear-gradient(120deg,#12240A,#2C5E12)] p-4 text-white"
+          style={sceneDelay("course")}
+        >
           <span className="block max-w-[11rem] text-[15px] font-semibold leading-snug">
             <span lang="bn">ইতালিয়ান ভাষা সহজ পাঠ</span>
           </span>
@@ -97,6 +141,7 @@ export function AppHomeScreen({ className = "" }: { className?: string }) {
               Resume
             </span>
           </span>
+          <Tap scene="course" />
         </div>
 
         <div className="flex items-center gap-3 rounded-[1.6rem] border-b-[3px] border-[#A5DC86] bg-[#C6F3AC] p-3">
@@ -117,12 +162,14 @@ export function AppHomeScreen({ className = "" }: { className?: string }) {
             icon={Zap}
             iconColor="bg-[#12A37B]"
             label="Important Verbs"
+            scene="verbs"
             tileColor="border-[#A9EBCF] bg-[#E2FAF0] text-[#0E4735]"
           />
           <SmallTile
             icon={LifeBuoy}
             iconColor="bg-[#F58A0B]"
             label="Survival Italian"
+            scene="survival"
             tileColor="border-[#F5D85A] bg-[#FFF4CC] text-[#5B3A06]"
           />
         </div>
@@ -130,6 +177,7 @@ export function AppHomeScreen({ className = "" }: { className?: string }) {
           icon={BriefcaseBusiness}
           iconColor="bg-[#1F7AEA]"
           label="Career Tracks"
+          scene="career"
           tileColor="border-[#B4DDFB] bg-[#E6F3FF] text-[#14486F]"
         />
         <div className="grid grid-cols-2 gap-3">
@@ -200,6 +248,9 @@ export function AppHomeScreen({ className = "" }: { className?: string }) {
             <span className="block h-full w-2/3 rounded-full bg-[#DB2777]" />
           </span>
         </div>
+      </div>
+      <div aria-hidden="true">
+        <AppInnerScreens />
       </div>
     </div>
   );
