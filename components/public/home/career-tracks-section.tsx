@@ -60,7 +60,7 @@ export function CareerTracksSection() {
           <ul className="mt-9 grid gap-3">
             {tracks.map(({ italian, bangla, sentences, icon: Icon }) => (
               <li
-                className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-3xl bg-[#F3F5F1] p-4 sm:p-5"
+                className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl bg-[#F3F5F1] p-4 sm:p-5"
                 key={italian}
               >
                 <span className="grid size-12 shrink-0 place-items-center rounded-full bg-[#276302] text-white">
@@ -79,7 +79,7 @@ export function CareerTracksSection() {
                 </span>
                 {sentences && (
                   <span
-                    className="rounded-full bg-[#84FA42] px-4 py-1.5 text-sm font-bold text-[#12300A]"
+                    className="rounded-full bg-white px-4 py-1.5 text-sm font-bold text-[#276302]"
                     lang="bn"
                   >
                     {sentences}

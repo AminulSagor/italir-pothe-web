@@ -14,7 +14,6 @@ export function BookSection() {
     <section className="bg-[#12240A] py-20 text-white sm:py-24">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:px-8">
         <div className="relative mx-auto w-full max-w-[430px]">
-          <div className="absolute -inset-5 rounded-[2.5rem] bg-[#84FA42]/20 blur-2xl" />
           <div className="relative overflow-hidden rounded-[2rem] border border-white/15 bg-white/5 p-4 shadow-2xl">
             <div className="relative aspect-[0.73/1] overflow-hidden rounded-[1.4rem] bg-white">
               <Image
@@ -29,7 +28,7 @@ export function BookSection() {
         </div>
 
         <div>
-          <p className="text-sm font-extrabold uppercase tracking-[0.2em] text-[#84FA42]">
+          <p className="text-sm font-extrabold uppercase tracking-[0.2em] text-white/70">
             Italir Pothe books
           </p>
           <h2 className="mt-4 max-w-2xl text-4xl font-black tracking-[-0.05em] sm:text-5xl lg:text-6xl">
@@ -44,7 +43,7 @@ export function BookSection() {
             <div className="flex items-center gap-3 rounded-2xl bg-white/[0.08] p-4">
               <Languages
                 aria-hidden="true"
-                className="text-[#84FA42]"
+                className="text-white/70"
                 size={22}
               />
               <span className="font-bold">Bangla-friendly explanations</span>
@@ -52,7 +51,7 @@ export function BookSection() {
             <div className="flex items-center gap-3 rounded-2xl bg-white/[0.08] p-4">
               <BookOpenCheck
                 aria-hidden="true"
-                className="text-[#84FA42]"
+                className="text-white/70"
                 size={22}
               />
               <span className="font-bold">Grammar and guided learning</span>

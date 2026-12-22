@@ -10,9 +10,9 @@ export function WebinarSection() {
   return (
     <section className="bg-white py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-10 rounded-[2.25rem] bg-gradient-to-br from-[#276302] to-[#1C4A04] px-6 py-10 text-white shadow-[0_24px_70px_rgba(0,82,49,0.20)] sm:px-10 sm:py-12 lg:grid-cols-[1fr_0.8fr] lg:px-14">
+        <div className="grid items-center gap-10 rounded-3xl bg-[#1C4A04] px-6 py-10 text-white sm:px-10 sm:py-12 lg:grid-cols-[1fr_0.8fr] lg:px-14">
           <div>
-            <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#84FA42]">
+            <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-white/70">
               Live learning
             </p>
 
@@ -20,14 +20,14 @@ export function WebinarSection() {
               Webinars that make learning more interactive
             </h2>
 
-            <p className="mt-5 max-w-2xl text-base leading-8 text-[#D4E9DD] sm:text-lg">
+            <p className="mt-5 max-w-2xl text-base leading-8 text-[#E9ECE6] sm:text-lg">
               Join interactive sessions for language practice, career
               preparation and live questions with the learning community.
             </p>
 
             <Link
               href="/webinars"
-              className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white bg-white px-6 font-black !text-[#1C4A04] shadow-sm transition hover:bg-[#E6EFDD] hover:!text-[#1C4A04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1C4A04]"
+              className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white bg-white px-6 font-black !text-[#1C4A04] shadow-sm transition hover:bg-[#F3F5F1] hover:!text-[#1C4A04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1C4A04]"
             >
               Explore Webinars
               <ArrowRight aria-hidden="true" size={18} />

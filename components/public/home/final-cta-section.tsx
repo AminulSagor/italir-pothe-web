@@ -7,7 +7,7 @@ export function FinalCtaSection() {
   return (
     <section className="bg-[#F3F5F1] py-20 sm:py-24">
       <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-        <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-[#E6EFDD] text-[#276302]">
+        <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-[#E9ECE6] text-[#276302]">
           <Smartphone aria-hidden="true" size={27} />
         </span>
 

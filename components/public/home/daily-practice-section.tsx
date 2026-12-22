@@ -23,7 +23,7 @@ export function DailyPracticeSection() {
       <div className="mx-auto grid max-w-7xl gap-5 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
         {practices.map((practice) => (
           <article
-            className="overflow-hidden rounded-[2.25rem] bg-[#276302] px-6 pt-10 text-white sm:px-10 sm:pt-12"
+            className="overflow-hidden rounded-3xl bg-white px-6 pt-10 text-[#12240A] sm:px-10 sm:pt-12"
             key={practice.src}
           >
             <h2
@@ -32,7 +32,7 @@ export function DailyPracticeSection() {
             >
               {practice.title}
             </h2>
-            <p className="mt-3 max-w-md leading-7 text-[#DCEBD2] lg:min-h-[5.25rem]">
+            <p className="mt-3 max-w-md leading-7 text-[#55634D] lg:min-h-[5.25rem]">
               {practice.description}
             </p>
             <div className="mt-9 h-[380px] overflow-hidden">

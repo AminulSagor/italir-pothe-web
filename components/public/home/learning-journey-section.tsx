@@ -32,7 +32,7 @@ const journey = [
 
 export function LearningJourneySection() {
   return (
-    <section className="bg-[#F3F5F1] py-20 sm:py-24">
+    <section className="bg-white py-20 sm:py-24">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
         <div>
           <SectionHeading
@@ -43,7 +43,7 @@ export function LearningJourneySection() {
 
           <Link
             href="/courses"
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#276302] to-[#3A7F0D] px-6 py-3 text-sm font-bold !text-white shadow-[0_10px_24px_rgba(39,99,2,0.22)] transition-all hover:-translate-y-0.5 hover:from-[#1C4A04] hover:to-[#2F6A0A] hover:shadow-[0_14px_30px_rgba(39,99,2,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#84FA42] focus-visible:ring-offset-2"
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#276302] px-6 py-3 text-sm font-bold !text-white transition-all hover:bg-[#1C4A04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#276302] focus-visible:ring-offset-2"
           >
             View learning programs
             <ArrowRight aria-hidden="true" size={17} />
@@ -53,7 +53,7 @@ export function LearningJourneySection() {
         <div className="grid gap-4 sm:grid-cols-2">
           {journey.map((item) => (
             <article
-              className="relative overflow-hidden rounded-[1.75rem] border border-[#DBE7DF] bg-white p-6 shadow-sm"
+              className="relative overflow-hidden rounded-2xl border border-[#DBE7DF] bg-white p-6 shadow-sm"
               key={item.step}
             >
               <span className="absolute right-5 top-4 text-4xl font-black text-[#ECF2EE]">

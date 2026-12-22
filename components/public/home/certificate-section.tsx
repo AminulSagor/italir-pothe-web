@@ -32,7 +32,7 @@ export function CertificateSection() {
           </div>
 
           <Link
-            className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#276302] to-[#3A7F0D] px-6 font-bold !text-white shadow-[0_10px_24px_rgba(39,99,2,0.22)] transition-all hover:-translate-y-0.5 hover:from-[#1C4A04] hover:to-[#2F6A0A] hover:shadow-[0_14px_30px_rgba(39,99,2,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#84FA42] focus-visible:ring-offset-2"
+            className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#276302] px-6 font-bold !text-white transition-all hover:bg-[#1C4A04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#276302] focus-visible:ring-offset-2"
             href="/certificates/verify"
           >
             Verify a Certificate
@@ -41,8 +41,7 @@ export function CertificateSection() {
         </div>
 
         <div className="relative mx-auto w-full max-w-lg">
-          <div className="absolute -inset-6 rounded-[3rem] bg-[#E6EFDD] blur-2xl" />
-          <div className="relative rounded-[2rem] border border-[#CEE2D5] bg-white p-6 shadow-[0_24px_70px_rgba(21,74,45,0.13)] sm:p-8">
+          <div className="relative rounded-[2rem] border border-[#CEE2D5] bg-white p-6 sm:p-8">
             <div className="flex items-start justify-between gap-4 border-b border-[#E2EAE5] pb-6">
               <div>
                 <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#276302]">
@@ -52,7 +51,7 @@ export function CertificateSection() {
                   Italian Language Program
                 </h3>
               </div>
-              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-[#E6EFDD] text-[#276302]">
+              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-[#E9ECE6] text-[#276302]">
                 <ShieldCheck aria-hidden="true" size={25} />
               </span>
             </div>

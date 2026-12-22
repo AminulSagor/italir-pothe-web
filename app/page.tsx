@@ -6,6 +6,7 @@ import { BookSection } from "@/components/public/home/book-section";
 import { CareerTracksSection } from "@/components/public/home/career-tracks-section";
 import { CertificateSection } from "@/components/public/home/certificate-section";
 import { CoursePreviewSection } from "@/components/public/home/course-preview-section";
+import { CvBuilderSection } from "@/components/public/home/cv-builder-section";
 import { DailyPracticeSection } from "@/components/public/home/daily-practice-section";
 import { FinalCtaSection } from "@/components/public/home/final-cta-section";
 import { FreeSection } from "@/components/public/home/free-section";
@@ -40,8 +41,9 @@ export default function HomePage() {
         <HeroSection />
         <FreeSection />
         <CareerTracksSection />
-        <DailyPracticeSection />
+        <CvBuilderSection />
         <CoursePreviewSection />
+        <DailyPracticeSection />
         <LearningJourneySection />
         <BookSection />
         <CertificateSection />
