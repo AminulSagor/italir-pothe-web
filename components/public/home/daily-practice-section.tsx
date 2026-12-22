@@ -4,7 +4,7 @@ const practices = [
   {
     title: "প্রতিটি ক্রিয়া, বাংলা অর্থসহ",
     description:
-      "ক্রিয়া খুঁজুন, বাংলা অর্থসহ সব রূপ দেখুন, উচ্চারণ শুনুন এবং দরকারিগুলো সেভ করুন।",
+      "২০০০+ ক্রিয়া থেকে খুঁজুন, বাংলা অর্থসহ সব রূপ দেখুন, উচ্চারণ শুনুন এবং দরকারিগুলো সেভ করুন।",
     src: "/images/app/important-verbs.webp",
     alt: "Important Verbs screen in the app, with Italian verbs and Bangla meanings",
   },
@@ -23,7 +23,7 @@ export function DailyPracticeSection() {
       <div className="mx-auto grid max-w-7xl gap-5 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
         {practices.map((practice) => (
           <article
-            className="overflow-hidden rounded-3xl bg-[#F3F5F1] px-6 pt-10 text-[#12240A] sm:px-10 sm:pt-12"
+            className="overflow-hidden rounded-3xl bg-[#F3F5F1] px-6 py-10 text-[#12240A] sm:px-10 sm:py-12"
             key={practice.src}
           >
             <h2
@@ -38,14 +38,12 @@ export function DailyPracticeSection() {
             >
               {practice.description}
             </p>
-            <div className="mt-9 h-[380px] overflow-hidden">
-              <PhoneFrame
-                alt={practice.alt}
-                className="mx-auto w-[270px] sm:w-[310px]"
-                height={1214}
-                src={practice.src}
-              />
-            </div>
+            <PhoneFrame
+              alt={practice.alt}
+              className="mx-auto mt-9 w-[240px] sm:w-[260px]"
+              height={1214}
+              src={practice.src}
+            />
           </article>
         ))}
       </div>

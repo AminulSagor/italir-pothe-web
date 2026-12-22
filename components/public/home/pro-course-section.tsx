@@ -24,8 +24,8 @@ export function ProCourseSection() {
               ইতালিয়ান ভাষা সহজ পাঠ
             </h2>
             <p className="mt-3 text-lg leading-8 text-white/80">
-              A0 থেকে A2 পর্যন্ত পুরো ইতালিয়ান, সহজ বাংলায়, আমাদের মোবাইল
-              অ্যাপে।
+              A0 থেকে A2 পর্যন্ত পুরো ইতালিয়ান, সহজ বাংলায়, Italir Pothe
+              মোবাইল অ্যাপে।
             </p>
             <Link
               className="mt-7 inline-flex h-14 items-center gap-2 rounded-xl bg-white px-7 text-lg font-bold !text-[#1C4A04] transition hover:bg-[#E9ECE6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1C4A04]"

@@ -86,6 +86,12 @@ export function CareerTracksSection() {
   return (
     <section className="bg-[#F3F5F1] py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <span
+          className="mb-4 inline-block rounded-full bg-[#276302] px-5 py-1.5 text-lg font-extrabold text-white"
+          lang="bn"
+        >
+          সবগুলো ফ্রি
+        </span>
         <h2
           className="max-w-3xl text-3xl font-extrabold leading-[1.35] text-[#12240A] sm:text-[2.75rem] sm:leading-[1.3]"
           lang="bn"
@@ -97,7 +103,7 @@ export function CareerTracksSection() {
           lang="bn"
         >
           আপনার পেশা বেছে নিন এবং কাজের জায়গায় দরকারি ইতালিয়ান বাক্য শিখুন,
-          বাংলা অর্থসহ।
+          বাংলা অর্থসহ। সব বাক্য Italir Pothe অ্যাপের ভেতরেই আছে।
         </p>
 
         <ul className="mt-10 grid gap-3 lg:grid-cols-2">

@@ -2,7 +2,6 @@ import { BookOpen, Smartphone } from "lucide-react";
 import Link from "next/link";
 
 import { DownloadAppButton } from "@/components/public/shared/download-app-button";
-import { WhatsAppLink } from "@/components/public/shared/whatsapp-link";
 
 export function FinalCtaSection() {
   return (
@@ -36,8 +35,6 @@ export function FinalCtaSection() {
             <span lang="bn">বইটি দেখুন</span>
           </Link>
         </div>
-
-        <WhatsAppLink className="mt-6" />
       </div>
     </section>
   );

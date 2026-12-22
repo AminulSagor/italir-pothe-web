@@ -313,6 +313,18 @@ a {
     animation-play-state: paused;
 }
 
+/* App features on the home page: one card after another lights up for 2s. */
+@keyframes app-feature-card {
+    0%, 12.5%, 100% { transform: none; box-shadow: 0 0 0 0 transparent; }
+    2.5%, 10% {
+        transform: translateY(-6px);
+        box-shadow: 0 0 0 3px var(--tone), 0 18px 36px rgba(18, 36, 10, 0.16);
+    }
+}
+
+.app-feature-card { animation: app-feature-card 18s ease-in-out infinite; }
+ul:hover > .app-feature-card { animation-play-state: paused; }
+
 /* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
     html {

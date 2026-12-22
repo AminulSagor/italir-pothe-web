@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Mail, UsersRound } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 
 import { BrandLogo } from "@/components/public/shared/brand-logo";
 import {
@@ -41,9 +41,7 @@ export function PublicFooter() {
     <footer className="border-t border-[#E4E8E1] bg-[#12240A] text-white">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.4fr_0.8fr_0.8fr_1.2fr] lg:px-8 lg:py-16">
         <div className="max-w-sm">
-          <div className="inline-flex rounded-[1.4rem] bg-white px-4 py-3">
-            <BrandLogo />
-          </div>
+          <BrandLogo onDark />
 
           <p className="mt-6 text-sm leading-7 text-white/65">
             {PUBLIC_SITE_CONFIG.shortDescription}
@@ -118,24 +116,6 @@ export function PublicFooter() {
               <FacebookIcon className="shrink-0 text-[#C9D6C1]" size={19} />
 
               <span className="flex-1">Follow our Facebook page</span>
-
-              <ArrowUpRight aria-hidden="true" size={17} />
-            </a>
-
-            <a
-              href={PUBLIC_SITE_CONFIG.facebookGroupUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Join the Italir Pothe Facebook community"
-              className="flex items-center gap-3 rounded-2xl bg-white/5 p-4 text-sm text-white/75 transition hover:bg-white/10 hover:text-white"
-            >
-              <UsersRound
-                aria-hidden="true"
-                className="shrink-0 text-[#C9D6C1]"
-                size={19}
-              />
-
-              <span className="flex-1">Join our Facebook community</span>
 
               <ArrowUpRight aria-hidden="true" size={17} />
             </a>

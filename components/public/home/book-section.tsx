@@ -1,27 +1,14 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
+import { BookCover } from "@/components/public/home/book-cover";
 import { BOOK_FEATURES } from "@/components/public/home/book-features";
-import { WhatsAppLink } from "@/components/public/shared/whatsapp-link";
 
 export function BookSection() {
   return (
     <section className="bg-[#12240A] py-20 text-white sm:py-24">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:px-8">
-        <div className="relative mx-auto w-full max-w-[430px]">
-          <div className="relative overflow-hidden rounded-[2rem] border border-white/15 bg-white/5 p-4 shadow-2xl">
-            <div className="relative aspect-[908/1309] overflow-hidden rounded-[1.4rem] bg-white">
-              <Image
-                alt="Italir Pothe Italian language learning book cover"
-                className="object-cover"
-                fill
-                sizes="(max-width: 640px) 90vw, 430px"
-                src="/images/italir-pothe-book-cover-2026.webp"
-              />
-            </div>
-          </div>
-        </div>
+        <BookCover />
 
         <div>
           <p className="text-sm font-extrabold uppercase tracking-[0.2em] text-white/70">
@@ -71,7 +58,6 @@ export function BookSection() {
               কিছু পৃষ্ঠা পড়ে দেখুন
               <ArrowRight aria-hidden="true" size={18} />
             </Link>
-            <WhatsAppLink className="justify-center" onDark />
           </div>
         </div>
       </div>

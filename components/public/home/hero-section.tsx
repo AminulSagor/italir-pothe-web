@@ -1,15 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import { AppHomeScreen } from "@/components/public/home/app-home-screen";
 import { DownloadAppButton } from "@/components/public/shared/download-app-button";
-import { WhatsAppLink } from "@/components/public/shared/whatsapp-link";
-
-const highlights = [
-  "বাংলায় গ্রামার ব্যাখ্যা",
-  "A0 থেকে A2",
-  "CILS A2 প্রস্তুতি",
-];
 
 export function HeroSection() {
   return (
@@ -44,24 +37,6 @@ export function HeroSection() {
               <ArrowRight aria-hidden="true" size={18} />
             </Link>
           </div>
-
-          <WhatsAppLink className="mt-3 w-full justify-center sm:w-auto" />
-
-          <ul
-            className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-base font-semibold text-[#34422C]"
-            lang="bn"
-          >
-            {highlights.map((label) => (
-              <li className="flex items-center gap-2" key={label}>
-                <Check
-                  aria-hidden="true"
-                  className="text-[#276302]"
-                  size={20}
-                />
-                {label}
-              </li>
-            ))}
-          </ul>
         </div>
 
         <div className="rounded-3xl bg-[#1C4A04] px-6 pt-10 sm:pt-12">
