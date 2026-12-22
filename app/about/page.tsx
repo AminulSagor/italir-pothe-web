@@ -29,6 +29,11 @@ export const metadata: Metadata = {
   openGraph: { title: "About Italir Pothe", description, url: "/about" },
 };
 
+const founders = [
+  { name: "Fahid Hasan", role: "Founder", initials: "FH" },
+  { name: "Shakil Ahmed", role: "Co-founder", initials: "SA" },
+] as const;
+
 const beliefs = [
   {
     title: "অনুশীলন সবচেয়ে বেশি",
@@ -100,14 +105,51 @@ export default function AboutPage() {
             </h2>
             <div className="space-y-5 text-lg leading-[1.85] text-[#34422C] sm:text-xl sm:leading-[1.8]">
               <p>
-                ইতালিতে ভাষা জানলে অনেক কিছু সহজ হয়: কাজ, ডাক্তার, অফিস আর
-                নতুন বন্ধু। কিন্তু বেশির ভাগ বই আর অ্যাপে বাংলায় ব্যাখ্যা থাকে
-                না।
+                ইতালিতে আসার আগে অনেকেই ভাবেন, ইংরেজি জানলেই চলবে, কিংবা অল্প
+                একটু ইতালিয়ান হলেই হবে। দুঃখজনক হলেও সত্য, বাস্তবটা আলাদা।
               </p>
               <p>
-                তাই Italir Pothe। এখানে সবকিছু বাংলায় বোঝানো, ধাপে ধাপে সাজানো,
-                আর প্রতিদিনের জীবনে কাজে লাগে এমনভাবে তৈরি।
+                কয়েক দিনের জন্য বেড়াতে এলে হয়তো কোনোভাবে চলে যায়। কিন্তু এখানে
+                থাকতে, ভালো কাজ খুঁজতে আর প্রতিদিনের দরকার মেটাতে ইতালিয়ান ভাষার
+                বিকল্প নেই। ট্রেনের টিকিট কাটা হোক বা পুলিশ স্টেশনে কথা বলা, ভাষা
+                না জানলে সহজ কাজও কঠিন হয়ে যায়।
               </p>
+              <p>
+                এই ভাষার কারণেই আমাদের অনেকে পিছিয়ে থাকেন, আর প্রতিদিনের জীবনটা
+                কঠিন হয়ে ওঠে।
+              </p>
+              <p className="font-bold text-[#12240A]">
+                সেই পথটা সহজ করতেই Italir Pothe।
+              </p>
+
+              <div className="pt-8">
+                <h3 className="text-2xl font-bold leading-[1.4] text-[#12240A]">
+                  যাঁরা শুরু করেছেন
+                </h3>
+                <ul className="mt-5 grid gap-4 sm:grid-cols-2" lang="en">
+                  {founders.map(({ name, role, initials }) => (
+                    <li
+                      className="flex items-center gap-4 rounded-[1.5rem] border border-[#E4E8E1] p-5"
+                      key={name}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="grid size-16 shrink-0 place-items-center rounded-full bg-[#276302] text-xl font-bold text-white"
+                      >
+                        {initials}
+                      </span>
+                      <span className="leading-snug">
+                        <span className="block text-xl font-bold text-[#12240A]">
+                          {name}
+                        </span>
+                        <span className="mt-1 block text-base text-[#55634D]">
+                          {role}
+                        </span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </section>
