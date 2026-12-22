@@ -22,7 +22,7 @@ const initialState: ContactEnquiryFormState = {
 };
 
 const inputClassName =
-  "mt-2 h-12 w-full rounded-2xl border border-[#C9D8CF] bg-[#FAFCFA] px-4 font-medium text-[#17211D] outline-none transition placeholder:text-[#9AA69F] focus:border-[#0A7C58] focus:ring-4 focus:ring-[#0A7C58]/10";
+  "mt-2 h-12 w-full rounded-2xl border border-[#CDD4C8] bg-[#FFFFFF] px-4 font-medium text-[#12240A] outline-none transition placeholder:text-[#9AA69F] focus:border-[#276302] focus:ring-4 focus:ring-[#276302]/10";
 
 export function ContactForm() {
   const [form, setForm] = useState<ContactEnquiryFormState>(initialState);
@@ -91,7 +91,7 @@ export function ContactForm() {
 
   return (
     <form
-      className="relative rounded-[2rem] border border-[#DCE7E0] bg-white p-6 shadow-[0_20px_60px_rgba(20,70,42,0.09)] sm:p-8"
+      className="relative rounded-[2rem] border border-[#E4E8E1] bg-white p-6 shadow-[0_20px_60px_rgba(20,70,42,0.09)] sm:p-8"
       noValidate
       onSubmit={handleSubmit}
     >
@@ -112,16 +112,16 @@ export function ContactForm() {
       </div>
 
       <div className="flex items-start gap-4">
-        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#E4F7EB] text-[#087448]">
+        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#E9ECE6] text-[#276302]">
           <Mail aria-hidden="true" size={23} />
         </span>
 
         <div>
-          <h2 className="text-2xl font-black tracking-[-0.04em] text-[#17211D]">
+          <h2 className="text-2xl font-black tracking-[-0.04em] text-[#12240A]">
             Send an enquiry
           </h2>
 
-          <p className="mt-2 leading-7 text-[#627067]">
+          <p className="mt-2 leading-7 text-[#55634D]">
             Complete the form and your message will be sent securely to our
             team.
           </p>
@@ -130,7 +130,7 @@ export function ContactForm() {
 
       <div className="mt-7 grid gap-5 sm:grid-cols-2">
         <label
-          className="block text-sm font-bold text-[#334139]"
+          className="block text-sm font-bold text-[#34422C]"
           htmlFor="contact-name"
         >
           Full name
@@ -157,7 +157,7 @@ export function ContactForm() {
         </label>
 
         <label
-          className="block text-sm font-bold text-[#334139]"
+          className="block text-sm font-bold text-[#34422C]"
           htmlFor="contact-email"
         >
           Email address
@@ -186,7 +186,7 @@ export function ContactForm() {
       </div>
 
       <label
-        className="mt-5 block text-sm font-bold text-[#334139]"
+        className="mt-5 block text-sm font-bold text-[#34422C]"
         htmlFor="contact-subject"
       >
         Subject
@@ -214,7 +214,7 @@ export function ContactForm() {
       </label>
 
       <label
-        className="mt-5 block text-sm font-bold text-[#334139]"
+        className="mt-5 block text-sm font-bold text-[#34422C]"
         htmlFor="contact-message"
       >
         Message
@@ -225,7 +225,7 @@ export function ContactForm() {
               : "contact-message-help"
           }
           aria-invalid={Boolean(fieldErrors.message)}
-          className="mt-2 min-h-36 w-full resize-y rounded-2xl border border-[#C9D8CF] bg-[#FAFCFA] px-4 py-3 font-medium text-[#17211D] outline-none transition focus:border-[#0A7C58] focus:ring-4 focus:ring-[#0A7C58]/10"
+          className="mt-2 min-h-36 w-full resize-y rounded-2xl border border-[#CDD4C8] bg-[#FFFFFF] px-4 py-3 font-medium text-[#12240A] outline-none transition focus:border-[#276302] focus:ring-4 focus:ring-[#276302]/10"
           id="contact-message"
           maxLength={3000}
           onChange={(event) => updateField("message", event.target.value)}
@@ -240,7 +240,7 @@ export function ContactForm() {
           </span>
         ) : (
           <span
-            className="mt-2 block text-xs text-[#77847C]"
+            className="mt-2 block text-xs text-[#66735F]"
             id="contact-message-help"
           >
             {form.message.length}/3000 characters
@@ -249,7 +249,7 @@ export function ContactForm() {
       </label>
 
       <button
-        className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#006B3F] px-6 font-bold text-white transition hover:bg-[#005832] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A7C58] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#276302] px-6 font-bold text-white transition hover:bg-[#1C4A04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#276302] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
         disabled={isSubmitting}
         type="submit"
       >

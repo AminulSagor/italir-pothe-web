@@ -1,5 +1,4 @@
 import type {
-  PublicCourse,
   PublicFeature,
   PublicNavigationItem,
   WebinarCategory,
@@ -66,45 +65,6 @@ export const PUBLIC_FEATURES: PublicFeature[] = [
     description:
       "Stay motivated with XP, learning streaks, leagues, achievements and rewards.",
     icon: "trophy",
-  },
-];
-
-export const PUBLIC_COURSES: PublicCourse[] = [
-  {
-    title: "Italian Foundations",
-    description:
-      "Build a strong base in everyday vocabulary, grammar, reading and sentence formation.",
-    level: "Beginner friendly",
-    highlights: [
-      "Grammar guidance",
-      "Vocabulary practice",
-      "Interactive quizzes",
-    ],
-    icon: "languages",
-  },
-  {
-    title: "Everyday & Survival Italian",
-    description:
-      "Learn the phrases and listening skills needed for common daily conversations.",
-    level: "Practical learning",
-    highlights: ["Daily situations", "Useful phrases", "Pronunciation support"],
-    icon: "message-circle",
-  },
-  {
-    title: "Career Italian",
-    description:
-      "Prepare for workplace communication, professional situations and career growth.",
-    level: "Career focused",
-    highlights: ["Workplace language", "Career tracks", "CV preparation"],
-    icon: "briefcase-business",
-  },
-  {
-    title: "Speaking Practice",
-    description:
-      "Improve confidence through guided pronunciation, speaking activities and feedback.",
-    level: "Skill practice",
-    highlights: ["Speaking exercises", "Pronunciation", "Confidence building"],
-    icon: "mic-2",
   },
 ];
 

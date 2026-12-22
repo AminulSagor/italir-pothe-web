@@ -37,11 +37,11 @@ export function FeatureSection() {
 
             return (
               <article
-                className="group rounded-[1.75rem] border border-[#DFE8E2] bg-[#FBFDFC] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#BBD7C5] hover:shadow-[0_18px_50px_rgba(22,60,39,0.10)] sm:p-7"
+                className="group rounded-[1.75rem] border border-[#DFE8E2] bg-[#FFFFFF] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#BBD7C5] hover:shadow-[0_18px_50px_rgba(22,60,39,0.10)] sm:p-7"
                 key={feature.title}
               >
                 <div className="flex items-start justify-between gap-4">
-                  <span className="grid size-12 place-items-center rounded-2xl bg-[#E4F7EB] text-[#087448] transition group-hover:bg-[#006B3F] group-hover:text-white">
+                  <span className="grid size-12 place-items-center rounded-2xl bg-[#E9ECE6] text-[#276302] transition group-hover:bg-[#276302] group-hover:text-white">
                     <Icon aria-hidden="true" size={23} />
                   </span>
                   <span className="text-sm font-black text-[#C0CCC4]">
@@ -51,7 +51,7 @@ export function FeatureSection() {
                 <h3 className="mt-6 text-xl font-black tracking-[-0.03em] text-[#1B2821]">
                   {feature.title}
                 </h3>
-                <p className="mt-3 leading-7 text-[#627067]">
+                <p className="mt-3 leading-7 text-[#55634D]">
                   {feature.description}
                 </p>
               </article>

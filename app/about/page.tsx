@@ -78,21 +78,21 @@ export default function AboutPage() {
       <section className="bg-white py-20 sm:py-24">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
           <div>
-            <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#0A7C58]">
+            <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#276302]">
               Our purpose
             </p>
 
-            <h2 className="mt-3 text-3xl font-black tracking-[-0.045em] text-[#17211D] sm:text-4xl">
+            <h2 className="mt-3 text-3xl font-black tracking-[-0.045em] text-[#12240A] sm:text-4xl">
               Help learners move from understanding to confident action
             </h2>
 
-            <p className="mt-5 text-lg leading-8 text-[#5F6C65]">
+            <p className="mt-5 text-lg leading-8 text-[#55634D]">
               Italir Pothe brings together Italian courses, everyday language
               practice, career preparation, CV support, live webinars
               and assessments.
             </p>
 
-            <p className="mt-4 leading-8 text-[#627067]">
+            <p className="mt-4 leading-8 text-[#55634D]">
               Printed learning materials extend that experience beyond the app
               and provide learners with another practical way to study
               consistently.
@@ -108,35 +108,35 @@ export default function AboutPage() {
             {values.map(({ title, description, icon: Icon }) => (
               <article
                 key={title}
-                className="rounded-[1.75rem] border border-[#DCE7E0] bg-[#FBFDFC] p-6"
+                className="rounded-[1.75rem] border border-[#E4E8E1] bg-[#FFFFFF] p-6"
               >
-                <span className="grid size-12 place-items-center rounded-2xl bg-[#E4F7EB] text-[#087448]">
+                <span className="grid size-12 place-items-center rounded-2xl bg-[#E9ECE6] text-[#276302]">
                   <Icon aria-hidden="true" size={23} />
                 </span>
 
-                <h3 className="mt-5 text-xl font-black tracking-[-0.03em] text-[#17211D]">
+                <h3 className="mt-5 text-xl font-black tracking-[-0.03em] text-[#12240A]">
                   {title}
                 </h3>
 
-                <p className="mt-3 leading-7 text-[#627067]">{description}</p>
+                <p className="mt-3 leading-7 text-[#55634D]">{description}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-[#F4FAF5] py-20 sm:py-24">
+      <section className="bg-[#F3F5F1] py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#0A7C58]">
+            <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#276302]">
               Our community
             </p>
 
-            <h2 className="mt-3 text-3xl font-black tracking-[-0.045em] text-[#17211D] sm:text-4xl">
+            <h2 className="mt-3 text-3xl font-black tracking-[-0.045em] text-[#12240A] sm:text-4xl">
               Learn together and stay connected
             </h2>
 
-            <p className="mt-5 text-lg leading-8 text-[#627067]">
+            <p className="mt-5 text-lg leading-8 text-[#55634D]">
               Follow our official page for Italir Pothe updates and join our
               Facebook group to connect with other Italian-language learners.
             </p>
@@ -147,23 +147,23 @@ export default function AboutPage() {
               ({ title, description, href, linkLabel, icon: Icon }) => (
                 <article
                   key={title}
-                  className="group rounded-[1.75rem] border border-[#DCE7E0] bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+                  className="group rounded-[1.75rem] border border-[#E4E8E1] bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
                 >
-                  <span className="grid size-12 place-items-center rounded-2xl bg-[#E4F7EB] text-[#087448]">
+                  <span className="grid size-12 place-items-center rounded-2xl bg-[#E9ECE6] text-[#276302]">
                     <Icon aria-hidden="true" size={23} />
                   </span>
 
-                  <h3 className="mt-5 text-xl font-black tracking-[-0.03em] text-[#17211D]">
+                  <h3 className="mt-5 text-xl font-black tracking-[-0.03em] text-[#12240A]">
                     {title}
                   </h3>
 
-                  <p className="mt-3 leading-7 text-[#627067]">{description}</p>
+                  <p className="mt-3 leading-7 text-[#55634D]">{description}</p>
 
                   <a
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-6 inline-flex items-center gap-2 font-bold text-[#087448] underline-offset-4 transition hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087448] focus-visible:ring-offset-4"
+                    className="mt-6 inline-flex items-center gap-2 font-bold text-[#276302] underline-offset-4 transition hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#276302] focus-visible:ring-offset-4"
                   >
                     {linkLabel}
 

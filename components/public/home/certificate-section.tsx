@@ -61,7 +61,7 @@ export function CertificateSection() {
               <p className="mt-2 text-3xl font-black tracking-[-0.04em] text-[#12240A]">
                 Learner Name
               </p>
-              <p className="mt-3 text-sm leading-6 text-[#657269]">
+              <p className="mt-3 text-sm leading-6 text-[#55634D]">
                 For successfully completing the required learning activities and
                 final assessment.
               </p>
@@ -74,10 +74,10 @@ export function CertificateSection() {
                 size={22}
               />
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#77847C]">
+                <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#66735F]">
                   Public verification
                 </p>
-                <p className="mt-1 text-sm font-black text-[#25302B]">
+                <p className="mt-1 text-sm font-black text-[#12240A]">
                   Verify with a unique certificate ID
                 </p>
               </div>

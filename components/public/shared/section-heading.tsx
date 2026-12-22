@@ -19,15 +19,15 @@ export function SectionHeading({
   return (
     <div className={alignmentClass}>
       {eyebrow && (
-        <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-[var(--eyebrow-color,#0A7C58)]">
+        <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-[var(--eyebrow-color,#276302)]">
           {eyebrow}
         </p>
       )}
-      <h2 className="mt-3 text-3xl font-black tracking-[-0.045em] text-[#17211D] sm:text-4xl lg:text-5xl">
+      <h2 className="mt-3 text-3xl font-black tracking-[-0.045em] text-[#12240A] sm:text-4xl lg:text-5xl">
         {title}
       </h2>
       {description && (
-        <p className="mt-5 text-base leading-8 text-[#5F6C65] sm:text-lg">
+        <p className="mt-5 text-base leading-8 text-[#55634D] sm:text-lg">
           {description}
         </p>
       )}

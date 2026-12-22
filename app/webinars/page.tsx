@@ -42,16 +42,16 @@ export default function WebinarsPage() {
 
               return (
                 <article
-                  className="rounded-[1.75rem] border border-[#DCE7E0] bg-[#FBFDFC] p-7"
+                  className="rounded-[1.75rem] border border-[#E4E8E1] bg-[#FFFFFF] p-7"
                   key={category.title}
                 >
-                  <span className="grid size-[3.25rem] place-items-center rounded-2xl bg-[#E4F7EB] text-[#087448]">
+                  <span className="grid size-[3.25rem] place-items-center rounded-2xl bg-[#E9ECE6] text-[#276302]">
                     <Icon aria-hidden="true" size={25} />
                   </span>
-                  <h2 className="mt-6 text-2xl font-black tracking-[-0.04em] text-[#17211D]">
+                  <h2 className="mt-6 text-2xl font-black tracking-[-0.04em] text-[#12240A]">
                     {category.title}
                   </h2>
-                  <p className="mt-3 leading-7 text-[#627067]">
+                  <p className="mt-3 leading-7 text-[#55634D]">
                     {category.description}
                   </p>
                 </article>
@@ -59,9 +59,9 @@ export default function WebinarsPage() {
             })}
           </div>
 
-          <div className="mt-12 rounded-[2rem] bg-[#17211D] p-8 text-white sm:p-10 lg:flex lg:items-center lg:justify-between lg:gap-10">
+          <div className="mt-12 rounded-[2rem] bg-[#12240A] p-8 text-white sm:p-10 lg:flex lg:items-center lg:justify-between lg:gap-10">
             <div className="flex max-w-2xl items-start gap-4">
-              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white/10 text-[#8FE0B1]">
+              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white/10 text-[#C9D6C1]">
                 <Video aria-hidden="true" size={24} />
               </span>
               <div>

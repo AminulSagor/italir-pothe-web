@@ -206,12 +206,12 @@ export default function PublicCertificateVerifyClient({
     <main className="min-h-screen overflow-hidden bg-[#F3FAF4] px-5 py-8 text-[#142418]">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between">
         <Link href="/" className="inline-flex items-center gap-3">
-          <span className="flex size-10 items-center justify-center rounded-2xl bg-[#75FF33] text-[#006B3F] shadow-md">
+          <span className="flex size-10 items-center justify-center rounded-2xl bg-[#75FF33] text-[#276302] shadow-md">
             <Award className="size-5" />
           </span>
 
           <span>
-            <span className="block text-sm font-black uppercase tracking-[0.22em] text-[#006B3F]">
+            <span className="block text-sm font-black uppercase tracking-[0.22em] text-[#276302]">
               Italir Pothe
             </span>
 
@@ -226,11 +226,11 @@ export default function PublicCertificateVerifyClient({
         </span>
       </div>
 
-      <section className="mx-auto mt-14 grid w-full max-w-6xl overflow-hidden rounded-[2rem] bg-white shadow-2xl shadow-[#006B3F]/10 lg:grid-cols-[1.1fr_0.9fr]">
+      <section className="mx-auto mt-14 grid w-full max-w-6xl overflow-hidden rounded-[2rem] bg-white shadow-2xl shadow-[#276302]/10 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="p-8 sm:p-12">
           {isLoading ? (
             <div className="flex min-h-[430px] flex-col items-center justify-center text-center">
-              <Loader2 className="size-10 animate-spin text-[#006B3F]" />
+              <Loader2 className="size-10 animate-spin text-[#276302]" />
 
               <p className="mt-5 text-sm font-semibold text-[#4F5B52]">
                 Verifying certificate...
@@ -248,7 +248,7 @@ export default function PublicCertificateVerifyClient({
               <div
                 className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] ${
                   isValid
-                    ? "bg-[#DDF3E8] text-[#006B3F]"
+                    ? "bg-[#E9ECE6] text-[#276302]"
                     : "bg-[#FCEBEC] text-[#B42318]"
                 }`}
               >
@@ -396,21 +396,21 @@ export default function PublicCertificateVerifyClient({
         </div>
 
         <div className="relative hidden items-center justify-center bg-[#ECF8F0] p-10 lg:flex">
-          <div className="absolute left-16 top-16 size-28 rounded-full border border-[#006B3F]/10" />
+          <div className="absolute left-16 top-16 size-28 rounded-full border border-[#276302]/10" />
 
-          <div className="absolute bottom-20 right-16 size-36 rounded-full border border-[#006B3F]/10" />
+          <div className="absolute bottom-20 right-16 size-36 rounded-full border border-[#276302]/10" />
 
-          <div className="relative flex size-80 items-center justify-center rounded-full bg-white shadow-xl shadow-[#006B3F]/10">
-            <div className="flex size-56 flex-col items-center justify-center rounded-full border border-dashed border-[#006B3F]/25 text-center">
+          <div className="relative flex size-80 items-center justify-center rounded-full bg-white shadow-xl shadow-[#276302]/10">
+            <div className="flex size-56 flex-col items-center justify-center rounded-full border border-dashed border-[#276302]/25 text-center">
               {isValid ? (
-                <ShieldCheck className="size-16 text-[#006B3F]" />
+                <ShieldCheck className="size-16 text-[#276302]" />
               ) : (
                 <ShieldX className="size-16 text-[#B42318]" />
               )}
 
               <p
                 className={`mt-6 text-6xl font-black ${
-                  isValid ? "text-[#006B3F]" : "text-[#B42318]"
+                  isValid ? "text-[#276302]" : "text-[#B42318]"
                 }`}
               >
                 {isLoading ? "..." : isValid ? "VALID" : "INVALID"}
@@ -443,7 +443,7 @@ function DetailCard({
   return (
     <div className="rounded-3xl bg-[#F7FAF7] p-5">
       <div className="flex items-center gap-3">
-        <div className="flex size-9 items-center justify-center rounded-full bg-[#DDF3E8] text-[#006B3F]">
+        <div className="flex size-9 items-center justify-center rounded-full bg-[#E9ECE6] text-[#276302]">
           <Icon className="size-4" />
         </div>
 
@@ -474,7 +474,7 @@ function NotFoundState({ title, message }: { title: string; message: string }) {
 
       <Link
         href="/"
-        className="mt-8 inline-flex h-12 w-fit items-center justify-center rounded-full bg-[#006B3F] px-8 text-sm font-bold text-white"
+        className="mt-8 inline-flex h-12 w-fit items-center justify-center rounded-full bg-[#276302] px-8 text-sm font-bold text-white"
       >
         Back to Home
       </Link>

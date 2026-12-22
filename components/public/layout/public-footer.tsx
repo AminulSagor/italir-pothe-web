@@ -37,7 +37,7 @@ function FacebookIcon({ className, size = 19 }: FacebookIconProps) {
 
 export function PublicFooter() {
   return (
-    <footer className="border-t border-[#DCE7E0] bg-[#111A16] text-white">
+    <footer className="border-t border-[#E4E8E1] bg-[#12240A] text-white">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.4fr_0.8fr_0.8fr_1.2fr] lg:px-8 lg:py-16">
         <div className="max-w-sm">
           <div className="inline-flex rounded-[1.4rem] bg-white px-4 py-3">
@@ -50,7 +50,7 @@ export function PublicFooter() {
         </div>
 
         <div>
-          <h2 className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#8FE0B1]">
+          <h2 className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#C9D6C1]">
             Explore
           </h2>
 
@@ -69,7 +69,7 @@ export function PublicFooter() {
         </div>
 
         <div>
-          <h2 className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#8FE0B1]">
+          <h2 className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#C9D6C1]">
             Information
           </h2>
 
@@ -88,7 +88,7 @@ export function PublicFooter() {
         </div>
 
         <div>
-          <h2 className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#8FE0B1]">
+          <h2 className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#C9D6C1]">
             Community &amp; support
           </h2>
 
@@ -100,7 +100,7 @@ export function PublicFooter() {
               aria-label="Visit the Italir Pothe YouTube channel"
               className="flex items-center gap-3 rounded-2xl bg-white/5 p-4 text-sm text-white/75 transition hover:bg-white/10 hover:text-white"
             >
-              <YouTubeIcon className="size-[19px] shrink-0 text-[#8FE0B1]" />
+              <YouTubeIcon className="size-[19px] shrink-0 text-[#C9D6C1]" />
 
               <span className="flex-1">Watch us on YouTube</span>
 
@@ -114,7 +114,7 @@ export function PublicFooter() {
               aria-label="Visit the Italir Pothe Facebook page"
               className="flex items-center gap-3 rounded-2xl bg-white/5 p-4 text-sm text-white/75 transition hover:bg-white/10 hover:text-white"
             >
-              <FacebookIcon className="shrink-0 text-[#8FE0B1]" size={19} />
+              <FacebookIcon className="shrink-0 text-[#C9D6C1]" size={19} />
 
               <span className="flex-1">Follow our Facebook page</span>
 
@@ -130,7 +130,7 @@ export function PublicFooter() {
             >
               <UsersRound
                 aria-hidden="true"
-                className="shrink-0 text-[#8FE0B1]"
+                className="shrink-0 text-[#C9D6C1]"
                 size={19}
               />
 
@@ -145,7 +145,7 @@ export function PublicFooter() {
             >
               <Mail
                 aria-hidden="true"
-                className="shrink-0 text-[#8FE0B1]"
+                className="shrink-0 text-[#C9D6C1]"
                 size={19}
               />
 

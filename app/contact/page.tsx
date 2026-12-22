@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 const enquiryTypes = [
   {
     title: "Courses & app",
-    description: "Questions about learning programs or the upcoming app.",
+    description: "Questions about learning programs or the mobile app.",
     icon: Mail,
   },
   {
@@ -65,11 +65,11 @@ export default function ContactPage() {
         title="How can we help?"
       />
 
-      <section className="bg-[#F4FAF5] py-20 sm:py-24">
+      <section className="bg-[#F3F5F1] py-20 sm:py-24">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
           <div>
-            <div className="rounded-[2rem] bg-[#17211D] p-7 text-white sm:p-8">
-              <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#8FE0B1]">
+            <div className="rounded-[2rem] bg-[#12240A] p-7 text-white sm:p-8">
+              <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#C9D6C1]">
                 Direct email
               </p>
 
@@ -84,7 +84,7 @@ export default function ContactPage() {
 
               <a
                 href={`mailto:${PUBLIC_SITE_CONFIG.contactEmail}`}
-                className="mt-6 inline-flex break-all text-lg font-black text-[#8FE0B1] underline-offset-4 transition hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8FE0B1] focus-visible:ring-offset-4 focus-visible:ring-offset-[#17211D]"
+                className="mt-6 inline-flex break-all text-lg font-black text-[#C9D6C1] underline-offset-4 transition hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9D6C1] focus-visible:ring-offset-4 focus-visible:ring-offset-[#12240A]"
               >
                 {PUBLIC_SITE_CONFIG.contactEmail}
               </a>
@@ -94,16 +94,16 @@ export default function ContactPage() {
               {enquiryTypes.map(({ title, description, icon: Icon }) => (
                 <article
                   key={title}
-                  className="flex gap-4 rounded-2xl border border-[#DCE7E0] bg-white p-5"
+                  className="flex gap-4 rounded-2xl border border-[#E4E8E1] bg-white p-5"
                 >
-                  <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[#E4F7EB] text-[#087448]">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[#E9ECE6] text-[#276302]">
                     <Icon aria-hidden="true" size={21} />
                   </span>
 
                   <div>
-                    <h3 className="font-black text-[#17211D]">{title}</h3>
+                    <h3 className="font-black text-[#12240A]">{title}</h3>
 
-                    <p className="mt-1 text-sm leading-6 text-[#657269]">
+                    <p className="mt-1 text-sm leading-6 text-[#55634D]">
                       {description}
                     </p>
                   </div>
@@ -117,15 +117,15 @@ export default function ContactPage() {
 
         <div className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#087448]">
+            <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#276302]">
               Connect with us
             </p>
 
-            <h2 className="mt-3 text-3xl font-black tracking-[-0.04em] text-[#17211D] sm:text-4xl">
+            <h2 className="mt-3 text-3xl font-black tracking-[-0.04em] text-[#12240A] sm:text-4xl">
               Follow updates and join the community
             </h2>
 
-            <p className="mt-4 leading-7 text-[#657269]">
+            <p className="mt-4 leading-7 text-[#55634D]">
               Follow our official Facebook page for announcements and join our
               learner group for discussions, questions and community support.
             </p>
@@ -136,23 +136,23 @@ export default function ContactPage() {
               ({ title, description, href, linkLabel, icon: Icon }) => (
                 <article
                   key={title}
-                  className="group rounded-[1.75rem] border border-[#DCE7E0] bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md sm:p-7"
+                  className="group rounded-[1.75rem] border border-[#E4E8E1] bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md sm:p-7"
                 >
-                  <span className="grid size-12 place-items-center rounded-2xl bg-[#E4F7EB] text-[#087448]">
+                  <span className="grid size-12 place-items-center rounded-2xl bg-[#E9ECE6] text-[#276302]">
                     <Icon aria-hidden="true" size={23} />
                   </span>
 
-                  <h3 className="mt-5 text-xl font-black text-[#17211D]">
+                  <h3 className="mt-5 text-xl font-black text-[#12240A]">
                     {title}
                   </h3>
 
-                  <p className="mt-3 leading-7 text-[#657269]">{description}</p>
+                  <p className="mt-3 leading-7 text-[#55634D]">{description}</p>
 
                   <a
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-6 inline-flex items-center gap-2 font-bold text-[#087448] underline-offset-4 transition hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087448] focus-visible:ring-offset-4"
+                    className="mt-6 inline-flex items-center gap-2 font-bold text-[#276302] underline-offset-4 transition hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#276302] focus-visible:ring-offset-4"
                   >
                     {linkLabel}
                     <ArrowUpRight

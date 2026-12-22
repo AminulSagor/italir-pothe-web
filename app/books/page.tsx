@@ -29,7 +29,7 @@ export default function BooksPage() {
       <section className="bg-white py-16 sm:py-20 lg:py-24">
         <div className="mx-auto grid max-w-6xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-16 lg:px-8">
           <div className="mx-auto w-full max-w-[420px] lg:sticky lg:top-28">
-            <div className="overflow-hidden rounded-[2rem] border border-[#DCE7E0] bg-[#F4F8F5] p-4 shadow-[0_22px_60px_rgba(24,70,44,0.12)]">
+            <div className="overflow-hidden rounded-[2rem] border border-[#E4E8E1] bg-[#F3F5F1] p-4 shadow-[0_22px_60px_rgba(24,70,44,0.12)]">
               <div className="relative aspect-[908/1309] overflow-hidden rounded-[1.4rem] bg-white">
                 <Image
                   fill
@@ -44,58 +44,58 @@ export default function BooksPage() {
           </div>
 
           <article className="min-w-0 lg:py-4">
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#EAF8EE] px-4 py-2 text-sm font-bold text-[#087448]">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#E9ECE6] px-4 py-2 text-sm font-bold text-[#276302]">
               <Sparkles aria-hidden="true" size={16} />
               Bangla-friendly Italian learning
             </div>
 
-            <h2 className="mt-5 text-balance text-4xl font-black leading-[1.12] tracking-[-0.05em] text-[#17211D] sm:text-5xl">
+            <h2 className="mt-5 text-balance text-4xl font-extrabold leading-[1.3] text-[#12240A] sm:text-5xl">
               ইতালিয়ান ভাষা সহজ পাঠ
             </h2>
 
-            <p className="mt-3 text-xl font-bold text-[#3C4A42]">
+            <p className="mt-3 text-xl font-bold text-[#34422C]">
               Italir Pothe
             </p>
 
-            <p className="mt-5 max-w-2xl text-pretty text-lg leading-8 text-[#627067]">
+            <p className="mt-5 max-w-2xl text-pretty text-lg leading-8 text-[#55634D]">
               A pronunciation and step-by-step learning guide for learners who
               want to study Italian with clear Bangla-friendly support.
             </p>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              <article className="h-full rounded-[1.5rem] border border-[#DCE7E0] bg-[#FBFDFC] p-5">
-                <span className="grid size-11 place-items-center rounded-2xl bg-[#E4F7EB] text-[#087448]">
+              <article className="h-full rounded-[1.5rem] border border-[#E4E8E1] bg-[#FFFFFF] p-5">
+                <span className="grid size-11 place-items-center rounded-2xl bg-[#E9ECE6] text-[#276302]">
                   <Languages aria-hidden="true" size={23} />
                 </span>
 
-                <h3 className="mt-4 text-lg font-black text-[#17211D]">
+                <h3 className="mt-4 text-lg font-black text-[#12240A]">
                   Bangla-friendly support
                 </h3>
 
-                <p className="mt-2 text-sm leading-6 text-[#657269]">
+                <p className="mt-2 text-sm leading-6 text-[#55634D]">
                   Designed to make Italian pronunciation, vocabulary and
                   sentence structure easier to understand.
                 </p>
               </article>
 
-              <article className="h-full rounded-[1.5rem] border border-[#DCE7E0] bg-[#FBFDFC] p-5">
-                <span className="grid size-11 place-items-center rounded-2xl bg-[#E4F7EB] text-[#087448]">
+              <article className="h-full rounded-[1.5rem] border border-[#E4E8E1] bg-[#FFFFFF] p-5">
+                <span className="grid size-11 place-items-center rounded-2xl bg-[#E9ECE6] text-[#276302]">
                   <BookOpenCheck aria-hidden="true" size={23} />
                 </span>
 
-                <h3 className="mt-4 text-lg font-black text-[#17211D]">
+                <h3 className="mt-4 text-lg font-black text-[#12240A]">
                   Step-by-step learning
                 </h3>
 
-                <p className="mt-2 text-sm leading-6 text-[#657269]">
+                <p className="mt-2 text-sm leading-6 text-[#55634D]">
                   Follow a structured printed guide alongside regular language
                   lessons and personal practice.
                 </p>
               </article>
             </div>
 
-            <div className="mt-8 rounded-[1.5rem] border border-[#DCE7E0] bg-[#F4FAF5] p-5 sm:p-6">
-              <h3 className="font-black text-[#17211D]">
+            <div className="mt-8 rounded-[1.5rem] border border-[#E4E8E1] bg-[#F3F5F1] p-5 sm:p-6">
+              <h3 className="font-black text-[#12240A]">
                 What the guide supports
               </h3>
 
@@ -103,9 +103,9 @@ export default function BooksPage() {
                 {bookBenefits.map((item) => (
                   <li
                     key={item}
-                    className="flex min-w-0 items-center gap-3 font-semibold text-[#445149]"
+                    className="flex min-w-0 items-center gap-3 font-semibold text-[#34422C]"
                   >
-                    <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[#DDF3E8] text-[#087448]">
+                    <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[#E9ECE6] text-[#276302]">
                       <Check aria-hidden="true" size={15} strokeWidth={3} />
                     </span>
 

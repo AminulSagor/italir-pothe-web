@@ -47,7 +47,7 @@ export function LearningJourneySection() {
         <div className="grid gap-4">
           {journey.map((item) => (
             <article
-              className="relative overflow-hidden rounded-2xl border border-[#DBE7DF] bg-white p-6 shadow-sm"
+              className="relative overflow-hidden rounded-2xl border border-[#E4E8E1] bg-white p-6 shadow-sm"
               key={item.step}
             >
               <span className="absolute right-5 top-4 text-4xl font-black text-[#ECF2EE]">
@@ -61,7 +61,7 @@ export function LearningJourneySection() {
               <h3 className="relative mt-4 text-xl font-black tracking-[-0.03em] text-[#12240A]">
                 {item.title}
               </h3>
-              <p className="relative mt-3 leading-7 text-[#627067]">
+              <p className="relative mt-3 leading-7 text-[#55634D]">
                 {item.description}
               </p>
             </article>

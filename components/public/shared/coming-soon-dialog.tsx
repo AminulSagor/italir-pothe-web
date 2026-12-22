@@ -49,20 +49,20 @@ function PlatformCard({
   icon,
 }: PlatformCardProps) {
   return (
-    <article className="rounded-[1.5rem] border border-[#DCE7E0] bg-[#FBFDFC] p-5">
+    <article className="rounded-[1.5rem] border border-[#E4E8E1] bg-[#FFFFFF] p-5">
       <div className="flex items-start gap-4">
-        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#E4F7EB] text-[#087448]">
+        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#E9ECE6] text-[#276302]">
           {icon}
         </span>
 
         <div className="min-w-0">
-          <h3 className="font-black text-[#17211D]">{title}</h3>
+          <h3 className="font-black text-[#12240A]">{title}</h3>
 
-          <p className="mt-1 text-sm leading-6 text-[#657269]">
+          <p className="mt-1 text-sm leading-6 text-[#55634D]">
             {description}
           </p>
 
-          <span className="mt-3 inline-flex rounded-full bg-[#EAF8EE] px-3 py-1 text-xs font-bold text-[#087448]">
+          <span className="mt-3 inline-flex rounded-full bg-[#E9ECE6] px-3 py-1 text-xs font-bold text-[#276302]">
             Coming soon
           </span>
         </div>
@@ -114,7 +114,7 @@ export function ComingSoonDialog({
   return createPortal(
     <div
       role="presentation"
-      className="fixed inset-0 z-[9999] flex min-h-dvh items-center justify-center overflow-y-auto bg-[#07120D]/65 px-4 py-8 backdrop-blur-sm"
+      className="fixed inset-0 z-[9999] flex min-h-dvh items-center justify-center overflow-y-auto bg-[#0E1C07]/65 px-4 py-8 backdrop-blur-sm"
       onMouseDown={onClose}
     >
       <section
@@ -129,25 +129,25 @@ export function ComingSoonDialog({
           type="button"
           aria-label="Close dialog"
           onClick={onClose}
-          className="absolute right-5 top-5 grid size-10 place-items-center rounded-full bg-[#F1F5F2] text-[#334139] transition hover:bg-[#E3ECE6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A7C58]"
+          className="absolute right-5 top-5 grid size-10 place-items-center rounded-full bg-[#F3F5F1] text-[#34422C] transition hover:bg-[#E4E8E1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#276302]"
         >
           <X aria-hidden="true" size={20} />
         </button>
 
-        <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#0A7C58]">
+        <p className="text-sm font-extrabold uppercase tracking-[0.18em] text-[#276302]">
           Mobile application
         </p>
 
         <h2
           id={titleId}
-          className="mt-3 max-w-md pr-10 text-3xl font-black tracking-[-0.04em] text-[#17211D] sm:text-4xl"
+          className="mt-3 max-w-md pr-10 text-3xl font-black tracking-[-0.04em] text-[#12240A] sm:text-4xl"
         >
           Italir Pothe is coming to iOS and Android
         </h2>
 
         <p
           id={descriptionId}
-          className="mt-4 max-w-lg leading-7 text-[#5F6C65]"
+          className="mt-4 max-w-lg leading-7 text-[#55634D]"
         >
           We are preparing both versions of the app. Courses, webinars,
           examinations and learning progress will be available
@@ -168,10 +168,10 @@ export function ComingSoonDialog({
           />
         </div>
 
-        <div className="mt-6 flex items-start gap-3 rounded-2xl bg-[#F2F8F3] p-4 text-sm leading-6 text-[#445149]">
+        <div className="mt-6 flex items-start gap-3 rounded-2xl bg-[#F3F5F1] p-4 text-sm leading-6 text-[#34422C]">
           <BellRing
             aria-hidden="true"
-            className="mt-0.5 shrink-0 text-[#0A7C58]"
+            className="mt-0.5 shrink-0 text-[#276302]"
             size={18}
           />
 
@@ -184,7 +184,7 @@ export function ComingSoonDialog({
         <button
           type="button"
           onClick={onClose}
-          className="mt-7 inline-flex h-12 w-full items-center justify-center rounded-full bg-[#006B3F] px-6 font-bold text-white transition hover:bg-[#005832] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A7C58] focus-visible:ring-offset-2"
+          className="mt-7 inline-flex h-12 w-full items-center justify-center rounded-full bg-[#276302] px-6 font-bold text-white transition hover:bg-[#1C4A04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#276302] focus-visible:ring-offset-2"
         >
           Got it
         </button>

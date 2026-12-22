@@ -15,7 +15,7 @@ export function FinalCtaSection() {
           One path, one destination
         </h2>
 
-        <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-[#5F6C65]">
+        <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-[#55634D]">
           Start your Italian learning journey today. Download Italir Pothe on
           Google Play or the App Store.
         </p>
@@ -26,7 +26,7 @@ export function FinalCtaSection() {
 
           <Link
             href="/books"
-            className="inline-flex h-[3.25rem] items-center justify-center gap-2 rounded-full border border-[#BFD3C6] bg-white px-7 text-base font-bold text-[#25302B] transition hover:border-[#7CAC8D] hover:bg-[#EEF6F0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#276302] focus-visible:ring-offset-2"
+            className="inline-flex h-[3.25rem] items-center justify-center gap-2 rounded-full border border-[#CDD4C8] bg-white px-7 text-base font-bold text-[#12240A] transition hover:border-[#7CAC8D] hover:bg-[#F3F5F1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#276302] focus-visible:ring-offset-2"
           >
             <BookOpen aria-hidden="true" size={18} />
             Explore the Book

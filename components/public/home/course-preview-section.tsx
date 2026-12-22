@@ -33,7 +33,14 @@ const courseParts = [
   { label: "Quizzes", bangla: "কুইজ", icon: ListChecks },
 ];
 
-export function CoursePreviewSection() {
+interface CoursePreviewSectionProps {
+  /** Turn off on the courses page itself. */
+  showLink?: boolean;
+}
+
+export function CoursePreviewSection({
+  showLink = true,
+}: CoursePreviewSectionProps) {
   return (
     <section className="bg-white py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -50,13 +57,15 @@ export function CoursePreviewSection() {
               quizzes, all inside the app.
             </p>
           </div>
-          <Link
-            className="inline-flex w-fit items-center gap-2 font-bold !text-[#276302] underline-offset-4 hover:underline"
-            href="/courses"
-          >
-            See all course details
-            <ArrowRight aria-hidden="true" size={18} />
-          </Link>
+          {showLink && (
+            <Link
+              className="inline-flex w-fit items-center gap-2 font-bold !text-[#276302] underline-offset-4 hover:underline"
+              href="/courses"
+            >
+              See all course details
+              <ArrowRight aria-hidden="true" size={18} />
+            </Link>
+          )}
         </div>
 
         <div className="mt-10 grid gap-5 md:grid-cols-2">

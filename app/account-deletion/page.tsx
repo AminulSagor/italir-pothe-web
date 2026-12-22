@@ -22,11 +22,11 @@ export default async function AccountDeletionPage({
 }: AccountDeletionPageProps) {
   const params = await searchParams;
   const content = (
-      <section className="bg-[#F4FAF5] px-4 py-12 text-[#25302B] sm:px-6 sm:py-16 lg:px-8">
+      <section className="bg-[#F3F5F1] px-4 py-12 text-[#12240A] sm:px-6 sm:py-16 lg:px-8">
         <div className="mx-auto max-w-5xl">
           <nav
             aria-label="Legal pages"
-            className="mb-6 flex flex-wrap gap-3 text-sm font-semibold text-[#0A7C58]"
+            className="mb-6 flex flex-wrap gap-3 text-sm font-semibold text-[#276302]"
           >
             <Link
               className="rounded-full bg-white px-4 py-2 shadow-sm ring-1 ring-[#DFE8E2]"
@@ -43,8 +43,8 @@ export default async function AccountDeletionPage({
             </Link>
           </nav>
 
-          <header className="rounded-[2rem] border border-[#CDE5D6] bg-[#EAF8EE] p-7 shadow-sm sm:p-10">
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#0A7C58]">
+          <header className="rounded-[2rem] border border-[#CDE5D6] bg-[#E9ECE6] p-7 shadow-sm sm:p-10">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#276302]">
               Italir Pothe
             </p>
 
@@ -120,7 +120,7 @@ export default async function AccountDeletionPage({
 
                 <div className="mt-4 flex flex-col items-start gap-3">
                   <a
-                    className="font-bold text-[#0A7C58] hover:underline"
+                    className="font-bold text-[#276302] hover:underline"
                     href="https://apps.apple.com/account/subscriptions"
                     rel="noreferrer"
                     target="_blank"
@@ -129,7 +129,7 @@ export default async function AccountDeletionPage({
                   </a>
 
                   <a
-                    className="font-bold text-[#0A7C58] hover:underline"
+                    className="font-bold text-[#276302] hover:underline"
                     href="https://play.google.com/store/account/subscriptions"
                     rel="noreferrer"
                     target="_blank"
@@ -138,7 +138,7 @@ export default async function AccountDeletionPage({
                   </a>
 
                   <a
-                    className="font-bold text-[#0A7C58] hover:underline"
+                    className="font-bold text-[#276302] hover:underline"
                     href="https://reportaproblem.apple.com/"
                     rel="noreferrer"
                     target="_blank"
@@ -156,7 +156,7 @@ export default async function AccountDeletionPage({
                 <p className="mt-4 leading-7 text-[#444B47]">
                   Contact{" "}
                   <a
-                    className="font-bold text-[#0A7C58] hover:underline"
+                    className="font-bold text-[#276302] hover:underline"
                     href={`mailto:${supportEmail}`}
                   >
                     {supportEmail}

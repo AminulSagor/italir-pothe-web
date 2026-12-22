@@ -19,7 +19,7 @@ export default function CertificateVerifyPage() {
         description="Enter the certificate identifier to open and verify the official public certificate record."
       />
 
-      <section className="bg-[#F4FAF5] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <section className="bg-[#F3F5F1] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div className="mx-auto max-w-3xl">
           <CertificateVerifyForm />
         </div>

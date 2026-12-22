@@ -11,8 +11,8 @@ export function PublicToaster() {
         style: {
           borderRadius: "14px",
           background: "#ffffff",
-          color: "#17211D",
-          border: "1px solid #DCE7E0",
+          color: "#12240A",
+          border: "1px solid #E4E8E1",
         },
         success: {
           duration: 5000,
