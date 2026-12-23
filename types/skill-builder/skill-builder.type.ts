@@ -37,6 +37,8 @@ export interface SkillBuilderCareerTrack {
   theoryResourceFileId: string;
   introVideoFile?: SkillBuilderFileReference | null;
   theoryResourceFile?: SkillBuilderFileReference | null;
+  interviewTitle?: string | null;
+  interviewSubtitleBn?: string | null;
   sortOrder: number;
   status: SkillBuilderCareerTrackStatus;
   moduleCount?: number;
@@ -76,6 +78,12 @@ export interface UpdateCareerTrackPayload {
 export interface UpdateCareerTrackResourcesPayload {
   introVideoFileId?: string | null;
   theoryResourceFileId?: string | null;
+}
+
+/** The two lines on the app's dark green video card. */
+export interface UpdateCareerTrackVideoTitlePayload {
+  interviewTitle: string;
+  interviewSubtitleBn: string;
 }
 
 export interface CareerTrackListParams {
