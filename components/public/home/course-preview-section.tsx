@@ -7,7 +7,6 @@ import {
   SpeakingVisual,
 } from "@/components/public/home/feature-visuals";
 import { LiveCourses } from "@/components/public/shared/live-courses";
-import { WhatsAppBanner } from "@/components/public/shared/whatsapp-banner";
 
 /** Everything a course can have. Each course shows the full list. */
 const parts = [
@@ -78,8 +77,7 @@ export function CoursePreviewSection() {
   return (
     <section className="bg-[#F3F5F1] pb-16 text-[#12240A] sm:pb-24" lang="bn">
       <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 sm:pt-8 lg:px-8">
-        <WhatsAppBanner className="mb-5" />
-        <LiveCourses className="mb-14 sm:mb-20" />
+        <LiveCourses className="mb-14 sm:mb-20" withRecorded />
         <h2 className="text-4xl font-bold leading-[1.3] sm:text-6xl sm:leading-[1.2]">
           মোবাইল অ্যাপের রেকর্ডেড কোর্স
         </h2>

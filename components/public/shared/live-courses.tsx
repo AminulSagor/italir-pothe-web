@@ -1,4 +1,5 @@
 import {
+  ArrowRight,
   CalendarClock,
   CalendarDays,
   Check,
@@ -12,9 +13,9 @@ import { PUBLIC_SITE_CONFIG } from "@/constant/public-site.constant";
 import { getLiveCourses } from "@/service/public-site/live-courses.service";
 import type { LiveCourse } from "@/types/public-site/live-course.type";
 
-const messageUrl = (course?: string) =>
+const messageUrl = (topic: string) =>
   `${PUBLIC_SITE_CONFIG.whatsappUrl}?text=${encodeURIComponent(
-    `আসসালামু আলাইকুম, আমি লাইভ কোর্স${course ? ` (${course})` : ""} সম্পর্কে জানতে চাই।`,
+    `আসসালামু আলাইকুম, আমি ${topic} সম্পর্কে জানতে চাই।`,
   )}`;
 
 /** The facts of one batch; empty ones are left out on the page. */
@@ -27,16 +28,27 @@ const factsOf = (course: LiveCourse) => [
   { label: "ফি", value: course.fee, icon: Wallet },
 ];
 
+interface LiveCoursesProps {
+  className?: string;
+  /** Invite people to ask about the recorded courses too. */
+  withRecorded?: boolean;
+}
+
 /** The live batches from the Google Sheet, or an invitation to write. */
-export async function LiveCourses({ className = "" }: { className?: string }) {
+export async function LiveCourses({
+  className = "",
+  withRecorded = false,
+}: LiveCoursesProps) {
   const courses = await getLiveCourses();
+  const topic = withRecorded ? "লাইভ কোর্স ও রেকর্ডেড কোর্স" : "লাইভ কোর্স";
 
   return (
     <div
-      className={`rounded-[1.75rem] bg-[#12304F] p-6 text-white sm:p-9 ${className}`}
+      className={`relative overflow-hidden rounded-[1.75rem] bg-[#12304F] p-6 text-white sm:p-9 ${className}`}
       lang="bn"
     >
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+      <span aria-hidden="true" className="notice-shine opacity-25" />
+      <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <span
             className="inline-flex items-center gap-2.5 rounded-full bg-white px-4 py-1 text-base font-extrabold tracking-wide text-[#B3261E]"
@@ -48,7 +60,7 @@ export async function LiveCourses({ className = "" }: { className?: string }) {
           <h3 className="mt-4 text-3xl font-bold leading-[1.35] sm:text-4xl">
             লাইভ কোর্স
           </h3>
-          <p className="mt-1 max-w-xl text-lg leading-8 text-white/85">
+          <p className="mt-1 max-w-xl text-balance text-lg leading-8 text-white/85">
             শিক্ষকের সাথে সরাসরি ক্লাস।{" "}
             {courses.length > 0
               ? "নিজের সুবিধামতো ব্যাচ বেছে নিন।"
@@ -56,18 +68,28 @@ export async function LiveCourses({ className = "" }: { className?: string }) {
           </p>
         </div>
         <a
-          className="inline-flex h-14 shrink-0 items-center justify-center gap-2.5 rounded-xl bg-[#F8C84A] px-6 text-lg font-bold !text-[#12240A] transition hover:bg-[#F3BC2E] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white"
-          href={messageUrl()}
+          className="flex min-h-16 items-center gap-4 rounded-2xl bg-[#F8C84A] px-5 py-3 text-lg font-bold leading-snug sm:self-start lg:max-w-md lg:self-center !text-[#12240A] transition hover:bg-[#F3BC2E] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white"
+          href={messageUrl(topic)}
           rel="noopener noreferrer"
           target="_blank"
         >
-          <WhatsAppIcon size={24} />
-          লাইভ কোর্স সম্পর্কে জানুন
+          <span className="relative grid size-11 shrink-0 place-items-center rounded-full bg-[#12240A] text-white">
+            <span aria-hidden="true" className="notice-ring" />
+            <WhatsAppIcon size={24} />
+          </span>
+          <span className="min-w-0 flex-1 text-balance">
+            {topic} সম্পর্কে জানতে হোয়াটসঅ্যাপ করুন
+          </span>
+          <ArrowRight
+            aria-hidden="true"
+            className="notice-arrow shrink-0"
+            size={24}
+          />
         </a>
       </div>
 
       {courses.length > 0 && (
-        <ul className="mt-7 grid gap-3 lg:grid-cols-2">
+        <ul className="relative mt-7 grid gap-3 lg:grid-cols-2">
           {courses.map((course, index) => (
             <li
               className="flex flex-col items-stretch rounded-[1.3rem] bg-white p-5 text-[#12240A] sm:p-6"
@@ -131,7 +153,7 @@ export async function LiveCourses({ className = "" }: { className?: string }) {
               )}
               <a
                 className="mt-auto inline-block pt-5 text-lg font-bold !text-[#12304F] underline underline-offset-4 hover:no-underline"
-                href={messageUrl(course.name)}
+                href={messageUrl(`লাইভ কোর্স (${course.name})`)}
                 rel="noopener noreferrer"
                 target="_blank"
               >

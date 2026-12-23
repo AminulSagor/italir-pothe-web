@@ -334,7 +334,7 @@ a {
 .app-feature-card { animation: app-feature-card 14s ease-in-out infinite; }
 ul:hover > .app-feature-card { animation-play-state: paused; }
 
-/* The yellow WhatsApp notice: a ring around the icon, a passing light
+/* The yellow WhatsApp notice and the live courses: a ring around the icon, a passing light
    and a small nudge of the arrow, all in one calm 4 second round. */
 .notice-ring {
     position: absolute;
