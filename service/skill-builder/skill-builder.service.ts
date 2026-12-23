@@ -19,6 +19,7 @@ import type {
   SkillBuilderSentence,
   SkillBuilderSentenceListParams,
   SkillBuilderSentenceListResponse,
+  UpdateCareerTrackVideoTitlePayload,
   UpdateCareerTrackModulePayload,
   UpdateCareerTrackPayload,
   UpdateCareerTrackResourcesPayload,
@@ -34,6 +35,8 @@ const SKILL_BUILDER_ENDPOINTS = {
     `/admin/skill-builder/career-tracks/${careerTrackId}/resources`,
   careerTrackIntroVideo: (careerTrackId: string) =>
     `/admin/skill-builder/career-tracks/${careerTrackId}/intro-video`,
+  careerTrackVideoTitle: (careerTrackId: string) =>
+    `/admin/skill-builder/career-tracks/${careerTrackId}/interview`,
   syncCareerTrack: (careerTrackId: string) =>
     `/admin/skill-builder/career-tracks/${careerTrackId}/sync`,
   careerTrackModules: (careerTrackId: string) =>
@@ -186,6 +189,18 @@ export const updateCareerTrackResources = async (
 ): Promise<SkillBuilderCareerTrack> => {
   const response = await serviceClient.patch<CareerTrackMutationApiResponse>(
     SKILL_BUILDER_ENDPOINTS.careerTrackResources(careerTrackId),
+    payload,
+  );
+
+  return normalizeCareerTrackMutationResponse(response);
+};
+
+export const updateCareerTrackVideoTitle = async (
+  careerTrackId: string,
+  payload: UpdateCareerTrackVideoTitlePayload,
+): Promise<SkillBuilderCareerTrack> => {
+  const response = await serviceClient.patch<CareerTrackMutationApiResponse>(
+    SKILL_BUILDER_ENDPOINTS.careerTrackVideoTitle(careerTrackId),
     payload,
   );
 

@@ -14,6 +14,7 @@ import {
   getSkillBuilderFileReadUrl,
   updateCareerTrack,
   updateCareerTrackResources,
+  updateCareerTrackVideoTitle,
   uploadSkillBuilderPdf,
   uploadSkillBuilderVideo,
 } from "@/service/skill-builder/skill-builder.service";
@@ -95,6 +96,9 @@ export default function CareerTrackStudioContent({
   const [cardColor, setCardColor] = useState(defaultForm.cardColor);
   const [sortOrder, setSortOrder] = useState(defaultForm.sortOrder);
 
+  const [videoTitle, setVideoTitle] = useState("");
+  const [videoTitleBn, setVideoTitleBn] = useState("");
+
   const [introVideoFile, setIntroVideoFile] = useState<File | null>(null);
   const [theoryPdfFile, setTheoryPdfFile] = useState<File | null>(null);
   const [introVideoDisplayName, setIntroVideoDisplayName] = useState("");
@@ -158,8 +162,13 @@ export default function CareerTrackStudioContent({
     ],
   );
 
+  const hasVideoTitleChanges =
+    videoTitle.trim() !== (careerTrack?.interviewTitle || "") ||
+    videoTitleBn.trim() !== (careerTrack?.interviewSubtitleBn || "");
+
   const hasUnsavedChanges =
-    savedSnapshot !== "" && currentSnapshot !== savedSnapshot;
+    savedSnapshot !== "" &&
+    (currentSnapshot !== savedSnapshot || hasVideoTitleChanges);
 
   useEffect(() => {
     if (isCreateMode) {
@@ -204,6 +213,8 @@ export default function CareerTrackStudioContent({
         setIconKey(details.iconKey || defaultForm.iconKey);
         setCardColor(details.cardColor || defaultForm.cardColor);
         setSortOrder(details.sortOrder || 1);
+        setVideoTitle(details.interviewTitle || "");
+        setVideoTitleBn(details.interviewSubtitleBn || "");
         setIntroVideoDisplayName(loadedIntroVideoName);
         setTheoryPdfDisplayName(loadedTheoryPdfName);
         setIntroVideoFile(null);
@@ -436,6 +447,18 @@ export default function CareerTrackStudioContent({
           }),
         );
 
+        if (hasVideoTitleChanges) {
+          try {
+            await updateCareerTrackVideoTitle(createdTrack.id, {
+              interviewTitle: videoTitle.trim(),
+              interviewSubtitleBn: videoTitleBn.trim(),
+            });
+          } catch {
+            // The track exists already, so saving it again would duplicate it.
+            toast.error("The introduction video title was not saved.");
+          }
+        }
+
         toast.success("Career track created. You can now attach modules.");
 
         router.replace(`${STUDIO_PATH}?careerTrackId=${createdTrack.id}`, {
@@ -459,6 +482,14 @@ export default function CareerTrackStudioContent({
         cardColor,
         sortOrder,
       };
+
+      // Saved first, so the responses below already include the titles.
+      if (hasVideoTitleChanges) {
+        await updateCareerTrackVideoTitle(activeCareerTrackId, {
+          interviewTitle: videoTitle.trim(),
+          interviewSubtitleBn: videoTitleBn.trim(),
+        });
+      }
 
       const updatedTrack = await updateCareerTrack(
         activeCareerTrackId,
@@ -502,6 +533,8 @@ export default function CareerTrackStudioContent({
       setIconKey(resourceUpdatedTrack.iconKey || iconKey);
       setCardColor(resourceUpdatedTrack.cardColor || cardColor);
       setSortOrder(resourceUpdatedTrack.sortOrder || sortOrder);
+      setVideoTitle(resourceUpdatedTrack.interviewTitle || "");
+      setVideoTitleBn(resourceUpdatedTrack.interviewSubtitleBn || "");
 
       setIntroVideoDisplayName(savedIntroVideoName);
       setTheoryPdfDisplayName(savedTheoryPdfName);
@@ -626,6 +659,46 @@ export default function CareerTrackStudioContent({
                 onIconKeyChange={setIconKey}
                 onCardColorChange={setCardColor}
               />
+
+              <div className="rounded-3xl bg-white p-6 shadow-sm">
+                <div className="grid gap-5 md:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="videoTitle"
+                      className="mb-2 block text-sm font-medium text-[#66736B]"
+                    >
+                      INTRODUCTION VIDEO TITLE
+                    </label>
+
+                    <input
+                      id="videoTitle"
+                      value={videoTitle}
+                      maxLength={160}
+                      onChange={(event) => setVideoTitle(event.target.value)}
+                      placeholder="e.g., Preparati al colloquio"
+                      className="h-14 w-full rounded-full bg-[#F3F5F1] px-6 text-sm outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="videoTitleBn"
+                      className="mb-2 block text-sm font-medium text-[#66736B]"
+                    >
+                      TITLE IN BANGLA
+                    </label>
+
+                    <input
+                      id="videoTitleBn"
+                      value={videoTitleBn}
+                      maxLength={160}
+                      onChange={(event) => setVideoTitleBn(event.target.value)}
+                      placeholder="e.g., চাকরির ইন্টারভিউ প্রস্তুতি"
+                      className="h-14 w-full rounded-full bg-[#F3F5F1] px-6 text-sm outline-none"
+                    />
+                  </div>
+                </div>
+              </div>
 
               <div className="rounded-3xl bg-white p-7 shadow-sm">
                 <div className="flex items-start gap-4">
