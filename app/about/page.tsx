@@ -109,10 +109,10 @@ export default function AboutPage() {
                 একটু ইতালিয়ান হলেই হবে। দুঃখজনক হলেও সত্য, বাস্তবটা আলাদা।
               </p>
               <p>
-                কয়েক দিনের জন্য বেড়াতে এলে হয়তো কোনোভাবে চলে যায়। কিন্তু এখানে
-                থাকতে, ভালো কাজ খুঁজতে আর প্রতিদিনের দরকার মেটাতে ইতালিয়ান ভাষার
-                বিকল্প নেই। ট্রেনের টিকিট কাটা হোক বা পুলিশ স্টেশনে কথা বলা, ভাষা
-                না জানলে সহজ কাজও কঠিন হয়ে যায়।
+                কয়েক দিনের জন্য বেড়াতে এলে হয়তো কোনোভাবে চলে যায়। কিন্তু
+                এখানে থাকতে, ভালো কাজ খুঁজতে আর প্রতিদিনের দরকার মেটাতে
+                ইতালিয়ান ভাষার বিকল্প নেই। ট্রেনের টিকিট কাটা হোক বা পুলিশ
+                স্টেশনে কথা বলা, ভাষা না জানলে সহজ কাজও কঠিন হয়ে যায়।
               </p>
               <p>
                 এই ভাষার কারণেই আমাদের অনেকে পিছিয়ে থাকেন, আর প্রতিদিনের জীবনটা
@@ -150,6 +150,25 @@ export default function AboutPage() {
                   ))}
                 </ul>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-[#F3F5F1] py-16 sm:py-24">
+          <div className="mx-auto grid max-w-7xl gap-5 px-4 sm:px-6 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-16 lg:px-8">
+            <p
+              aria-hidden="true"
+              className="text-[5.5rem] font-extrabold leading-none tracking-tight text-[#276302] sm:text-[9rem] lg:text-[11rem]"
+            >
+              ১০,০০০
+            </p>
+            <div>
+              <h2 className="text-xl font-bold text-[#276302]">
+                আমাদের স্বপ্ন
+              </h2>
+              <p className="mt-2 max-w-xl text-balance text-3xl font-bold leading-[1.4] text-[#12240A] sm:text-4xl sm:leading-[1.35]">
+                অন্তত ১০,০০০ মানুষ আমাদের সাথে ইতালিয়ান শিখবে।
+              </p>
             </div>
           </div>
         </section>
