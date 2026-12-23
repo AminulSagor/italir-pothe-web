@@ -10,10 +10,13 @@ import {
   deleteSkillBuilderSentence,
   getCareerTrackDetails,
   getCareerTrackModules,
+  getSkillBuilderFileReadUrl,
   getSkillBuilderSentences,
+  openCareerTrackInterviewModule,
   syncCareerTrack,
   updateCareerTrackModule,
   updateSkillBuilderSentence,
+  uploadSkillBuilderPdf,
 } from "@/service/skill-builder/skill-builder.service";
 import type {
   SkillBuilderCareerTrack,
@@ -29,6 +32,7 @@ import MagicAddWorkspaceCard from "./magic-add-workspace-card";
 import ModuleNameCard from "./module-name-card";
 import ModuleSentenceBankHeader from "./module-sentence-bank-header";
 import SentenceBankSection from "./sentence-bank-section";
+import CareerTrackResourceUploader from "../../career-track-studio/_components/career-track-resource-uploader";
 import UnsavedChangesDialog from "../../career-track-studio/_components/unsaved-changes-dialog";
 
 const STUDIO_PATH = "/admin/skill-builder-manager/career-track-studio";
@@ -81,6 +85,7 @@ export default function ModuleSentenceBankContent() {
   const careerTrackId = searchParams.get("careerTrackId") || "";
   const moduleIdFromUrl = searchParams.get("moduleId") || "";
   const isCreateMode = searchParams.get("mode") === "create";
+  const isInterviewMode = searchParams.get("mode") === "interview";
 
   const [careerTrack, setCareerTrack] =
     useState<SkillBuilderCareerTrack | null>(null);
@@ -88,6 +93,9 @@ export default function ModuleSentenceBankContent() {
   const [moduleName, setModuleName] = useState("");
   const [moduleSubtitleBn, setModuleSubtitleBn] = useState("");
   const [moduleSortOrder, setModuleSortOrder] = useState(1);
+  const [savedPdfFileId, setSavedPdfFileId] = useState<string | null>(null);
+  const [newPdfFile, setNewPdfFile] = useState<File | null>(null);
+  const [isPdfRemoved, setIsPdfRemoved] = useState(false);
 
   const [sentenceList, setSentenceList] =
     useState<SkillBuilderSentenceListResponse>(initialSentenceList);
@@ -124,7 +132,8 @@ export default function ModuleSentenceBankContent() {
   );
 
   const hasUnsavedChanges =
-    savedSnapshot !== "" && currentSnapshot !== savedSnapshot;
+    savedSnapshot !== "" &&
+    (currentSnapshot !== savedSnapshot || newPdfFile !== null || isPdfRemoved);
 
   const nextSentenceSortOrder =
     sentenceList.items.length > 0
@@ -177,6 +186,10 @@ export default function ModuleSentenceBankContent() {
 
         if (!isMounted) return;
 
+        setSavedPdfFileId(null);
+        setNewPdfFile(null);
+        setIsPdfRemoved(false);
+
         if (isCreateMode) {
           setModuleId("");
           setModuleName("");
@@ -196,11 +209,15 @@ export default function ModuleSentenceBankContent() {
           return;
         }
 
-        const selectedModule = moduleIdFromUrl
-          ? modulesResponse.items.find(
-              (module) => module.id === moduleIdFromUrl,
-            )
-          : modulesResponse.items[0];
+        const selectedModule = isInterviewMode
+          ? await openCareerTrackInterviewModule(careerTrackId)
+          : moduleIdFromUrl
+            ? modulesResponse.items.find(
+                (module) => module.id === moduleIdFromUrl,
+              )
+            : modulesResponse.items[0];
+
+        if (!isMounted) return;
 
         if (!selectedModule) {
           setModuleId("");
@@ -225,6 +242,7 @@ export default function ModuleSentenceBankContent() {
         setModuleName(selectedModule.name || "");
         setModuleSubtitleBn(selectedModule.subtitleBn || "");
         setModuleSortOrder(selectedModule.sortOrder || 1);
+        setSavedPdfFileId(selectedModule.theoryResourceFileId || null);
 
         setSavedSnapshot(
           buildSnapshot({
@@ -235,7 +253,7 @@ export default function ModuleSentenceBankContent() {
           }),
         );
 
-        if (!moduleIdFromUrl) {
+        if (!moduleIdFromUrl && !isInterviewMode) {
           router.replace(
             `${MODULE_BANK_PATH}?careerTrackId=${careerTrackId}&moduleId=${selectedModule.id}`,
             {
@@ -257,7 +275,7 @@ export default function ModuleSentenceBankContent() {
     return () => {
       isMounted = false;
     };
-  }, [careerTrackId, moduleIdFromUrl, isCreateMode, router]);
+  }, [careerTrackId, moduleIdFromUrl, isCreateMode, isInterviewMode, router]);
 
   useEffect(() => {
     if (!moduleId) {
@@ -347,6 +365,21 @@ export default function ModuleSentenceBankContent() {
     setSentenceList(response);
   };
 
+  // The app keeps the admin's order, so a new interview sentence always goes
+  // after the last one, whichever page of the list is open.
+  const getNewSentenceSortOrder = async (activeModuleId: string) => {
+    if (!isInterviewMode) return nextSentenceSortOrder;
+
+    const lastSentence = await getSkillBuilderSentences(activeModuleId, {
+      page: 1,
+      limit: 1,
+      sortBy: "sortOrder",
+      sortOrder: "DESC",
+    });
+
+    return (lastSentence.items[0]?.sortOrder || 0) + 1;
+  };
+
   const saveModuleIfNeeded = async () => {
     if (!careerTrackId) {
       throw new Error("Career track ID is missing.");
@@ -356,12 +389,27 @@ export default function ModuleSentenceBankContent() {
       throw new Error("Module name is required.");
     }
 
+    const uploadedPdfFileId = newPdfFile
+      ? await uploadSkillBuilderPdf(newPdfFile)
+      : undefined;
+
     const payload: UpdateCareerTrackModulePayload = {
       name: moduleName.trim(),
       ...(moduleSubtitleBn.trim()
         ? { subtitleBn: moduleSubtitleBn.trim() }
         : {}),
       sortOrder: moduleSortOrder,
+      ...(uploadedPdfFileId
+        ? { theoryResourceFileId: uploadedPdfFileId }
+        : isPdfRemoved
+          ? { theoryResourceFileId: null }
+          : {}),
+    };
+
+    const showSavedPdf = (savedModule: SkillBuilderCareerTrackModule) => {
+      setSavedPdfFileId(savedModule.theoryResourceFileId || null);
+      setNewPdfFile(null);
+      setIsPdfRemoved(false);
     };
 
     if (moduleId) {
@@ -370,6 +418,7 @@ export default function ModuleSentenceBankContent() {
       setModuleName(updatedModule.name || "");
       setModuleSubtitleBn(updatedModule.subtitleBn || "");
       setModuleSortOrder(updatedModule.sortOrder || moduleSortOrder);
+      showSavedPdf(updatedModule);
 
       return updatedModule.id;
     }
@@ -380,6 +429,7 @@ export default function ModuleSentenceBankContent() {
     setModuleName(createdModule.name || "");
     setModuleSubtitleBn(createdModule.subtitleBn || "");
     setModuleSortOrder(createdModule.sortOrder || moduleSortOrder);
+    showSavedPdf(createdModule);
 
     router.replace(
       `${MODULE_BANK_PATH}?careerTrackId=${careerTrackId}&moduleId=${createdModule.id}`,
@@ -389,6 +439,23 @@ export default function ModuleSentenceBankContent() {
     );
 
     return createdModule.id;
+  };
+
+  const handleViewPdf = async () => {
+    if (!savedPdfFileId) return;
+
+    try {
+      const fileUrl = await getSkillBuilderFileReadUrl(savedPdfFileId);
+
+      if (!fileUrl) {
+        toast.error("The PDF could not be opened.");
+        return;
+      }
+
+      window.open(fileUrl, "_blank", "noopener,noreferrer");
+    } catch (error) {
+      toast.error(getErrorMessage(error));
+    }
   };
 
   const handleConfirmSentence = async () => {
@@ -418,7 +485,7 @@ export default function ModuleSentenceBankContent() {
           ...(bengaliTranslation.trim()
             ? { bengaliTranslation: bengaliTranslation.trim() }
             : {}),
-          sortOrder: nextSentenceSortOrder,
+          sortOrder: await getNewSentenceSortOrder(activeModuleId),
         });
 
         toast.success("Sentence added.");
@@ -513,6 +580,34 @@ export default function ModuleSentenceBankContent() {
           onModuleNameChange={setModuleName}
           onModuleSubtitleBnChange={setModuleSubtitleBn}
         />
+
+        {/* The interview guide uses the career track's own PDF. */}
+        {!isInterviewMode ? (
+          <div className="rounded-3xl bg-white p-7 shadow-sm">
+            <CareerTrackResourceUploader
+              label="MODULE PDF"
+              type="pdf"
+              file={newPdfFile}
+              existingFileId={isPdfRemoved ? null : savedPdfFileId}
+              existingFileName={
+                savedPdfFileId && !isPdfRemoved ? "Module PDF attached" : ""
+              }
+              onFileSelect={(file) => {
+                setNewPdfFile(file);
+                setIsPdfRemoved(false);
+              }}
+              onClear={() => {
+                // Clearing a new selection keeps the saved PDF.
+                if (newPdfFile) {
+                  setNewPdfFile(null);
+                  return;
+                }
+                setIsPdfRemoved(true);
+              }}
+              onView={handleViewPdf}
+            />
+          </div>
+        ) : null}
 
         <AddSentenceButton />
 
