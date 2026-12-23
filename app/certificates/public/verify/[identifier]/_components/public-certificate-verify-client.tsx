@@ -6,6 +6,9 @@ import {
   CheckCircle2,
   ExternalLink,
   Loader2,
+  RotateCw,
+  SearchX,
+  ShieldAlert,
   ShieldCheck,
   ShieldX,
   UserRound,
@@ -16,6 +19,7 @@ import { useEffect, useMemo, useState } from "react";
 
 import Button from "@/components/UI/buttons/button";
 import { verifyPublicCertificate } from "@/service/evaluation-center/evaluation-center.service";
+import type { ServiceClientError } from "@/service/base/service_client";
 
 interface PublicCertificateVerifyClientProps {
   identifier: string;
@@ -44,10 +48,19 @@ interface NormalizedPublicCertificate {
   pdfFile: PublicCertificateFile | null;
 }
 
-const getErrorMessage = (error: unknown) => {
-  return error instanceof Error
-    ? error.message
-    : "Unable to verify certificate.";
+type LoadProblem = "not-found" | "unavailable";
+
+/**
+ * Only an answer from the server may say that a certificate does not exist.
+ * Everything else, such as no connection, says nothing about it.
+ */
+const getProblem = (error: unknown): LoadProblem => {
+  const status = (error as Partial<ServiceClientError> | null)?.response
+    ?.status;
+
+  return status === 400 || status === 404 || status === 422
+    ? "not-found"
+    : "unavailable";
 };
 
 const isRecord = (value: unknown): value is Record<string, unknown> => {
@@ -157,7 +170,9 @@ export default function PublicCertificateVerifyClient({
 
   const [isLoading, setIsLoading] = useState(true);
 
-  const [errorMessage, setErrorMessage] = useState("");
+  const [problem, setProblem] = useState<LoadProblem | null>(null);
+
+  const [attempt, setAttempt] = useState(0);
 
   const certificate = useMemo(() => {
     return normalizePublicCertificate(rawData);
@@ -169,7 +184,7 @@ export default function PublicCertificateVerifyClient({
     const loadCertificate = async () => {
       try {
         setIsLoading(true);
-        setErrorMessage("");
+        setProblem(null);
 
         const response = await verifyPublicCertificate(
           decodeURIComponent(identifier),
@@ -181,7 +196,7 @@ export default function PublicCertificateVerifyClient({
       } catch (error) {
         if (mounted) {
           setRawData(null);
-          setErrorMessage(getErrorMessage(error));
+          setProblem(getProblem(error));
         }
       } finally {
         if (mounted) {
@@ -195,53 +210,48 @@ export default function PublicCertificateVerifyClient({
     return () => {
       mounted = false;
     };
-  }, [identifier]);
+  }, [identifier, attempt]);
 
   const isValid = certificate?.isValid === true;
 
   const isRevoked =
     certificate?.status === "revoked" || Boolean(certificate?.revokedAt);
 
+  const seal = isLoading
+    ? { icon: ShieldCheck, text: "...", color: "text-[#66735F]" }
+    : problem === "unavailable"
+      ? { icon: ShieldAlert, text: "TRY AGAIN", color: "text-[#66735F]" }
+      : !certificate
+        ? { icon: SearchX, text: "NOT FOUND", color: "text-[#66735F]" }
+        : isValid
+          ? { icon: ShieldCheck, text: "VALID", color: "text-[#276302]" }
+          : { icon: ShieldX, text: "INVALID", color: "text-[#B42318]" };
+  const SealIcon = seal.icon;
+
   return (
-    <main className="min-h-screen overflow-hidden bg-[#F3FAF4] px-5 py-8 text-[#142418]">
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between">
-        <Link href="/" className="inline-flex items-center gap-3">
-          <span className="flex size-10 items-center justify-center rounded-2xl bg-[#75FF33] text-[#276302] shadow-md">
-            <Award className="size-5" />
-          </span>
-
-          <span>
-            <span className="block text-sm font-black uppercase tracking-[0.22em] text-[#276302]">
-              Italir Pothe
-            </span>
-
-            <span className="block text-[10px] font-bold uppercase tracking-[0.28em] text-[#8A948C]">
-              Certificate Verification
-            </span>
-          </span>
-        </Link>
-
-        <span className="hidden rounded-full border border-black/10 bg-white px-5 py-2 text-xs font-semibold text-[#4F5B52] shadow-sm sm:inline-flex">
-          Secure Public Verification
-        </span>
-      </div>
-
-      <section className="mx-auto mt-14 grid w-full max-w-6xl overflow-hidden rounded-[2rem] bg-white shadow-2xl shadow-[#276302]/10 lg:grid-cols-[1.1fr_0.9fr]">
+    <div className="bg-[#F3F5F1] px-4 py-12 text-[#12240A] sm:px-6 sm:py-16">
+      <section className="mx-auto grid w-full max-w-6xl overflow-hidden rounded-[2rem] bg-white shadow-2xl shadow-[#276302]/10 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="p-8 sm:p-12">
           {isLoading ? (
             <div className="flex min-h-[430px] flex-col items-center justify-center text-center">
               <Loader2 className="size-10 animate-spin text-[#276302]" />
 
-              <p className="mt-5 text-sm font-semibold text-[#4F5B52]">
+              <p className="mt-5 text-sm font-semibold text-[#55634D]">
                 Verifying certificate...
               </p>
             </div>
-          ) : errorMessage ? (
-            <NotFoundState title="Verification failed" message={errorMessage} />
+          ) : problem === "unavailable" ? (
+            <ProblemState
+              icon={ShieldAlert}
+              title="We could not check it right now"
+              message="This does not mean the certificate is invalid. Please check your internet connection and try again in a moment."
+              onRetry={() => setAttempt((count) => count + 1)}
+            />
           ) : !certificate ? (
-            <NotFoundState
+            <ProblemState
+              icon={SearchX}
               title="Certificate not found"
-              message="We could not find a certificate for this verification link or certificate ID."
+              message="We could not find a certificate with this ID. Please check the ID on the certificate and try again."
             />
           ) : (
             <>
@@ -265,15 +275,15 @@ export default function PublicCertificateVerifyClient({
                     : "Certificate Invalid"}
               </div>
 
-              <h1 className="mt-8 text-4xl font-black leading-tight text-[#142418] sm:text-5xl">
+              <h1 className="mt-8 text-4xl font-black leading-tight text-[#12240A] sm:text-5xl">
                 {isValid
                   ? "This certificate is valid"
                   : "This certificate is not valid"}
               </h1>
 
-              <p className="mt-5 max-w-2xl text-base leading-7 text-[#66736A]">
-                This page verifies the certificate record directly from the
-                Italir Pothe backend.
+              <p className="mt-5 max-w-2xl text-base leading-7 text-[#55634D]">
+                This result comes directly from the official Italir Pothe
+                certificate records.
               </p>
 
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -395,39 +405,31 @@ export default function PublicCertificateVerifyClient({
           )}
         </div>
 
-        <div className="relative hidden items-center justify-center bg-[#ECF8F0] p-10 lg:flex">
+        <div className="relative hidden items-center justify-center bg-[#E9ECE6] p-10 lg:flex">
           <div className="absolute left-16 top-16 size-28 rounded-full border border-[#276302]/10" />
 
           <div className="absolute bottom-20 right-16 size-36 rounded-full border border-[#276302]/10" />
 
           <div className="relative flex size-80 items-center justify-center rounded-full bg-white shadow-xl shadow-[#276302]/10">
             <div className="flex size-56 flex-col items-center justify-center rounded-full border border-dashed border-[#276302]/25 text-center">
-              {isValid ? (
-                <ShieldCheck className="size-16 text-[#276302]" />
-              ) : (
-                <ShieldX className="size-16 text-[#B42318]" />
-              )}
+              <SealIcon className={`size-16 ${seal.color}`} />
 
               <p
-                className={`mt-6 text-6xl font-black ${
-                  isValid ? "text-[#276302]" : "text-[#B42318]"
+                className={`mt-6 font-black ${seal.color} ${
+                  seal.text.length > 7 ? "text-3xl" : "text-5xl"
                 }`}
               >
-                {isLoading ? "..." : isValid ? "VALID" : "INVALID"}
+                {seal.text}
               </p>
 
-              <p className="mt-3 text-xs font-bold uppercase tracking-[0.24em] text-[#8A948C]">
+              <p className="mt-3 text-xs font-bold uppercase tracking-[0.24em] text-[#66735F]">
                 Italir Pothe
               </p>
             </div>
           </div>
         </div>
       </section>
-
-      <p className="mt-10 text-center text-xs text-[#8A948C]">
-        © 2026 Italir Pothe. Public certificate verification system.
-      </p>
-    </main>
+    </div>
   );
 }
 
@@ -441,43 +443,75 @@ function DetailCard({
   value: string;
 }) {
   return (
-    <div className="rounded-3xl bg-[#F7FAF7] p-5">
+    <div className="rounded-3xl bg-[#F3F5F1] p-5">
       <div className="flex items-center gap-3">
         <div className="flex size-9 items-center justify-center rounded-full bg-[#E9ECE6] text-[#276302]">
           <Icon className="size-4" />
         </div>
 
-        <p className="text-[10px] font-bold uppercase tracking-wide text-[#8A948C]">
+        <p className="text-[10px] font-bold uppercase tracking-wide text-[#66735F]">
           {label}
         </p>
       </div>
 
-      <p className="mt-3 break-all text-sm font-bold text-[#142418]">
+      <p className="mt-3 break-all text-sm font-bold text-[#12240A]">
         {value || "—"}
       </p>
     </div>
   );
 }
 
-function NotFoundState({ title, message }: { title: string; message: string }) {
+function ProblemState({
+  icon: Icon,
+  title,
+  message,
+  onRetry,
+}: {
+  icon: typeof Award;
+  title: string;
+  message: string;
+  onRetry?: () => void;
+}) {
+  const buttonClass =
+    "inline-flex h-14 items-center justify-center gap-2.5 rounded-xl px-7 text-base font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#276302] focus-visible:ring-offset-2";
+
   return (
-    <div className="flex min-h-[430px] flex-col justify-center">
-      <div className="inline-flex size-14 items-center justify-center rounded-2xl bg-[#FCEBEC] text-[#B42318]">
-        <XCircle className="size-7" />
+    <div className="flex min-h-[360px] flex-col justify-center">
+      <div className="inline-flex size-14 items-center justify-center rounded-2xl bg-[#E9ECE6] text-[#276302]">
+        <Icon className="size-7" />
       </div>
 
-      <h1 className="mt-7 text-4xl font-black text-[#142418]">{title}</h1>
+      <h1 className="mt-7 text-3xl font-extrabold leading-tight sm:text-4xl">
+        {title}
+      </h1>
 
-      <p className="mt-4 max-w-xl text-base leading-7 text-[#66736A]">
+      <p className="mt-4 max-w-xl text-lg leading-8 text-[#55634D]">
         {message}
       </p>
 
-      <Link
-        href="/"
-        className="mt-8 inline-flex h-12 w-fit items-center justify-center rounded-full bg-[#276302] px-8 text-sm font-bold text-white"
-      >
-        Back to Home
-      </Link>
+      <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        {onRetry && (
+          <button
+            className={`${buttonClass} bg-[#276302] text-white hover:bg-[#1C4A04]`}
+            onClick={onRetry}
+            type="button"
+          >
+            <RotateCw aria-hidden="true" size={20} />
+            Try again
+          </button>
+        )}
+
+        <Link
+          className={`${buttonClass} ${
+            onRetry
+              ? "border border-[#276302] !text-[#276302] hover:bg-[#F3F5F1]"
+              : "bg-[#276302] !text-white hover:bg-[#1C4A04]"
+          }`}
+          href="/certificates/verify"
+        >
+          Enter another ID
+        </Link>
+      </div>
     </div>
   );
 }

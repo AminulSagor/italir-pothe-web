@@ -10,7 +10,8 @@ import { FacebookIcon } from "../shared/facebook-icon";
 import { WhatsAppIcon } from "../shared/whatsapp-link";
 import { YouTubeIcon } from "../shared/youtube-icon";
 
-const legalLinks = [
+const informationLinks = [
+  { label: "Verify Certificate", href: "/certificates/verify" },
   { label: "Privacy Policy", href: "/privacy-policy" },
   { label: "Terms & Conditions", href: "/terms-and-conditions" },
   { label: "Account Deletion", href: "/account-deletion" },
@@ -53,16 +54,18 @@ export function PublicFooter() {
           </h2>
 
           <ul className="mt-5 space-y-3">
-            {[...PUBLIC_NAVIGATION.slice(5), ...legalLinks].map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="text-sm text-white/70 transition hover:text-white"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+            {[...PUBLIC_NAVIGATION.slice(5), ...informationLinks].map(
+              (item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-sm text-white/70 transition hover:text-white"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ),
+            )}
           </ul>
         </div>
 
