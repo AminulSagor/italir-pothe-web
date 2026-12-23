@@ -137,7 +137,7 @@ export function AppHomeScreen({ className = "" }: { className?: string }) {
           </span>
           <span className="flex-1 text-[13px] font-bold">Play &amp; Learn</span>
           <span className="rounded-full bg-white px-3 py-1.5 text-[11px] font-bold">
-            Coming soon
+            Free
           </span>
         </div>
 

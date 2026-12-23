@@ -27,7 +27,7 @@ export default function HomePage() {
       <CareerTracksSection />
       <ProCourseSection />
       <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8">
-        <WhatsAppBanner topic="প্রো কোর্স ও বইয়ের জন্য" />
+        <WhatsAppBanner />
       </div>
       <BookSection />
       <DailyPracticeSection />

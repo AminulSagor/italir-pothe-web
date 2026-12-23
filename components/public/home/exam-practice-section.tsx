@@ -21,7 +21,7 @@ const practices = [
     title: "Play & Learn",
     bangla: "খেলতে খেলতে শিখুন",
     description: "কুইজ আর ছোট ছোট গেমের মাধ্যমে ধাপে ধাপে ইতালিয়ান শিখুন।",
-    label: "শীঘ্রই আসছে",
+    label: "ফ্রি",
     icon: Route,
   },
 ];
@@ -53,7 +53,7 @@ export function ExamPracticeSection() {
                     className={`rounded-full px-4 py-1.5 text-sm font-bold ${
                       label === "প্রো"
                         ? "bg-white text-[#1C4A04]"
-                        : "border border-white/40 text-white"
+                        : "bg-[#F8C84A] text-[#12240A]"
                     }`}
                   >
                     {label}

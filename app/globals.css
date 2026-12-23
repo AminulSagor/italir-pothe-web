@@ -335,6 +335,45 @@ a {
 ul:hover > .app-feature-card { animation-play-state: paused; }
 
 /* Respect reduced-motion preferences */
+/* The yellow WhatsApp notice: a ring around the icon, a passing light
+   and a small nudge of the arrow, all in one calm 4 second round. */
+.notice-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    border: 3px solid #12240A;
+    opacity: 0;
+    animation: notice-ring 4s ease-out infinite;
+}
+
+.notice-shine {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 35%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+    transform: translateX(-110%);
+    animation: notice-shine 4s ease-in-out infinite;
+}
+
+.notice-arrow {
+    animation: notice-arrow 4s ease-in-out infinite;
+}
+
+@keyframes notice-ring {
+    0% { opacity: 0.55; transform: scale(1); }
+    30%, 100% { opacity: 0; transform: scale(1.45); }
+}
+
+@keyframes notice-shine {
+    0%, 15% { transform: translateX(-110%); }
+    50%, 100% { transform: translateX(300%); }
+}
+
+@keyframes notice-arrow {
+    0%, 45%, 65%, 100% { transform: none; }
+    55% { transform: translateX(7px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;

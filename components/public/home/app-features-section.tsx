@@ -12,7 +12,7 @@ import {
   VerbsVisual,
 } from "@/components/public/home/feature-visuals";
 
-type Label = "ফ্রি" | "প্রো" | "শীঘ্রই আসছে";
+type Label = "ফ্রি" | "প্রো";
 
 interface AppFeature {
   title: string;
@@ -85,14 +85,13 @@ const features: AppFeature[] = [
     description: "কুইজ আর গেম খেলতে খেলতে শিখুন।",
     visual: PlayVisual,
     tone: "#4C6B10",
-    label: "শীঘ্রই আসছে",
+    label: "ফ্রি",
   },
 ];
 
 const labelStyles: Record<Label, string> = {
   ফ্রি: "bg-[#276302] text-white",
   প্রো: "bg-[#12240A] text-white",
-  "শীঘ্রই আসছে": "bg-[#E9ECE6] text-[#55634D]",
 };
 
 export function AppFeaturesSection() {
