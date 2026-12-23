@@ -13,11 +13,13 @@ import {
   getCareerTrackSummaryMetrics,
   getSkillBuilderFileReadUrl,
   updateCareerTrack,
+  updateCareerTrackInterview,
   updateCareerTrackResources,
   uploadSkillBuilderPdf,
   uploadSkillBuilderVideo,
 } from "@/service/skill-builder/skill-builder.service";
 import type {
+  CareerTrackInterviewFields,
   SkillBuilderCareerTrack,
   SkillBuilderCareerTrackModule,
   UpdateCareerTrackPayload,
@@ -26,6 +28,7 @@ import type {
 import CareerTrackFields from "./career-track-fields";
 import CareerTrackResourceUploader from "./career-track-resource-uploader";
 import ConnectedModulesPanel from "./connected-modules-panel";
+import InterviewGuideCard from "./interview-guide-card";
 import UnsavedChangesDialog from "./unsaved-changes-dialog";
 import ConfirmActionDialog from "@/components/UI/dialogs/confirm-action-dialog";
 
@@ -55,6 +58,16 @@ const getFileName = (
     file?.originalName || file?.fileName || file?.name || file?.title || ""
   );
 };
+
+const getInterviewFields = (
+  track: SkillBuilderCareerTrack | null,
+): CareerTrackInterviewFields => ({
+  interviewTitle: track?.interviewTitle || "",
+  interviewSubtitleBn: track?.interviewSubtitleBn || "",
+  interviewHeading: track?.interviewHeading || "",
+  interviewDescriptionBn: track?.interviewDescriptionBn || "",
+  interviewVideoTitle: track?.interviewVideoTitle || "",
+});
 
 const buildSnapshot = (params: {
   title: string;
@@ -99,6 +112,14 @@ export default function CareerTrackStudioContent({
   const [theoryPdfFile, setTheoryPdfFile] = useState<File | null>(null);
   const [introVideoDisplayName, setIntroVideoDisplayName] = useState("");
   const [theoryPdfDisplayName, setTheoryPdfDisplayName] = useState("");
+
+  const [interviewFields, setInterviewFields] =
+    useState<CareerTrackInterviewFields>(() => getInterviewFields(null));
+  const [interviewVideoFile, setInterviewVideoFile] = useState<File | null>(
+    null,
+  );
+  const [interviewVideoName, setInterviewVideoName] = useState("");
+  const [isInterviewVideoRemoved, setIsInterviewVideoRemoved] = useState(false);
 
   const [savedSnapshot, setSavedSnapshot] = useState("");
   const [pendingBack, setPendingBack] = useState(false);
@@ -158,8 +179,15 @@ export default function CareerTrackStudioContent({
     ],
   );
 
+  const hasInterviewChanges =
+    interviewVideoFile !== null ||
+    isInterviewVideoRemoved ||
+    JSON.stringify(interviewFields) !==
+      JSON.stringify(getInterviewFields(careerTrack));
+
   const hasUnsavedChanges =
-    savedSnapshot !== "" && currentSnapshot !== savedSnapshot;
+    savedSnapshot !== "" &&
+    (currentSnapshot !== savedSnapshot || hasInterviewChanges);
 
   useEffect(() => {
     if (isCreateMode) {
@@ -197,6 +225,10 @@ export default function CareerTrackStudioContent({
           (details.theoryResourceFileId ? "Theory PDF attached" : "");
 
         setCareerTrack(details);
+        setInterviewFields(getInterviewFields(details));
+        setInterviewVideoFile(null);
+        setInterviewVideoName(getFileName(details.interviewVideo));
+        setIsInterviewVideoRemoved(false);
         setCareerTrackId(details.id);
         setTitle(details.title || "");
         setSubtitleBn(details.subtitleBn || "");
@@ -379,6 +411,10 @@ export default function CareerTrackStudioContent({
         ? await uploadSkillBuilderPdf(theoryPdfFile)
         : undefined;
 
+      const uploadedInterviewVideoFileId = interviewVideoFile
+        ? await uploadSkillBuilderVideo(interviewVideoFile)
+        : undefined;
+
       if (isCreateMode) {
         const metrics = await getCareerTrackSummaryMetrics();
 
@@ -480,6 +516,18 @@ export default function CareerTrackStudioContent({
           })
         : updatedTrack;
 
+      // Saved last, so its response holds everything saved above.
+      const interviewUpdatedTrack = hasInterviewChanges
+        ? await updateCareerTrackInterview(activeCareerTrackId, {
+            ...interviewFields,
+            ...(uploadedInterviewVideoFileId
+              ? { interviewVideoFileId: uploadedInterviewVideoFileId }
+              : isInterviewVideoRemoved
+                ? { interviewVideoFileId: null }
+                : {}),
+          })
+        : resourceUpdatedTrack;
+
       const savedIntroVideoName =
         getFileName(resourceUpdatedTrack.introVideoFile) ||
         introVideoFile?.name ||
@@ -494,7 +542,15 @@ export default function CareerTrackStudioContent({
           ? "Theory PDF attached"
           : "");
 
-      setCareerTrack(resourceUpdatedTrack);
+      setCareerTrack(interviewUpdatedTrack);
+      setInterviewFields(getInterviewFields(interviewUpdatedTrack));
+      setInterviewVideoFile(null);
+      setIsInterviewVideoRemoved(false);
+      if (interviewVideoFile) {
+        setInterviewVideoName(interviewVideoFile.name);
+      } else if (!interviewUpdatedTrack.interviewVideoFileId) {
+        setInterviewVideoName("");
+      }
       setCareerTrackId(resourceUpdatedTrack.id);
       setTitle(resourceUpdatedTrack.title || title);
       setSubtitleBn(resourceUpdatedTrack.subtitleBn || subtitleBn);
@@ -541,6 +597,19 @@ export default function CareerTrackStudioContent({
 
     router.push(
       `${MODULE_BUILDER_PATH}?careerTrackId=${activeCareerTrackId}&mode=create`,
+    );
+  };
+
+  const handleManageInterviewSentences = () => {
+    const activeCareerTrackId = getActiveCareerTrackId();
+
+    if (!activeCareerTrackId || hasUnsavedChanges) {
+      toast.error("Save the career track first.");
+      return;
+    }
+
+    router.push(
+      `${MODULE_BUILDER_PATH}?careerTrackId=${activeCareerTrackId}&mode=interview`,
     );
   };
 
@@ -699,6 +768,41 @@ export default function CareerTrackStudioContent({
                   />
                 </div>
               </div>
+
+              <InterviewGuideCard
+                isTrackSaved={!isCreateMode}
+                fields={interviewFields}
+                videoFile={interviewVideoFile}
+                existingVideoFileId={
+                  isInterviewVideoRemoved
+                    ? null
+                    : careerTrack?.interviewVideoFileId
+                }
+                existingVideoName={
+                  !isInterviewVideoRemoved && careerTrack?.interviewVideoFileId
+                    ? interviewVideoName || "Interview video attached"
+                    : ""
+                }
+                onFieldChange={(field, value) =>
+                  setInterviewFields((current) => ({
+                    ...current,
+                    [field]: value,
+                  }))
+                }
+                onVideoSelect={setInterviewVideoFile}
+                onVideoClear={() => {
+                  // Clearing a new selection keeps the saved video.
+                  if (interviewVideoFile) {
+                    setInterviewVideoFile(null);
+                    return;
+                  }
+                  setIsInterviewVideoRemoved(true);
+                }}
+                onVideoView={() =>
+                  handleViewFile(careerTrack?.interviewVideoFileId)
+                }
+                onManageSentences={handleManageInterviewSentences}
+              />
             </div>
 
             <ConnectedModulesPanel
