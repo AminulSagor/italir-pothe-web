@@ -23,7 +23,7 @@ export function BrandLogo({ onDark = false }: BrandLogoProps) {
             ? "/images/brand/logo-white-text.webp"
             : "/images/brand/logo-dark-text.webp"
         }
-        width={891}
+        width={754}
       />
     </Link>
   );

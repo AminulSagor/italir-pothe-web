@@ -67,7 +67,7 @@ export function CourseLesson() {
           className="absolute left-3 top-3 h-4 w-auto"
           height={176}
           src="/images/brand/logo-white-text.webp"
-          width={891}
+          width={754}
         />
         <span className="grid size-12 place-items-center rounded-full border-2 border-white bg-white/15">
           <Play fill="currentColor" size={18} />
