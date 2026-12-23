@@ -2,11 +2,9 @@ import type { ComponentType, CSSProperties } from "react";
 
 import {
   CareerVisual,
-  CourseVisual,
   CvVisual,
   ExamVisual,
   LevelVisual,
-  ListeningVisual,
   PlayVisual,
   SurvivalVisual,
   VerbsVisual,
@@ -24,13 +22,6 @@ interface AppFeature {
 }
 
 const features: AppFeature[] = [
-  {
-    title: "ইতালিয়ান ভাষা সহজ পাঠ",
-    description: "A0 থেকে A2 পর্যন্ত আমাদের পূর্ণাঙ্গ কোর্স।",
-    visual: CourseVisual,
-    tone: "#276302",
-    label: "প্রো",
-  },
   {
     title: "CV Builder",
     description: "নিজের Europass CV নিজেই তৈরি করুন।",
@@ -57,13 +48,6 @@ const features: AppFeature[] = [
     description: "প্রতিদিনের জরুরি পরিস্থিতির ইতালিয়ান, PDF গাইডসহ।",
     visual: SurvivalVisual,
     tone: "#B0540A",
-    label: "ফ্রি",
-  },
-  {
-    title: "Listening A1\u2060–\u2060A2",
-    description: "ইতালিয়ান শোনা ও বোঝার কোর্স।",
-    visual: ListeningVisual,
-    tone: "#9D1F63",
     label: "ফ্রি",
   },
   {
@@ -94,6 +78,7 @@ const labelStyles: Record<Label, string> = {
   প্রো: "bg-[#12240A] text-white",
 };
 
+/** The tools in the app. The courses have their own section. */
 export function AppFeaturesSection() {
   return (
     <section className="bg-[#F3F5F1] py-16 text-[#12240A] sm:py-24">
@@ -105,11 +90,11 @@ export function AppFeaturesSection() {
           ভাষা শেখা, কাজের প্রস্তুতি, CV আর পরীক্ষা, সব Italir Pothe অ্যাপে।
         </p>
 
-        <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+        <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {features.map(
             ({ title, description, visual: Visual, label, tone }, index) => (
               <li
-                className="app-feature-card flex flex-col rounded-[1.5rem] bg-white p-2 first:col-span-2 sm:rounded-[1.75rem] sm:p-2.5 lg:first:col-span-1"
+                className="app-feature-card flex flex-col rounded-[1.5rem] bg-white p-2 first:col-span-2 sm:rounded-[1.75rem] sm:p-2.5"
                 key={title}
                 style={
                   {

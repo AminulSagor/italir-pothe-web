@@ -16,15 +16,15 @@ import {
 
 const sheet = "rounded-xl bg-white shadow-[0_6px_18px_rgba(18,36,10,0.10)]";
 
-export function CourseVisual() {
+export function CourseVisual({ levels = ["A0", "A1", "A2"] }) {
   return (
     <div className="flex w-full max-w-[210px] items-center">
-      {["A0", "A1", "A2"].map((level, index) => (
+      {levels.map((level, index) => (
         <div className={index ? "flex flex-1 items-center" : ""} key={level}>
           {index > 0 && <span className="h-1 flex-1 bg-[var(--tone)]" />}
           <span
             className={`grid size-12 place-items-center rounded-full text-base font-extrabold sm:size-14 sm:text-lg ${
-              index === 2
+              index === levels.length - 1
                 ? "bg-[var(--tone)] text-white"
                 : "border-[3px] border-[var(--tone)] bg-white text-[var(--tone)]"
             }`}
@@ -115,6 +115,15 @@ export function SurvivalVisual() {
 
 const waveHeights = [30, 55, 85, 60, 100, 70, 45, 75, 35];
 
+/** The road from A0 to A1. */
+export function StarterVisual() {
+  return (
+    <div className="grid w-full max-w-[140px]">
+      <CourseVisual levels={["A0", "A1"]} />
+    </div>
+  );
+}
+
 export function ListeningVisual() {
   return (
     <div className="flex h-14 items-center gap-3 sm:h-16 sm:gap-4">
@@ -141,7 +150,7 @@ export function SpeakingVisual() {
         <Mic className="size-6" />
       </span>
       <span
-        className="mb-6 rounded-2xl rounded-bl-sm bg-white px-4 py-2.5 text-base font-bold shadow-[0_6px_18px_rgba(18,36,10,0.10)]"
+        className="mb-6 whitespace-nowrap rounded-2xl rounded-bl-sm bg-white px-3 py-2.5 text-[15px] font-bold shadow-[0_6px_18px_rgba(18,36,10,0.10)]"
         lang="it"
       >
         Mi chiamo Rafi.

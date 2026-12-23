@@ -324,17 +324,16 @@ a {
 
 /* App features on the home page: one card after another lights up for 2s. */
 @keyframes app-feature-card {
-    0%, 12.5%, 100% { transform: none; box-shadow: 0 0 0 0 transparent; }
-    2.5%, 10% {
+    0%, 16%, 100% { transform: none; box-shadow: 0 0 0 0 transparent; }
+    3.2%, 13% {
         transform: translateY(-4px);
         box-shadow: 0 0 0 2px var(--tone), 0 20px 40px rgba(18, 36, 10, 0.12);
     }
 }
 
-.app-feature-card { animation: app-feature-card 18s ease-in-out infinite; }
+.app-feature-card { animation: app-feature-card 14s ease-in-out infinite; }
 ul:hover > .app-feature-card { animation-play-state: paused; }
 
-/* Respect reduced-motion preferences */
 /* The yellow WhatsApp notice: a ring around the icon, a passing light
    and a small nudge of the arrow, all in one calm 4 second round. */
 .notice-ring {
@@ -374,6 +373,7 @@ ul:hover > .app-feature-card { animation-play-state: paused; }
     55% { transform: translateX(7px); }
 }
 
+/* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
