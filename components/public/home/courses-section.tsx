@@ -8,6 +8,7 @@ import {
   SpeakingVisual,
   StarterVisual,
 } from "@/components/public/home/feature-visuals";
+import { LiveCourses } from "@/components/public/shared/live-courses";
 
 interface HomeCourse {
   title: string;
@@ -16,15 +17,18 @@ interface HomeCourse {
   label: "ফ্রি" | "প্রো";
   /** What is free in a paid course. */
   freePart?: string;
+  /** The best part of the course. */
+  highlight?: string;
 }
 
 const courses: HomeCourse[] = [
   {
     title: "ইতালিয়ান ভাষা সহজ পাঠ",
-    description: "A0 থেকে A2, সিলেবাস ধরে পূর্ণাঙ্গ কোর্স।",
+    description: "A0 থেকে CILS A2, সিলেবাস ধরে পূর্ণাঙ্গ কোর্স।",
     visual: CourseVisual,
     label: "প্রো",
     freePart: "প্রথম ৪টি ভিডিও ফ্রি",
+    highlight: "CILS A2 সিমুলেশনসহ",
   },
   {
     title: "শূন্য থেকে ইতালিয়ান",
@@ -46,7 +50,7 @@ const courses: HomeCourse[] = [
   },
 ];
 
-/** The courses in the app, apart from its tools. */
+/** The live and recorded courses, apart from the tools in the app. */
 export function CoursesSection() {
   return (
     <section className="bg-white py-16 text-[#12240A] sm:py-24">
@@ -55,12 +59,24 @@ export function CoursesSection() {
           আমাদের কোর্সগুলো
         </h2>
         <p className="mt-3 max-w-2xl text-lg leading-8 text-[#55634D] sm:text-xl">
-          রেকর্ডেড কোর্স, নিজের সময়মতো Italir Pothe অ্যাপে শিখুন।
+          শিক্ষকের সাথে লাইভ, অথবা নিজের সময়মতো রেকর্ডেড কোর্সে শিখুন।
         </p>
 
-        <ul className="mt-10 grid gap-4 sm:gap-5 lg:grid-cols-2">
+        <LiveCourses className="mt-10" />
+
+        <h3 className="mt-12 text-2xl font-bold leading-[1.4] sm:mt-14 sm:text-3xl">
+          অ্যাপের রেকর্ডেড কোর্স
+        </h3>
+        <ul className="mt-5 grid gap-4 sm:gap-5 lg:grid-cols-2">
           {courses.map(
-            ({ title, description, visual: Visual, label, freePart }) => {
+            ({
+              title,
+              description,
+              visual: Visual,
+              label,
+              freePart,
+              highlight,
+            }) => {
               const pro = label === "প্রো";
 
               return (
@@ -80,7 +96,7 @@ export function CoursesSection() {
                     <Visual />
                   </div>
                   <div className="flex flex-col items-start p-3 pt-5 sm:p-6">
-                    <h3 className="text-2xl font-bold leading-snug">{title}</h3>
+                    <h4 className="text-2xl font-bold leading-snug">{title}</h4>
                     <p
                       className={`mb-4 mt-1 text-lg leading-7 ${
                         pro ? "text-white/85" : "text-[#55634D]"
@@ -98,6 +114,11 @@ export function CoursesSection() {
                       >
                         {label}
                       </span>
+                      {highlight && (
+                        <span className="rounded-full border border-white/60 px-4 py-1">
+                          {highlight}
+                        </span>
+                      )}
                       {freePart && (
                         <span className="rounded-full bg-[#F8C84A] px-4 py-1 text-[#12240A]">
                           {freePart}

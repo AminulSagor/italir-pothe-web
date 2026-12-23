@@ -24,7 +24,7 @@ export function ProCourseSection() {
               ইতালিয়ান ভাষা সহজ পাঠ
             </h2>
             <p className="mt-3 text-lg leading-8 text-white/80">
-              A0 থেকে A2 পর্যন্ত পুরো ইতালিয়ান, সহজ বাংলায়, Italir Pothe
+              A0 থেকে CILS A2 পর্যন্ত পুরো ইতালিয়ান, সহজ বাংলায়, Italir Pothe
               মোবাইল অ্যাপে।
             </p>
             <Link
