@@ -37,13 +37,6 @@ export interface SkillBuilderCareerTrack {
   theoryResourceFileId: string;
   introVideoFile?: SkillBuilderFileReference | null;
   theoryResourceFile?: SkillBuilderFileReference | null;
-  interviewTitle?: string | null;
-  interviewSubtitleBn?: string | null;
-  interviewHeading?: string | null;
-  interviewDescriptionBn?: string | null;
-  interviewVideoTitle?: string | null;
-  interviewVideoFileId?: string | null;
-  interviewVideo?: SkillBuilderFileReference | null;
   sortOrder: number;
   status: SkillBuilderCareerTrackStatus;
   moduleCount?: number;
@@ -83,19 +76,6 @@ export interface UpdateCareerTrackPayload {
 export interface UpdateCareerTrackResourcesPayload {
   introVideoFileId?: string | null;
   theoryResourceFileId?: string | null;
-}
-
-export interface CareerTrackInterviewFields {
-  interviewTitle: string;
-  interviewSubtitleBn: string;
-  interviewHeading: string;
-  interviewDescriptionBn: string;
-  interviewVideoTitle: string;
-}
-
-export interface UpdateCareerTrackInterviewPayload
-  extends CareerTrackInterviewFields {
-  interviewVideoFileId?: string | null;
 }
 
 export interface CareerTrackListParams {

@@ -19,7 +19,6 @@ import type {
   SkillBuilderSentence,
   SkillBuilderSentenceListParams,
   SkillBuilderSentenceListResponse,
-  UpdateCareerTrackInterviewPayload,
   UpdateCareerTrackModulePayload,
   UpdateCareerTrackPayload,
   UpdateCareerTrackResourcesPayload,
@@ -35,10 +34,6 @@ const SKILL_BUILDER_ENDPOINTS = {
     `/admin/skill-builder/career-tracks/${careerTrackId}/resources`,
   careerTrackIntroVideo: (careerTrackId: string) =>
     `/admin/skill-builder/career-tracks/${careerTrackId}/intro-video`,
-  careerTrackInterview: (careerTrackId: string) =>
-    `/admin/skill-builder/career-tracks/${careerTrackId}/interview`,
-  careerTrackInterviewModule: (careerTrackId: string) =>
-    `/admin/skill-builder/career-tracks/${careerTrackId}/interview-module`,
   syncCareerTrack: (careerTrackId: string) =>
     `/admin/skill-builder/career-tracks/${careerTrackId}/sync`,
   careerTrackModules: (careerTrackId: string) =>
@@ -196,24 +191,6 @@ export const updateCareerTrackResources = async (
 
   return normalizeCareerTrackMutationResponse(response);
 };
-
-export const updateCareerTrackInterview = async (
-  careerTrackId: string,
-  payload: UpdateCareerTrackInterviewPayload,
-): Promise<SkillBuilderCareerTrack> => {
-  const response = await serviceClient.patch<CareerTrackMutationApiResponse>(
-    SKILL_BUILDER_ENDPOINTS.careerTrackInterview(careerTrackId),
-    payload,
-  );
-
-  return normalizeCareerTrackMutationResponse(response);
-};
-
-/** Returns the interview sentence module, creating it on first use. */
-export const openCareerTrackInterviewModule = (careerTrackId: string) =>
-  serviceClient.post<SkillBuilderCareerTrackModule>(
-    SKILL_BUILDER_ENDPOINTS.careerTrackInterviewModule(careerTrackId),
-  );
 
 export const deleteCareerTrackIntroVideo = (careerTrackId: string) =>
   serviceClient.delete<SkillBuilderCareerTrack>(
