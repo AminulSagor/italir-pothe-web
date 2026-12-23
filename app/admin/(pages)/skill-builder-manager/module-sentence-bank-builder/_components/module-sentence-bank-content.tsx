@@ -12,7 +12,6 @@ import {
   getCareerTrackModules,
   getSkillBuilderFileReadUrl,
   getSkillBuilderSentences,
-  openCareerTrackInterviewModule,
   syncCareerTrack,
   updateCareerTrackModule,
   updateSkillBuilderSentence,
@@ -85,7 +84,6 @@ export default function ModuleSentenceBankContent() {
   const careerTrackId = searchParams.get("careerTrackId") || "";
   const moduleIdFromUrl = searchParams.get("moduleId") || "";
   const isCreateMode = searchParams.get("mode") === "create";
-  const isInterviewMode = searchParams.get("mode") === "interview";
 
   const [careerTrack, setCareerTrack] =
     useState<SkillBuilderCareerTrack | null>(null);
@@ -209,15 +207,11 @@ export default function ModuleSentenceBankContent() {
           return;
         }
 
-        const selectedModule = isInterviewMode
-          ? await openCareerTrackInterviewModule(careerTrackId)
-          : moduleIdFromUrl
-            ? modulesResponse.items.find(
-                (module) => module.id === moduleIdFromUrl,
-              )
-            : modulesResponse.items[0];
-
-        if (!isMounted) return;
+        const selectedModule = moduleIdFromUrl
+          ? modulesResponse.items.find(
+              (module) => module.id === moduleIdFromUrl,
+            )
+          : modulesResponse.items[0];
 
         if (!selectedModule) {
           setModuleId("");
@@ -253,7 +247,7 @@ export default function ModuleSentenceBankContent() {
           }),
         );
 
-        if (!moduleIdFromUrl && !isInterviewMode) {
+        if (!moduleIdFromUrl) {
           router.replace(
             `${MODULE_BANK_PATH}?careerTrackId=${careerTrackId}&moduleId=${selectedModule.id}`,
             {
@@ -275,7 +269,7 @@ export default function ModuleSentenceBankContent() {
     return () => {
       isMounted = false;
     };
-  }, [careerTrackId, moduleIdFromUrl, isCreateMode, isInterviewMode, router]);
+  }, [careerTrackId, moduleIdFromUrl, isCreateMode, router]);
 
   useEffect(() => {
     if (!moduleId) {
@@ -363,21 +357,6 @@ export default function ModuleSentenceBankContent() {
     });
 
     setSentenceList(response);
-  };
-
-  // The app keeps the admin's order, so a new interview sentence always goes
-  // after the last one, whichever page of the list is open.
-  const getNewSentenceSortOrder = async (activeModuleId: string) => {
-    if (!isInterviewMode) return nextSentenceSortOrder;
-
-    const lastSentence = await getSkillBuilderSentences(activeModuleId, {
-      page: 1,
-      limit: 1,
-      sortBy: "sortOrder",
-      sortOrder: "DESC",
-    });
-
-    return (lastSentence.items[0]?.sortOrder || 0) + 1;
   };
 
   const saveModuleIfNeeded = async () => {
@@ -485,7 +464,7 @@ export default function ModuleSentenceBankContent() {
           ...(bengaliTranslation.trim()
             ? { bengaliTranslation: bengaliTranslation.trim() }
             : {}),
-          sortOrder: await getNewSentenceSortOrder(activeModuleId),
+          sortOrder: nextSentenceSortOrder,
         });
 
         toast.success("Sentence added.");
@@ -581,33 +560,30 @@ export default function ModuleSentenceBankContent() {
           onModuleSubtitleBnChange={setModuleSubtitleBn}
         />
 
-        {/* The interview guide uses the career track's own PDF. */}
-        {!isInterviewMode ? (
-          <div className="rounded-3xl bg-white p-7 shadow-sm">
-            <CareerTrackResourceUploader
-              label="MODULE PDF"
-              type="pdf"
-              file={newPdfFile}
-              existingFileId={isPdfRemoved ? null : savedPdfFileId}
-              existingFileName={
-                savedPdfFileId && !isPdfRemoved ? "Module PDF attached" : ""
+        <div className="rounded-3xl bg-white p-7 shadow-sm">
+          <CareerTrackResourceUploader
+            label="MODULE PDF"
+            type="pdf"
+            file={newPdfFile}
+            existingFileId={isPdfRemoved ? null : savedPdfFileId}
+            existingFileName={
+              savedPdfFileId && !isPdfRemoved ? "Module PDF attached" : ""
+            }
+            onFileSelect={(file) => {
+              setNewPdfFile(file);
+              setIsPdfRemoved(false);
+            }}
+            onClear={() => {
+              // Clearing a new selection keeps the saved PDF.
+              if (newPdfFile) {
+                setNewPdfFile(null);
+                return;
               }
-              onFileSelect={(file) => {
-                setNewPdfFile(file);
-                setIsPdfRemoved(false);
-              }}
-              onClear={() => {
-                // Clearing a new selection keeps the saved PDF.
-                if (newPdfFile) {
-                  setNewPdfFile(null);
-                  return;
-                }
-                setIsPdfRemoved(true);
-              }}
-              onView={handleViewPdf}
-            />
-          </div>
-        ) : null}
+              setIsPdfRemoved(true);
+            }}
+            onView={handleViewPdf}
+          />
+        </div>
 
         <AddSentenceButton />
 
