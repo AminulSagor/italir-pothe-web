@@ -37,6 +37,8 @@ const SKILL_BUILDER_ENDPOINTS = {
     `/admin/skill-builder/career-tracks/${careerTrackId}/intro-video`,
   careerTrackVideoTitle: (careerTrackId: string) =>
     `/admin/skill-builder/career-tracks/${careerTrackId}/interview`,
+  careerTrackVideoModule: (careerTrackId: string) =>
+    `/admin/skill-builder/career-tracks/${careerTrackId}/interview-module`,
   syncCareerTrack: (careerTrackId: string) =>
     `/admin/skill-builder/career-tracks/${careerTrackId}/sync`,
   careerTrackModules: (careerTrackId: string) =>
@@ -206,6 +208,12 @@ export const updateCareerTrackVideoTitle = async (
 
   return normalizeCareerTrackMutationResponse(response);
 };
+
+/** Returns the module of the video's sentences, creating it on first use. */
+export const openCareerTrackVideoModule = (careerTrackId: string) =>
+  serviceClient.post<SkillBuilderCareerTrackModule>(
+    SKILL_BUILDER_ENDPOINTS.careerTrackVideoModule(careerTrackId),
+  );
 
 export const deleteCareerTrackIntroVideo = (careerTrackId: string) =>
   serviceClient.delete<SkillBuilderCareerTrack>(

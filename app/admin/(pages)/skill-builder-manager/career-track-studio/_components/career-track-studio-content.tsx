@@ -28,6 +28,7 @@ import CareerTrackFields from "./career-track-fields";
 import CareerTrackResourceUploader from "./career-track-resource-uploader";
 import ConnectedModulesPanel from "./connected-modules-panel";
 import UnsavedChangesDialog from "./unsaved-changes-dialog";
+import VideoSentencesSection from "./video-sentences-section";
 import ConfirmActionDialog from "@/components/UI/dialogs/confirm-action-dialog";
 
 const HUB_PATH = "/admin/skill-builder-manager";
@@ -98,6 +99,8 @@ export default function CareerTrackStudioContent({
 
   const [videoTitle, setVideoTitle] = useState("");
   const [videoTitleBn, setVideoTitleBn] = useState("");
+  const [videoDescription, setVideoDescription] = useState("");
+  const [videoModuleId, setVideoModuleId] = useState("");
 
   const [introVideoFile, setIntroVideoFile] = useState<File | null>(null);
   const [theoryPdfFile, setTheoryPdfFile] = useState<File | null>(null);
@@ -164,7 +167,8 @@ export default function CareerTrackStudioContent({
 
   const hasVideoTitleChanges =
     videoTitle.trim() !== (careerTrack?.interviewTitle || "") ||
-    videoTitleBn.trim() !== (careerTrack?.interviewSubtitleBn || "");
+    videoTitleBn.trim() !== (careerTrack?.interviewSubtitleBn || "") ||
+    videoDescription.trim() !== (careerTrack?.interviewDescriptionBn || "");
 
   const hasUnsavedChanges =
     savedSnapshot !== "" &&
@@ -215,6 +219,8 @@ export default function CareerTrackStudioContent({
         setSortOrder(details.sortOrder || 1);
         setVideoTitle(details.interviewTitle || "");
         setVideoTitleBn(details.interviewSubtitleBn || "");
+        setVideoDescription(details.interviewDescriptionBn || "");
+        setVideoModuleId(details.interviewModuleId || "");
         setIntroVideoDisplayName(loadedIntroVideoName);
         setTheoryPdfDisplayName(loadedTheoryPdfName);
         setIntroVideoFile(null);
@@ -452,6 +458,7 @@ export default function CareerTrackStudioContent({
             await updateCareerTrackVideoTitle(createdTrack.id, {
               interviewTitle: videoTitle.trim(),
               interviewSubtitleBn: videoTitleBn.trim(),
+              interviewDescriptionBn: videoDescription.trim(),
             });
           } catch {
             // The track exists already, so saving it again would duplicate it.
@@ -488,6 +495,7 @@ export default function CareerTrackStudioContent({
         await updateCareerTrackVideoTitle(activeCareerTrackId, {
           interviewTitle: videoTitle.trim(),
           interviewSubtitleBn: videoTitleBn.trim(),
+          interviewDescriptionBn: videoDescription.trim(),
         });
       }
 
@@ -535,6 +543,7 @@ export default function CareerTrackStudioContent({
       setSortOrder(resourceUpdatedTrack.sortOrder || sortOrder);
       setVideoTitle(resourceUpdatedTrack.interviewTitle || "");
       setVideoTitleBn(resourceUpdatedTrack.interviewSubtitleBn || "");
+      setVideoDescription(resourceUpdatedTrack.interviewDescriptionBn || "");
 
       setIntroVideoDisplayName(savedIntroVideoName);
       setTheoryPdfDisplayName(savedTheoryPdfName);
@@ -660,8 +669,25 @@ export default function CareerTrackStudioContent({
                 onCardColorChange={setCardColor}
               />
 
-              <div className="rounded-3xl bg-white p-6 shadow-sm">
-                <div className="grid gap-5 md:grid-cols-2">
+              <div className="rounded-3xl bg-white p-7 shadow-sm">
+                <div className="flex items-start gap-4">
+                  <div className="flex size-12 items-center justify-center rounded-2xl bg-[#E6F7EC]">
+                    <MonitorPlay className="size-6 text-[#006B3F]" />
+                  </div>
+
+                  <div>
+                    <h2 className="text-xl font-semibold text-[#202420]">
+                      Master Introduction Video
+                    </h2>
+
+                    <p className="mt-1 text-sm text-[#5F675F]">
+                      This video serves as the primary trailer for the career
+                      track.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-6 grid gap-5 md:grid-cols-2">
                   <div>
                     <label
                       htmlFor="videoTitle"
@@ -697,24 +723,26 @@ export default function CareerTrackStudioContent({
                       className="h-14 w-full rounded-full bg-[#F3F5F1] px-6 text-sm outline-none"
                     />
                   </div>
-                </div>
-              </div>
 
-              <div className="rounded-3xl bg-white p-7 shadow-sm">
-                <div className="flex items-start gap-4">
-                  <div className="flex size-12 items-center justify-center rounded-2xl bg-[#E6F7EC]">
-                    <MonitorPlay className="size-6 text-[#006B3F]" />
-                  </div>
+                  <div className="md:col-span-2">
+                    <label
+                      htmlFor="videoDescription"
+                      className="mb-2 block text-sm font-medium text-[#66736B]"
+                    >
+                      DESCRIPTION
+                    </label>
 
-                  <div>
-                    <h2 className="text-xl font-semibold text-[#202420]">
-                      Master Introduction Video
-                    </h2>
-
-                    <p className="mt-1 text-sm text-[#5F675F]">
-                      This video serves as the primary trailer for the career
-                      track.
-                    </p>
+                    <textarea
+                      id="videoDescription"
+                      rows={3}
+                      value={videoDescription}
+                      maxLength={500}
+                      onChange={(event) =>
+                        setVideoDescription(event.target.value)
+                      }
+                      placeholder="e.g., রেস্তোরাঁয় চাকরির ইন্টারভিউতে কী ধরনের প্রশ্ন করা হয় আর কীভাবে উত্তর দেবেন, তা জানতে ভিডিওটি দেখুন।"
+                      className="w-full resize-none rounded-3xl bg-[#F3F5F1] px-6 py-4 text-sm outline-none"
+                    />
                   </div>
                 </div>
 
@@ -732,6 +760,20 @@ export default function CareerTrackStudioContent({
                     onClear={handleClearIntroVideo}
                     onView={() => handleViewFile(careerTrack?.introVideoFileId)}
                   />
+                </div>
+
+                <div className="mt-6">
+                  {careerTrack ? (
+                    <VideoSentencesSection
+                      key={careerTrack.id}
+                      careerTrackId={careerTrack.id}
+                      initialModuleId={videoModuleId}
+                    />
+                  ) : (
+                    <p className="text-sm text-[#5F675F]">
+                      Save the track first to add sentences.
+                    </p>
+                  )}
                 </div>
               </div>
 
