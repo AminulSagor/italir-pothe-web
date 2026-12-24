@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-import { PUBLIC_SITE_CONFIG } from "./constant/public-site.constant";
+import { PUBLIC_SITE_CONFIG } from "./constant/public-site.constant.ts";
 
 const nextConfig: NextConfig = {
   images: {
