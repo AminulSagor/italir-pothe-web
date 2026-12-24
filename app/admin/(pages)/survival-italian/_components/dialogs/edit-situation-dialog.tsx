@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
+import toast from "react-hot-toast";
 
 import Dialog from "@/components/UI/dialogs/dialog";
 import {
@@ -39,6 +40,7 @@ interface Props {
 
 const defaultIconKey = "bus";
 const defaultCardColor = "#D9ECFF";
+const MISSING_PDF_MESSAGE = "PDF দিন (Please add a PDF).";
 
 const getErrorMessage = (error: unknown) => {
   if (error instanceof Error) return error.message;
@@ -86,6 +88,13 @@ export default function EditSituationDialog({
     }
 
     const existingSituation = situation ?? createdSituation;
+
+    if (!existingSituation && !uploadedPdf) {
+      // The error box is at the top, out of sight from the publish button.
+      toast.error(MISSING_PDF_MESSAGE);
+      setError(MISSING_PDF_MESSAGE);
+      return;
+    }
 
     try {
       setIsSaving(true);
