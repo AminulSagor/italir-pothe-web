@@ -279,6 +279,114 @@ a {
     }
 }
 
+/*
+ * Phone on the home page: every 5 seconds a tile is tapped and its screen
+ * slides in. One loop is 25 seconds; each element gets its own delay.
+ */
+@keyframes app-scene-finger {
+    0%, 2.4% { opacity: 0; transform: scale(1.7); }
+    4% { opacity: 1; transform: scale(1); }
+    5.2% { opacity: 1; transform: scale(0.75); }
+    7.2%, 100% { opacity: 0; transform: scale(1.2); }
+}
+
+@keyframes app-scene-press {
+    0%, 4% { transform: scale(1); }
+    5.2% { transform: scale(0.95); }
+    6.8%, 100% { transform: scale(1); }
+}
+
+@keyframes app-scene-screen {
+    0%, 6% { transform: translateX(102%); visibility: hidden; }
+    6.1% { transform: translateX(102%); visibility: visible; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+    8.8%, 17.6% { transform: translateX(0); visibility: visible; animation-timing-function: ease-in; }
+    19.2% { transform: translateX(102%); visibility: visible; }
+    19.3%, 100% { transform: translateX(102%); visibility: hidden; }
+}
+
+/* The course screen stays until the lesson opened from it has covered it. */
+@keyframes app-scene-screen-long {
+    0%, 6% { transform: translateX(102%); visibility: hidden; }
+    6.1% { transform: translateX(102%); visibility: visible; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+    8.8%, 30% { transform: translateX(0); visibility: visible; }
+    30.1%, 100% { transform: translateX(102%); visibility: hidden; }
+}
+
+.app-scene-finger { animation: app-scene-finger 25s ease-out infinite both; }
+.app-scene-press { animation: app-scene-press 25s ease-out infinite both; }
+.app-scene-screen { animation: app-scene-screen 25s linear infinite both; }
+.app-scene-screen-long { animation: app-scene-screen-long 25s linear infinite both; }
+
+/* Hold the phone still while someone looks at it. */
+.app-scene:hover :is(.app-scene-finger, .app-scene-press, .app-scene-screen, .app-scene-screen-long) {
+    animation-play-state: paused;
+}
+
+/* App features on the home page: one card after another lights up for 2s. */
+@keyframes app-feature-card {
+    0%, 16%, 100% { transform: none; box-shadow: 0 0 0 0 transparent; }
+    3.2%, 13% {
+        transform: translateY(-4px);
+        box-shadow: 0 0 0 2px var(--tone), 0 20px 40px rgba(18, 36, 10, 0.12);
+    }
+}
+
+.app-feature-card { animation: app-feature-card 14s ease-in-out infinite; }
+ul:hover > .app-feature-card { animation-play-state: paused; }
+
+/* The yellow WhatsApp notice and the live courses: a ring around the icon, a passing light
+   and a small nudge of the arrow, all in one calm 4 second round. */
+.notice-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    border: 3px solid #12240A;
+    opacity: 0;
+    animation: notice-ring 4s ease-out infinite;
+}
+
+.notice-shine {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 35%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+    transform: translateX(-110%);
+    animation: notice-shine 4s ease-in-out infinite;
+}
+
+.notice-arrow {
+    animation: notice-arrow 4s ease-in-out infinite;
+}
+
+/* The red dot of the live courses. */
+.live-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    background: #B3261E;
+    animation: live-dot 2s ease-out infinite;
+}
+
+@keyframes live-dot {
+    0% { box-shadow: 0 0 0 0 rgba(179, 38, 30, 0.5); }
+    70%, 100% { box-shadow: 0 0 0 9px rgba(179, 38, 30, 0); }
+}
+
+@keyframes notice-ring {
+    0% { opacity: 0.55; transform: scale(1); }
+    30%, 100% { opacity: 0; transform: scale(1.45); }
+}
+
+@keyframes notice-shine {
+    0%, 15% { transform: translateX(-110%); }
+    50%, 100% { transform: translateX(300%); }
+}
+
+@keyframes notice-arrow {
+    0%, 45%, 65%, 100% { transform: none; }
+    55% { transform: translateX(7px); }
+}
+
 /* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
     html {
@@ -290,6 +398,7 @@ a {
     *::after {
         scroll-behavior: auto !important;
         animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }

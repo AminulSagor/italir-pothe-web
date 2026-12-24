@@ -1,3 +1,5 @@
+import { PublicPageShell } from "@/components/public/layout/public-page-shell";
+
 import PublicCertificateVerifyClient from "./_components/public-certificate-verify-client";
 
 interface PublicCertificateVerifyPageProps {
@@ -11,5 +13,9 @@ export default async function PublicCertificateVerifyPage({
 }: PublicCertificateVerifyPageProps) {
   const { identifier } = await params;
 
-  return <PublicCertificateVerifyClient identifier={identifier} />;
+  return (
+    <PublicPageShell>
+      <PublicCertificateVerifyClient identifier={identifier} />
+    </PublicPageShell>
+  );
 }

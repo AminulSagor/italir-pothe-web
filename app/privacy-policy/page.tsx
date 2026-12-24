@@ -5,6 +5,7 @@ import { privacyPolicy } from "@/components/legal/legal-content";
 import { PublicPageShell } from "@/components/public/layout/public-page-shell";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy-policy" },
   title: "Privacy Policy",
   description:
     "Read the Italir Pothe Privacy Policy to understand how personal information is collected, used, stored and protected.",

@@ -1,5 +1,4 @@
 import type {
-  PublicCourse,
   PublicFeature,
   PublicNavigationItem,
   WebinarCategory,
@@ -8,10 +7,15 @@ import type {
 export const PUBLIC_SITE_CONFIG = {
   name: "Italir Pothe",
   shortDescription:
-    "A practical learning platform for Italian language, career preparation, live webinars, examinations and verified certificates.",
+    "বাংলায় ইতালিয়ান ভাষা শেখা, কাজের প্রস্তুতি, লাইভ ওয়েবিনার ও পরীক্ষার অনুশীলন, সব এক জায়গায়।",
   contactEmail:
     process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@italirpothe.com",
+  whatsappNumber: "+39 351 006 6920",
+  whatsappUrl: "https://wa.me/393510066920",
   youtubeUrl: "https://www.youtube.com/@italirpothe",
+  /** The free A0 to A1 course. */
+  youtubeCourseUrl:
+    "https://www.youtube.com/playlist?list=PLCguzgILAqsy2GQr74fD-Hh4w8esKA-GX",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://italirpothe.com",
   googlePlayUrl:
     "https://play.google.com/store/apps/details?id=com.shafacode.italir_pothe&pcampaignid=web_share",
@@ -26,7 +30,7 @@ export const PUBLIC_NAVIGATION: PublicNavigationItem[] = [
   { label: "Courses", href: "/courses" },
   { label: "Books", href: "/books" },
   { label: "Webinars", href: "/webinars" },
-  { label: "Verify", href: "/certificates/verify" },
+  { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -57,9 +61,9 @@ export const PUBLIC_FEATURES: PublicFeature[] = [
     icon: "file-text",
   },
   {
-    title: "Exams and certificates",
+    title: "Exam practice",
     description:
-      "Complete final assessments and receive certificates that can be verified online.",
+      "Check your level and prepare for exams with guided practice.",
     icon: "badge-check",
   },
   {
@@ -70,62 +74,23 @@ export const PUBLIC_FEATURES: PublicFeature[] = [
   },
 ];
 
-export const PUBLIC_COURSES: PublicCourse[] = [
-  {
-    title: "Italian Foundations",
-    description:
-      "Build a strong base in everyday vocabulary, grammar, reading and sentence formation.",
-    level: "Beginner friendly",
-    highlights: [
-      "Grammar guidance",
-      "Vocabulary practice",
-      "Interactive quizzes",
-    ],
-    icon: "languages",
-  },
-  {
-    title: "Everyday & Survival Italian",
-    description:
-      "Learn the phrases and listening skills needed for common daily conversations.",
-    level: "Practical learning",
-    highlights: ["Daily situations", "Useful phrases", "Pronunciation support"],
-    icon: "message-circle",
-  },
-  {
-    title: "Career Italian",
-    description:
-      "Prepare for workplace communication, professional situations and career growth.",
-    level: "Career focused",
-    highlights: ["Workplace language", "Career tracks", "CV preparation"],
-    icon: "briefcase-business",
-  },
-  {
-    title: "Speaking Practice",
-    description:
-      "Improve confidence through guided pronunciation, speaking activities and feedback.",
-    level: "Skill practice",
-    highlights: ["Speaking exercises", "Pronunciation", "Confidence building"],
-    icon: "mic-2",
-  },
-];
-
 export const WEBINAR_CATEGORIES: WebinarCategory[] = [
   {
     title: "Language workshops",
     description:
-      "Join guided sessions focused on grammar, pronunciation and practical Italian.",
+      "গ্রামার, উচ্চারণ ও ব্যবহারিক ইতালিয়ান নিয়ে লাইভ সেশনে যোগ দিন।",
     icon: "presentation",
   },
   {
     title: "Career conversations",
     description:
-      "Learn from focused discussions about communication, preparation and career skills.",
+      "কাজের জায়গায় কথা বলা, প্রস্তুতি ও ক্যারিয়ার নিয়ে আলোচনা থেকে শিখুন।",
     icon: "messages-square",
   },
   {
     title: "Live questions and answers",
     description:
-      "Ask questions directly and get practical clarification during interactive sessions.",
+      "সরাসরি প্রশ্ন করুন এবং সহজ ভাষায় উত্তর পান।",
     icon: "circle-help",
   },
 ];

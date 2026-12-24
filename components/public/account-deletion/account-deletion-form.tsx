@@ -27,7 +27,7 @@ import type {
 } from "@/types/public-site/account-deletion.type";
 
 const inputClassName =
-  "mt-2 h-12 w-full rounded-2xl border border-[#C9D8CF] bg-[#FAFCFA] px-4 font-medium text-[#17211D] outline-none transition placeholder:text-[#9AA69F] focus:border-[#0A7C58] focus:ring-4 focus:ring-[#0A7C58]/10";
+  "mt-2 h-12 w-full rounded-2xl border border-[#CDD4C8] bg-[#FFFFFF] px-4 font-medium text-[#12240A] outline-none transition placeholder:text-[#9AA69F] focus:border-[#276302] focus:ring-4 focus:ring-[#276302]/10";
 
 export function AccountDeletionForm() {
   const [step, setStep] = useState<AccountDeletionStep>("request");
@@ -186,11 +186,11 @@ export function AccountDeletionForm() {
   if (step === "success") {
     return (
       <section className="rounded-[2rem] border border-[#BDE4CB] bg-white p-7 shadow-[0_20px_60px_rgba(20,70,42,0.09)] sm:p-9">
-        <span className="grid size-14 place-items-center rounded-full bg-[#E4F7EB] text-[#087448]">
+        <span className="grid size-14 place-items-center rounded-full bg-[#E9ECE6] text-[#276302]">
           <CheckCircle2 aria-hidden="true" size={28} />
         </span>
 
-        <h2 className="mt-5 text-2xl font-black tracking-[-0.04em] text-[#17211D]">
+        <h2 className="mt-5 text-2xl font-black tracking-[-0.04em] text-[#12240A]">
           Account deleted
         </h2>
 
@@ -215,18 +215,18 @@ export function AccountDeletionForm() {
           </span>
 
           <div>
-            <h2 className="text-2xl font-black tracking-[-0.04em] text-[#17211D]">
+            <h2 className="text-2xl font-black tracking-[-0.04em] text-[#12240A]">
               Confirm permanent deletion
             </h2>
 
-            <p className="mt-2 leading-7 text-[#627067]">
+            <p className="mt-2 leading-7 text-[#55634D]">
               Enter the code sent to <strong>{identifier}</strong>.
             </p>
           </div>
         </div>
 
         <label
-          className="mt-7 block text-sm font-bold text-[#334139]"
+          className="mt-7 block text-sm font-bold text-[#34422C]"
           htmlFor="account-deletion-otp"
         >
           6-digit verification code
@@ -257,7 +257,7 @@ export function AccountDeletionForm() {
         </label>
 
         <label
-          className="mt-5 block text-sm font-bold text-[#334139]"
+          className="mt-5 block text-sm font-bold text-[#34422C]"
           htmlFor="account-deletion-confirmation"
         >
           Type DELETE to confirm
@@ -310,7 +310,7 @@ export function AccountDeletionForm() {
 
         <div className="mt-4 flex flex-wrap justify-center gap-4 text-sm font-bold">
           <button
-            className="text-[#087448] hover:underline disabled:opacity-50"
+            className="text-[#276302] hover:underline disabled:opacity-50"
             disabled={isSubmitting}
             onClick={handleResend}
             type="button"
@@ -333,7 +333,7 @@ export function AccountDeletionForm() {
 
   return (
     <form
-      className="relative rounded-[2rem] border border-[#DCE7E0] bg-white p-6 shadow-[0_20px_60px_rgba(20,70,42,0.09)] sm:p-8"
+      className="relative rounded-[2rem] border border-[#E4E8E1] bg-white p-6 shadow-[0_20px_60px_rgba(20,70,42,0.09)] sm:p-8"
       noValidate
       onSubmit={handleOtpRequest}
     >
@@ -354,16 +354,16 @@ export function AccountDeletionForm() {
       </div>
 
       <div className="flex items-start gap-4">
-        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#E4F7EB] text-[#087448]">
+        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#E9ECE6] text-[#276302]">
           <MailCheck aria-hidden="true" size={23} />
         </span>
 
         <div>
-          <h2 className="text-2xl font-black tracking-[-0.04em] text-[#17211D]">
+          <h2 className="text-2xl font-black tracking-[-0.04em] text-[#12240A]">
             Verify account ownership
           </h2>
 
-          <p className="mt-2 leading-7 text-[#627067]">
+          <p className="mt-2 leading-7 text-[#55634D]">
             We will send a verification code to your registered email address or
             phone number.
           </p>
@@ -371,7 +371,7 @@ export function AccountDeletionForm() {
       </div>
 
       <label
-        className="mt-7 block text-sm font-bold text-[#334139]"
+        className="mt-7 block text-sm font-bold text-[#34422C]"
         htmlFor="account-deletion-identifier"
       >
         Registered email or phone number
@@ -401,7 +401,7 @@ export function AccountDeletionForm() {
       </label>
 
       <button
-        className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#006B3F] px-6 font-bold text-white transition hover:bg-[#005832] disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#276302] px-6 font-bold text-white transition hover:bg-[#1C4A04] disabled:cursor-not-allowed disabled:opacity-60"
         disabled={isSubmitting}
         type="submit"
       >

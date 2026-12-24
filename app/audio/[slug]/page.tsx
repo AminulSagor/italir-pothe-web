@@ -18,8 +18,8 @@ export default async function AudioLessonPage({
     <PublicPageShell
       header={
         <header className="bg-[#F7F9F6] px-4 sm:px-8 lg:px-12">
-          <div className="mx-auto flex max-w-7xl items-center border-b border-[#DCE7E0] py-3 sm:py-4">
-            <BrandLogo showTagline={false} />
+          <div className="mx-auto flex max-w-7xl items-center border-b border-[#E4E8E1] py-3 sm:py-4">
+            <BrandLogo />
           </div>
         </header>
       }

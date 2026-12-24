@@ -5,6 +5,7 @@ import { termsOfService } from "@/components/legal/legal-content";
 import { PublicPageShell } from "@/components/public/layout/public-page-shell";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/terms-and-conditions" },
   title: "Terms & Conditions",
   description:
     "Read the Italir Pothe Terms and Conditions for using the website, mobile application, courses, books and related services.",

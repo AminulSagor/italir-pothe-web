@@ -33,14 +33,14 @@ export function CertificateVerifyForm() {
       onSubmit={handleSubmit}
     >
       <div className="flex items-start gap-4">
-        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#E4F7EB] text-[#087448]">
+        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#E9ECE6] text-[#276302]">
           <ShieldCheck aria-hidden="true" size={24} />
         </span>
         <div>
-          <h2 className="text-2xl font-black tracking-[-0.04em] text-[#17211D]">
+          <h2 className="text-2xl font-black tracking-[-0.04em] text-[#12240A]">
             Check certificate authenticity
           </h2>
-          <p className="mt-2 leading-7 text-[#627067]">
+          <p className="mt-2 leading-7 text-[#55634D]">
             Enter the identifier printed on the Italir Pothe certificate.
           </p>
         </div>
@@ -48,7 +48,7 @@ export function CertificateVerifyForm() {
 
       <div className="mt-7">
         <label
-          className="mb-2 block text-sm font-bold text-[#334139]"
+          className="mb-2 block text-sm font-bold text-[#34422C]"
           htmlFor="certificate-identifier"
         >
           Certificate ID
@@ -63,7 +63,7 @@ export function CertificateVerifyForm() {
             aria-describedby={error ? "certificate-error" : "certificate-help"}
             aria-invalid={Boolean(error)}
             autoComplete="off"
-            className="h-14 w-full rounded-2xl border border-[#C9D8CF] bg-[#FAFCFA] pl-12 pr-4 text-base font-semibold text-[#17211D] outline-none transition placeholder:text-[#9AA69F] focus:border-[#0A7C58] focus:ring-4 focus:ring-[#0A7C58]/10"
+            className="h-14 w-full rounded-2xl border border-[#CDD4C8] bg-[#FFFFFF] pl-12 pr-4 text-base font-semibold text-[#12240A] outline-none transition placeholder:text-[#9AA69F] focus:border-[#276302] focus:ring-4 focus:ring-[#276302]/10"
             id="certificate-identifier"
             onChange={(event) => setIdentifier(event.target.value)}
             placeholder="Example: IP-2026-XXXX"
@@ -79,14 +79,14 @@ export function CertificateVerifyForm() {
             {error}
           </p>
         ) : (
-          <p className="mt-2 text-sm text-[#77847C]" id="certificate-help">
+          <p className="mt-2 text-sm text-[#66735F]" id="certificate-help">
             The identifier may contain letters, numbers or hyphens.
           </p>
         )}
       </div>
 
       <button
-        className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#006B3F] px-6 font-bold text-white transition hover:bg-[#005832] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A7C58] focus-visible:ring-offset-2"
+        className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#276302] px-6 font-bold text-white transition hover:bg-[#1C4A04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#276302] focus-visible:ring-offset-2"
         type="submit"
       >
         <Search aria-hidden="true" size={18} />

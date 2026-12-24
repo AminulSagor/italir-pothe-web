@@ -7,53 +7,44 @@ const journey = [
   {
     step: "01",
     title: "Start with your level",
-    description:
-      "Follow structured lessons designed to build a clear foundation.",
+    description: "ধাপে ধাপে লেসন করে শক্ত ভিত্তি তৈরি করুন।",
   },
   {
     step: "02",
     title: "Practice real Italian",
-    description:
-      "Use vocabulary, grammar, speaking and everyday situation exercises.",
+    description: "শব্দ, গ্রামার, কথা বলা ও প্রতিদিনের পরিস্থিতির অনুশীলন করুন।",
   },
   {
     step: "03",
     title: "Complete assessments",
-    description:
-      "Measure progress through quizzes, final exams and guided evaluation.",
-  },
-  {
-    step: "04",
-    title: "Earn your certificate",
-    description:
-      "Receive a certificate that can be verified through the public website.",
+    description: "কুইজ ও ফাইনাল পরীক্ষা দিয়ে নিজের অগ্রগতি দেখুন।",
   },
 ];
 
 export function LearningJourneySection() {
   return (
-    <section className="bg-[#F3F8F4] py-20 sm:py-24">
+    <section className="bg-white py-20 sm:py-24">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-8">
         <div>
           <SectionHeading
-            description="A clear path keeps learning practical and progress visible from the first lesson to certification."
+            description="প্রথম লেসন থেকে ফাইনাল পরীক্ষা পর্যন্ত একটি পরিষ্কার পথ।"
             eyebrow="How it works"
             title="A guided learning journey"
           />
 
           <Link
             href="/courses"
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#067647] to-[#0A8F65] px-6 py-3 text-sm font-bold !text-white shadow-[0_10px_24px_rgba(6,118,71,0.22)] transition-all hover:-translate-y-0.5 hover:from-[#055F3A] hover:to-[#087A56] hover:shadow-[0_14px_30px_rgba(6,118,71,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#34D399] focus-visible:ring-offset-2"
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#276302] px-6 py-3 text-sm font-bold !text-white transition-all hover:bg-[#1C4A04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#276302] focus-visible:ring-offset-2"
           >
             View learning programs
             <ArrowRight aria-hidden="true" size={17} />
           </Link>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4">
           {journey.map((item) => (
             <article
-              className="relative overflow-hidden rounded-[1.75rem] border border-[#DBE7DF] bg-white p-6 shadow-sm"
+              className="relative overflow-hidden rounded-2xl border border-[#E4E8E1] bg-white p-6 shadow-sm"
               key={item.step}
             >
               <span className="absolute right-5 top-4 text-4xl font-black text-[#ECF2EE]">
@@ -61,13 +52,13 @@ export function LearningJourneySection() {
               </span>
               <CheckCircle2
                 aria-hidden="true"
-                className="text-[#0A7C58]"
+                className="text-[#276302]"
                 size={26}
               />
-              <h3 className="relative mt-8 text-xl font-black tracking-[-0.03em] text-[#17211D]">
+              <h3 className="relative mt-4 text-xl font-black tracking-[-0.03em] text-[#12240A]">
                 {item.title}
               </h3>
-              <p className="relative mt-3 leading-7 text-[#627067]">
+              <p className="relative mt-3 leading-7 text-[#55634D]" lang="bn">
                 {item.description}
               </p>
             </article>

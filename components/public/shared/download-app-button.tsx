@@ -29,7 +29,7 @@ export function DownloadAppButton({
       aria-label={
         isAppStore ? "Download on the App Store" : "Get it on Google Play"
       }
-      className={`inline-flex items-center justify-center gap-3 rounded-xl border border-white/20 bg-[#090909] !text-white shadow-[0_10px_24px_rgba(0,0,0,0.18)] transition hover:-translate-y-0.5 hover:bg-[#1A1A1A] hover:shadow-[0_14px_30px_rgba(0,0,0,0.24)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A7C58] focus-visible:ring-offset-2 ${sizeClasses[size]} ${className}`}
+      className={`inline-flex items-center justify-center gap-3 rounded-xl border border-white/20 bg-[#090909] !text-white shadow-[0_10px_24px_rgba(0,0,0,0.18)] transition hover:-translate-y-0.5 hover:bg-[#1A1A1A] hover:shadow-[0_14px_30px_rgba(0,0,0,0.24)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#276302] focus-visible:ring-offset-2 ${sizeClasses[size]} ${className}`}
       href={
         isAppStore
           ? PUBLIC_SITE_CONFIG.appStoreUrl
