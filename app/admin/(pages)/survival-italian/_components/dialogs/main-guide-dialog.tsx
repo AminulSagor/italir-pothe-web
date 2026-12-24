@@ -7,6 +7,7 @@ import toast from "react-hot-toast";
 import Button from "@/components/UI/buttons/button";
 import Dialog from "@/components/UI/dialogs/dialog";
 import {
+  createSurvivalSentence,
   saveSurvivalMainGuide,
   uploadSurvivalPdf,
   uploadSurvivalVideo,
@@ -14,6 +15,14 @@ import {
 import type { SurvivalMainGuide } from "@/types/survival-italian/survival-italian.type";
 
 import CareerTrackResourceUploader from "../../../skill-builder-manager/career-track-studio/_components/career-track-resource-uploader";
+import {
+  emptyPendingSentences,
+  hasTypedSentence,
+  savePendingSentences,
+  TYPED_SENTENCE_MESSAGE,
+  UNSAVED_SENTENCES_MESSAGE,
+} from "../../../skill-builder-manager/career-track-studio/_components/pending-sentences-section";
+import { useUploadOnce } from "../../_utils/use-upload-once";
 import GuideContentFields, {
   emptyGuideContent,
   openSurvivalFile,
@@ -46,22 +55,47 @@ export default function MainGuideDialog({
   const [pdfFile, setPdfFile] = useState<File | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState("");
+  const [pendingSentences, setPendingSentences] = useState(
+    emptyPendingSentences,
+  );
+  const uploadOnce = useUploadOnce();
 
   const handlePublish = async () => {
+    if (hasTypedSentence(pendingSentences)) {
+      setError(TYPED_SENTENCE_MESSAGE);
+      return;
+    }
+
     try {
       setIsSaving(true);
       setError("");
 
       const [videoFileId, pdfFileId] = await Promise.all([
-        videoFile ? uploadSurvivalVideo(videoFile) : content.videoFileId,
-        pdfFile ? uploadSurvivalPdf(pdfFile) : resourceFileId,
+        videoFile
+          ? uploadOnce(videoFile, uploadSurvivalVideo)
+          : content.videoFileId,
+        pdfFile ? uploadOnce(pdfFile, uploadSurvivalPdf) : resourceFileId,
       ]);
 
-      await saveSurvivalMainGuide({
+      const saved = await saveSurvivalMainGuide({
         ...content,
         videoFileId,
         resourceFileId: pdfFileId,
       });
+
+      const unsavedSentences = await savePendingSentences(
+        pendingSentences.items,
+        (sentence) => createSurvivalSentence(saved.guide.id, sentence),
+      );
+
+      if (unsavedSentences.length > 0) {
+        setPendingSentences({
+          ...emptyPendingSentences,
+          items: unsavedSentences,
+        });
+        setError(UNSAVED_SENTENCES_MESSAGE);
+        return;
+      }
 
       toast.success("Main introduction video published.");
       onClose();
@@ -106,6 +140,8 @@ export default function MainGuideDialog({
           disabled={isSaving}
           onContentChange={setContent}
           onVideoFileChange={setVideoFile}
+          pendingSentences={pendingSentences}
+          onPendingSentencesChange={setPendingSentences}
         />
 
         <CareerTrackResourceUploader

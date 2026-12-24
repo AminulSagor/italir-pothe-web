@@ -12,6 +12,7 @@ import type {
 
 import { getSurvivalPdfFileName } from "../../_utils/survival-italian-ui.util";
 import ColorPicker from "./color-picker";
+import type { PendingSentences } from "../../../skill-builder-manager/career-track-studio/_components/pending-sentences-section";
 import GuideContentFields, { emptyGuideContent } from "./guide-content-fields";
 import UploadedPdfCard from "./uploaded-pdf-card";
 
@@ -21,6 +22,8 @@ interface Props {
   selectedColor: string;
   error?: string;
   isSaving?: boolean;
+  pendingSentences: PendingSentences;
+  onPendingSentencesChange: (sentences: PendingSentences) => void;
   onColorChange: (color: string) => void;
   onDiscard: () => void;
   onPublish: (
@@ -38,6 +41,8 @@ export default function SituationForm({
   selectedColor,
   error = "",
   isSaving = false,
+  pendingSentences,
+  onPendingSentencesChange,
   onColorChange,
   onDiscard,
   onPublish,
@@ -159,6 +164,8 @@ export default function SituationForm({
         disabled={isSaving}
         onContentChange={setGuideContent}
         onVideoFileChange={setVideoFile}
+        pendingSentences={pendingSentences}
+        onPendingSentencesChange={onPendingSentencesChange}
       />
 
       <div>

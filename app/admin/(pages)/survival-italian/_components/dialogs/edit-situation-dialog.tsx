@@ -5,6 +5,7 @@ import { X } from "lucide-react";
 
 import Dialog from "@/components/UI/dialogs/dialog";
 import {
+  createSurvivalSentence,
   createSurvivalSituation,
   getSurvivalSummaryMetrics,
   updateSurvivalSituation,
@@ -16,6 +17,14 @@ import type {
   UpdateSurvivalSituationPayload,
 } from "@/types/survival-italian/survival-italian.type";
 
+import {
+  emptyPendingSentences,
+  hasTypedSentence,
+  savePendingSentences,
+  TYPED_SENTENCE_MESSAGE,
+  UNSAVED_SENTENCES_MESSAGE,
+} from "../../../skill-builder-manager/career-track-studio/_components/pending-sentences-section";
+import { useUploadOnce } from "../../_utils/use-upload-once";
 import SituationForm from "../forms/situation-form";
 import VisualIdentityPanel from "../forms/visual-identity-panel";
 
@@ -48,6 +57,13 @@ export default function EditSituationDialog({
   const [selectedColor, setSelectedColor] = useState(defaultCardColor);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState("");
+  const [pendingSentences, setPendingSentences] = useState(
+    emptyPendingSentences,
+  );
+  // Set when a new situation was saved but some of its sentences were not.
+  const [createdSituation, setCreatedSituation] =
+    useState<SurvivalSituation | null>(null);
+  const uploadOnce = useUploadOnce();
 
   useEffect(() => {
     if (!open) return;
@@ -55,6 +71,8 @@ export default function EditSituationDialog({
     setSelectedIconKey(situation?.iconKey || defaultIconKey);
     setSelectedColor(situation?.cardColor || defaultCardColor);
     setError("");
+    setPendingSentences(emptyPendingSentences);
+    setCreatedSituation(null);
   }, [open, situation]);
 
   const handlePublish = async (
@@ -62,18 +80,25 @@ export default function EditSituationDialog({
     uploadedPdf: File | null,
     uploadedVideo: File | null,
   ) => {
+    if (hasTypedSentence(pendingSentences)) {
+      setError(TYPED_SENTENCE_MESSAGE);
+      return;
+    }
+
+    const existingSituation = situation ?? createdSituation;
+
     try {
       setIsSaving(true);
       setError("");
 
-      const metrics = situation ? null : await getSurvivalSummaryMetrics();
+      const metrics = existingSituation ? null : await getSurvivalSummaryMetrics();
 
       const uploadedResourceFileId = uploadedPdf
-        ? await uploadSurvivalPdf(uploadedPdf)
+        ? await uploadOnce(uploadedPdf, uploadSurvivalPdf)
         : undefined;
 
       const uploadedVideoFileId = uploadedVideo
-        ? await uploadSurvivalVideo(uploadedVideo)
+        ? await uploadOnce(uploadedVideo, uploadSurvivalVideo)
         : undefined;
 
       const finalPayload: UpdateSurvivalSituationPayload = {
@@ -88,12 +113,29 @@ export default function EditSituationDialog({
             : {}),
         sortOrder: situation
           ? payload.sortOrder
-          : (metrics?.totalSituations || 0) + 1,
+          : (createdSituation?.sortOrder ??
+            (metrics?.totalSituations || 0) + 1),
       };
 
-      const savedSituation = situation
-        ? await updateSurvivalSituation(situation.id, finalPayload)
+      const savedSituation = existingSituation
+        ? await updateSurvivalSituation(existingSituation.id, finalPayload)
         : await createSurvivalSituation(finalPayload);
+
+      const unsavedSentences = await savePendingSentences(
+        pendingSentences.items,
+        (sentence) => createSurvivalSentence(savedSituation.id, sentence),
+      );
+
+      if (unsavedSentences.length > 0) {
+        setCreatedSituation(savedSituation);
+        setPendingSentences({
+          ...emptyPendingSentences,
+          items: unsavedSentences,
+        });
+        setError(UNSAVED_SENTENCES_MESSAGE);
+        onSaved();
+        return;
+      }
 
       setSuccessTitle(savedSituation.title || finalPayload.title);
       onSaved();
@@ -136,6 +178,8 @@ export default function EditSituationDialog({
               selectedColor={selectedColor}
               error={error}
               isSaving={isSaving}
+              pendingSentences={pendingSentences}
+              onPendingSentencesChange={setPendingSentences}
               onColorChange={setSelectedColor}
               onDiscard={onClose}
               onPublish={handlePublish}

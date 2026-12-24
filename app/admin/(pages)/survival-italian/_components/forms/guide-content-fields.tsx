@@ -6,6 +6,9 @@ import { getSurvivalResourceReadUrl } from "@/service/survival-italian/survival-
 import type { SurvivalGuideContent } from "@/types/survival-italian/survival-italian.type";
 
 import CareerTrackResourceUploader from "../../../skill-builder-manager/career-track-studio/_components/career-track-resource-uploader";
+import PendingSentencesSection, {
+  type PendingSentences,
+} from "../../../skill-builder-manager/career-track-studio/_components/pending-sentences-section";
 import SurvivalSentencesSection from "./survival-sentences-section";
 
 interface GuideContentFieldsProps {
@@ -13,9 +16,12 @@ interface GuideContentFieldsProps {
   videoFile: File | null;
   /** Missing until the situation is saved for the first time. */
   situationId?: string;
+  /** Used only while there is no situationId. */
+  pendingSentences: PendingSentences;
   disabled?: boolean;
   onContentChange: (content: SurvivalGuideContent) => void;
   onVideoFileChange: (file: File | null) => void;
+  onPendingSentencesChange: (sentences: PendingSentences) => void;
 }
 
 const inputClassName =
@@ -45,9 +51,11 @@ export default function GuideContentFields({
   content,
   videoFile,
   situationId,
+  pendingSentences,
   disabled = false,
   onContentChange,
   onVideoFileChange,
+  onPendingSentencesChange,
 }: GuideContentFieldsProps) {
   const { videoFileId } = content;
 
@@ -142,9 +150,11 @@ export default function GuideContentFields({
             situationId={situationId}
           />
         ) : (
-          <p className="text-sm text-[#5F675F]">
-            Publish first, then open Edit to add sentences.
-          </p>
+          <PendingSentencesSection
+            value={pendingSentences}
+            disabled={disabled}
+            onChange={onPendingSentencesChange}
+          />
         )}
       </div>
     </>
