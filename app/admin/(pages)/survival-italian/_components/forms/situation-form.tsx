@@ -12,6 +12,7 @@ import type {
 
 import { getSurvivalPdfFileName } from "../../_utils/survival-italian-ui.util";
 import ColorPicker from "./color-picker";
+import GuideContentFields, { emptyGuideContent } from "./guide-content-fields";
 import UploadedPdfCard from "./uploaded-pdf-card";
 
 interface Props {
@@ -25,6 +26,7 @@ interface Props {
   onPublish: (
     payload: UpdateSurvivalSituationPayload,
     uploadedPdf: File | null,
+    uploadedVideo: File | null,
   ) => Promise<void>;
 }
 
@@ -50,6 +52,8 @@ export default function SituationForm({
     string | null | undefined
   >(undefined);
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
+  const [guideContent, setGuideContent] = useState(emptyGuideContent);
+  const [videoFile, setVideoFile] = useState<File | null>(null);
 
   useEffect(() => {
     setTitle(situation?.title || "");
@@ -58,6 +62,13 @@ export default function SituationForm({
     setSortOrder(situation?.sortOrder || 1);
     setResourceFileId(situation ? situation.resourceFileId : undefined);
     setUploadedFile(null);
+    setGuideContent({
+      videoTitle: situation?.videoTitle ?? "",
+      videoTitleBn: situation?.videoTitleBn ?? "",
+      description: situation?.description ?? "",
+      videoFileId: situation?.videoFileId ?? null,
+    });
+    setVideoFile(null);
   }, [situation]);
 
   const existingFileName = situation ? getSurvivalPdfFileName(situation) : "";
@@ -80,8 +91,10 @@ export default function SituationForm({
         cardVariant,
         ...(resourceFileId !== undefined ? { resourceFileId } : {}),
         sortOrder,
+        ...guideContent,
       },
       uploadedFile,
+      videoFile,
     );
   };
 
@@ -138,6 +151,15 @@ export default function SituationForm({
 
         <ColorPicker selectedColor={selectedColor} onChange={onColorChange} />
       </div>
+
+      <GuideContentFields
+        content={guideContent}
+        videoFile={videoFile}
+        situationId={situation?.id}
+        disabled={isSaving}
+        onContentChange={setGuideContent}
+        onVideoFileChange={setVideoFile}
+      />
 
       <div>
         <label className="mb-3 block text-sm text-[#66736B]">
