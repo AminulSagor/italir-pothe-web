@@ -14,7 +14,44 @@ export interface SurvivalSituationResourceFile {
   signedReadUrl?: string;
 }
 
-export interface SurvivalSituation {
+/** Shown on the app's detail page. All of it is optional. */
+export interface SurvivalGuideContent {
+  videoTitle: string | null;
+  videoTitleBn: string | null;
+  description: string | null;
+  videoFileId: string | null;
+}
+
+/** The introduction at the top of the app's page. There is only one. */
+export interface SurvivalMainGuide extends SurvivalGuideContent {
+  id: string;
+  resourceFileId: string | null;
+  sentenceCount: number;
+}
+
+export type SaveSurvivalMainGuidePayload = SurvivalGuideContent & {
+  resourceFileId: string | null;
+};
+
+export interface SurvivalSentencePayload {
+  italianSentence: string;
+  bengaliTranslation: string;
+}
+
+export interface SurvivalSentence extends SurvivalSentencePayload {
+  id: string;
+  sortOrder: number;
+}
+
+export interface SurvivalSentenceListResponse {
+  items: SurvivalSentence[];
+  page: number;
+  limit: number;
+  totalItems: number;
+  totalPages: number;
+}
+
+export interface SurvivalSituation extends Partial<SurvivalGuideContent> {
   id: string;
   title: string;
   subtitleBn: string | null;
@@ -29,7 +66,7 @@ export interface SurvivalSituation {
   updatedAt?: string;
 }
 
-export interface CreateSurvivalSituationPayload {
+export interface CreateSurvivalSituationPayload extends Partial<SurvivalGuideContent> {
   title: string;
   subtitleBn?: string;
   iconKey: string;
@@ -39,7 +76,7 @@ export interface CreateSurvivalSituationPayload {
   sortOrder: number;
 }
 
-export interface UpdateSurvivalSituationPayload {
+export interface UpdateSurvivalSituationPayload extends Partial<SurvivalGuideContent> {
   title: string;
   subtitleBn?: string;
   iconKey: string;

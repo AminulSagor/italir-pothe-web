@@ -9,6 +9,7 @@ import {
   getSurvivalSummaryMetrics,
   updateSurvivalSituation,
   uploadSurvivalPdf,
+  uploadSurvivalVideo,
 } from "@/service/survival-italian/survival-italian.service";
 import type {
   SurvivalSituation,
@@ -59,6 +60,7 @@ export default function EditSituationDialog({
   const handlePublish = async (
     payload: UpdateSurvivalSituationPayload,
     uploadedPdf: File | null,
+    uploadedVideo: File | null,
   ) => {
     try {
       setIsSaving(true);
@@ -70,8 +72,13 @@ export default function EditSituationDialog({
         ? await uploadSurvivalPdf(uploadedPdf)
         : undefined;
 
+      const uploadedVideoFileId = uploadedVideo
+        ? await uploadSurvivalVideo(uploadedVideo)
+        : undefined;
+
       const finalPayload: UpdateSurvivalSituationPayload = {
         ...payload,
+        ...(uploadedVideoFileId ? { videoFileId: uploadedVideoFileId } : {}),
         iconKey: selectedIconKey,
         cardColor: selectedColor,
         ...(uploadedResourceFileId
@@ -105,9 +112,9 @@ export default function EditSituationDialog({
         open={open}
         onClose={onClose}
         size="2xl"
-        className="overflow-hidden p-0"
+        className="p-0"
       >
-        <div className="grid overflow-hidden md:grid-cols-[280px_1fr]">
+        <div className="grid md:grid-cols-[280px_1fr]">
           <VisualIdentityPanel
             selectedColor={selectedColor}
             selectedIconKey={selectedIconKey}

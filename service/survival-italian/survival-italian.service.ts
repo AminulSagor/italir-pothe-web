@@ -5,8 +5,14 @@ import {
   createSignedUploadUrl,
   uploadToSignedUrl,
 } from "@/service/files/file_upload";
+import { uploadSkillBuilderVideo } from "@/service/skill-builder/skill-builder.service";
 import type {
   CreateSurvivalSituationPayload,
+  SaveSurvivalMainGuidePayload,
+  SurvivalMainGuide,
+  SurvivalSentence,
+  SurvivalSentenceListResponse,
+  SurvivalSentencePayload,
   SurvivalSituation,
   SurvivalSituationListParams,
   SurvivalSituationListResponse,
@@ -19,6 +25,11 @@ const SURVIVAL_ITALIAN_ENDPOINTS = {
   summary: "/admin/survival-italian/situations/summary",
   details: (situationId: string) =>
     `/admin/survival-italian/situations/${situationId}`,
+  mainGuide: "/admin/survival-italian/main-guide",
+  sentences: (situationId: string) =>
+    `/admin/survival-italian/situations/${situationId}/sentences`,
+  sentence: (sentenceId: string) =>
+    `/admin/survival-italian/sentences/${sentenceId}`,
 } as const;
 
 interface SurvivalSituationListApiResponse {
@@ -98,6 +109,64 @@ export const deleteSurvivalSituation = (situationId: string) =>
   serviceClient.delete<{ message: string }>(
     SURVIVAL_ITALIAN_ENDPOINTS.details(situationId),
   );
+
+export const getSurvivalMainGuide = () =>
+  serviceClient.get<{ guide: SurvivalMainGuide | null }>(
+    SURVIVAL_ITALIAN_ENDPOINTS.mainGuide,
+  );
+
+export const saveSurvivalMainGuide = (payload: SaveSurvivalMainGuidePayload) =>
+  serviceClient.patch<{ guide: SurvivalMainGuide }>(
+    SURVIVAL_ITALIAN_ENDPOINTS.mainGuide,
+    payload,
+  );
+
+export const getSurvivalSentences = async (
+  situationId: string,
+  page: number,
+  limit: number,
+): Promise<SurvivalSentenceListResponse> => {
+  const { items, meta } = await serviceClient.get<{
+    items: SurvivalSentence[];
+    meta: { page: number; limit: number; total: number; totalPages: number };
+  }>(
+    `${SURVIVAL_ITALIAN_ENDPOINTS.sentences(situationId)}?page=${page}&limit=${limit}`,
+  );
+
+  return {
+    items,
+    page: meta.page,
+    limit: meta.limit,
+    totalItems: meta.total,
+    totalPages: meta.totalPages,
+  };
+};
+
+export const createSurvivalSentence = (
+  situationId: string,
+  payload: SurvivalSentencePayload,
+) =>
+  serviceClient.post<SurvivalSentence>(
+    SURVIVAL_ITALIAN_ENDPOINTS.sentences(situationId),
+    payload,
+  );
+
+export const updateSurvivalSentence = (
+  sentenceId: string,
+  payload: SurvivalSentencePayload,
+) =>
+  serviceClient.patch<SurvivalSentence>(
+    SURVIVAL_ITALIAN_ENDPOINTS.sentence(sentenceId),
+    payload,
+  );
+
+export const deleteSurvivalSentence = (sentenceId: string) =>
+  serviceClient.delete<{ message: string }>(
+    SURVIVAL_ITALIAN_ENDPOINTS.sentence(sentenceId),
+  );
+
+/** Same upload as the career track videos, so the app gets an HLS stream. */
+export const uploadSurvivalVideo = uploadSkillBuilderVideo;
 
 export const getSurvivalResourceReadUrl = async (resourceFileId: string) => {
   const response = await createSignedReadUrl(resourceFileId);

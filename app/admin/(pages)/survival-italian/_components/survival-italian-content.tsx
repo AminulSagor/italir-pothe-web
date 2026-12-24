@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import EditSituationDialog from "./dialogs/edit-situation-dialog";
+import MainGuideSection from "./main-guide-section";
 import SurvivalItalianHeader from "./survival-italian-header";
 import SurvivalSituationsTable from "./survival-situations-table";
 import SurvivalStatsGrid from "./survival-stats-grid";
@@ -18,6 +19,8 @@ export default function SurvivalItalianContent() {
       <SurvivalItalianHeader onAdd={() => setCreateOpen(true)} />
 
       <SurvivalStatsGrid refreshKey={refreshKey} />
+
+      <MainGuideSection />
 
       <SurvivalSituationsTable
         refreshKey={refreshKey}
