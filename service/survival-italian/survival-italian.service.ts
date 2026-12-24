@@ -121,6 +121,11 @@ export const saveSurvivalMainGuide = (payload: SaveSurvivalMainGuidePayload) =>
     payload,
   );
 
+export const deleteSurvivalMainGuide = () =>
+  serviceClient.delete<{ message: string }>(
+    SURVIVAL_ITALIAN_ENDPOINTS.mainGuide,
+  );
+
 export const getSurvivalSentences = async (
   situationId: string,
   page: number,

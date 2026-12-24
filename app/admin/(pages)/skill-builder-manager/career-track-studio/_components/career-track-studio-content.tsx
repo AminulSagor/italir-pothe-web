@@ -8,10 +8,13 @@ import toast from "react-hot-toast";
 import Button from "@/components/UI/buttons/button";
 import {
   createCareerTrack,
+  createSkillBuilderSentence,
   deleteCareerTrackIntroVideo,
   getCareerTrackDetails,
   getCareerTrackSummaryMetrics,
   getSkillBuilderFileReadUrl,
+  getSkillBuilderSentences,
+  openCareerTrackVideoModule,
   updateCareerTrack,
   updateCareerTrackResources,
   updateCareerTrackVideoTitle,
@@ -27,6 +30,13 @@ import type {
 import CareerTrackFields from "./career-track-fields";
 import CareerTrackResourceUploader from "./career-track-resource-uploader";
 import ConnectedModulesPanel from "./connected-modules-panel";
+import PendingSentencesSection, {
+  emptyPendingSentences,
+  hasTypedSentence,
+  savePendingSentences,
+  TYPED_SENTENCE_MESSAGE,
+  UNSAVED_SENTENCES_MESSAGE,
+} from "./pending-sentences-section";
 import UnsavedChangesDialog from "./unsaved-changes-dialog";
 import VideoSentencesSection from "./video-sentences-section";
 import ConfirmActionDialog from "@/components/UI/dialogs/confirm-action-dialog";
@@ -101,6 +111,10 @@ export default function CareerTrackStudioContent({
   const [videoTitleBn, setVideoTitleBn] = useState("");
   const [videoDescription, setVideoDescription] = useState("");
   const [videoModuleId, setVideoModuleId] = useState("");
+  const [pendingSentences, setPendingSentences] = useState(
+    emptyPendingSentences,
+  );
+  const [sentencesRefreshKey, setSentencesRefreshKey] = useState(0);
 
   const [introVideoFile, setIntroVideoFile] = useState<File | null>(null);
   const [theoryPdfFile, setTheoryPdfFile] = useState<File | null>(null);
@@ -172,7 +186,10 @@ export default function CareerTrackStudioContent({
 
   const hasUnsavedChanges =
     savedSnapshot !== "" &&
-    (currentSnapshot !== savedSnapshot || hasVideoTitleChanges);
+    (currentSnapshot !== savedSnapshot ||
+      hasVideoTitleChanges ||
+      pendingSentences.items.length > 0 ||
+      hasTypedSentence(pendingSentences));
 
   useEffect(() => {
     if (isCreateMode) {
@@ -285,7 +302,44 @@ export default function CareerTrackStudioContent({
     router.push(HUB_PATH);
   };
 
+  /** Returns false when some are left; those stay on the page for a retry. */
+  const saveTrackSentences = async (trackId: string) => {
+    if (pendingSentences.items.length === 0) return true;
+
+    let remaining = pendingSentences.items;
+
+    try {
+      const { id: moduleId } = await openCareerTrackVideoModule(trackId);
+      const last = await getSkillBuilderSentences(moduleId, {
+        page: 1,
+        limit: 1,
+        sortBy: "sortOrder",
+        sortOrder: "DESC",
+      });
+      let sortOrder = last.items[0]?.sortOrder || 0;
+
+      remaining = await savePendingSentences(remaining, (sentence) => {
+        sortOrder += 1;
+        return createSkillBuilderSentence(moduleId, { ...sentence, sortOrder });
+      });
+
+      setVideoModuleId(moduleId);
+      setSentencesRefreshKey((currentKey) => currentKey + 1);
+    } catch {
+      // Nothing was saved, so all of them stay.
+    }
+
+    setPendingSentences({ ...emptyPendingSentences, items: remaining });
+
+    return remaining.length === 0;
+  };
+
   const validateBeforeSave = () => {
+    if (hasTypedSentence(pendingSentences)) {
+      toast.error(TYPED_SENTENCE_MESSAGE);
+      return false;
+    }
+
     if (!title.trim()) {
       toast.error("Career track title is required.");
       return false;
@@ -413,6 +467,8 @@ export default function CareerTrackStudioContent({
             (metrics.totalCareerTracks || metrics.totalTracks || 0) + 1,
         });
 
+        const areSentencesSaved = await saveTrackSentences(createdTrack.id);
+
         const savedIntroVideoName =
           getFileName(createdTrack.introVideoFile) ||
           introVideoFile?.name ||
@@ -467,6 +523,7 @@ export default function CareerTrackStudioContent({
         }
 
         toast.success("Career track created. You can now attach modules.");
+        if (!areSentencesSaved) toast.error(UNSAVED_SENTENCES_MESSAGE);
 
         router.replace(`${STUDIO_PATH}?careerTrackId=${createdTrack.id}`, {
           scroll: false,
@@ -565,7 +622,11 @@ export default function CareerTrackStudioContent({
         }),
       );
 
-      toast.success("Career track saved.");
+      if (await saveTrackSentences(activeCareerTrackId)) {
+        toast.success("Career track saved.");
+      } else {
+        toast.error(UNSAVED_SENTENCES_MESSAGE);
+      }
     } catch (error) {
       toast.error(getErrorMessage(error));
     } finally {
@@ -763,16 +824,21 @@ export default function CareerTrackStudioContent({
                 </div>
 
                 <div className="mt-6">
-                  {careerTrack ? (
+                  {/* Also shown on a saved track while a retry is due. */}
+                  {!careerTrack ||
+                  pendingSentences.items.length > 0 ||
+                  hasTypedSentence(pendingSentences) ? (
+                    <PendingSentencesSection
+                      value={pendingSentences}
+                      disabled={isSaving}
+                      onChange={setPendingSentences}
+                    />
+                  ) : (
                     <VideoSentencesSection
-                      key={careerTrack.id}
+                      key={`${careerTrack.id}:${sentencesRefreshKey}`}
                       careerTrackId={careerTrack.id}
                       initialModuleId={videoModuleId}
                     />
-                  ) : (
-                    <p className="text-sm text-[#5F675F]">
-                      Save the track first to add sentences.
-                    </p>
                   )}
                 </div>
               </div>

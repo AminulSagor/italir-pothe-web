@@ -1,11 +1,16 @@
 "use client";
 
-import { MonitorPlay, Pencil, Plus } from "lucide-react";
+import { MonitorPlay, Pencil, Plus, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
+import toast from "react-hot-toast";
 
 import Button from "@/components/UI/buttons/button";
 import Card from "@/components/UI/cards/card";
-import { getSurvivalMainGuide } from "@/service/survival-italian/survival-italian.service";
+import ConfirmActionDialog from "@/components/UI/dialogs/confirm-action-dialog";
+import {
+  deleteSurvivalMainGuide,
+  getSurvivalMainGuide,
+} from "@/service/survival-italian/survival-italian.service";
 import type { SurvivalMainGuide } from "@/types/survival-italian/survival-italian.type";
 
 import MainGuideDialog from "./dialogs/main-guide-dialog";
@@ -23,6 +28,8 @@ export default function MainGuideSection() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const loadGuide = useCallback(async () => {
     try {
@@ -49,6 +56,24 @@ export default function MainGuideSection() {
     setIsDialogOpen(false);
     // Sentences are saved on their own, so the count may have changed.
     void loadGuide();
+  };
+
+  const handleDelete = async () => {
+    try {
+      setIsDeleting(true);
+      await deleteSurvivalMainGuide();
+      setGuide(null);
+      setIsDeleteOpen(false);
+      toast.success("Main introduction video deleted.");
+    } catch (deleteError) {
+      toast.error(
+        deleteError instanceof Error
+          ? deleteError.message
+          : "Something went wrong. Please try again.",
+      );
+    } finally {
+      setIsDeleting(false);
+    }
   };
 
   return (
@@ -96,25 +121,50 @@ export default function MainGuideSection() {
             </div>
           </div>
 
-          <Button
-            variant={guide ? "outline" : undefined}
-            // After a failed load, "Add" could overwrite a saved guide.
-            disabled={isLoading || Boolean(error)}
-            onClick={() => setIsDialogOpen(true)}
-          >
+          <div className="flex shrink-0 items-center gap-3">
+            <Button
+              variant={guide ? "outline" : undefined}
+              // After a failed load, "Add" could overwrite a saved guide.
+              disabled={isLoading || Boolean(error)}
+              onClick={() => setIsDialogOpen(true)}
+            >
+              {guide ? (
+                <Pencil className="mr-2 size-4" />
+              ) : (
+                <Plus className="mr-2 size-4" />
+              )}
+              {guide ? "Edit" : "Add"}
+            </Button>
+
             {guide ? (
-              <Pencil className="mr-2 size-4" />
-            ) : (
-              <Plus className="mr-2 size-4" />
-            )}
-            {guide ? "Edit" : "Add"}
-          </Button>
+              <Button
+                variant="outline"
+                disabled={isLoading || Boolean(error)}
+                onClick={() => setIsDeleteOpen(true)}
+                className="!text-[#D92D20]"
+              >
+                <Trash2 className="mr-2 size-4" />
+                Delete
+              </Button>
+            ) : null}
+          </div>
         </div>
       </Card>
 
       {isDialogOpen ? (
         <MainGuideDialog guide={guide} onClose={handleClose} />
       ) : null}
+
+      <ConfirmActionDialog
+        open={isDeleteOpen}
+        title="Delete main introduction video?"
+        description="Its video, sentences and PDF will be removed from the app. This cannot be undone."
+        confirmLabel={isDeleting ? "Deleting..." : "Delete"}
+        isSubmitting={isDeleting}
+        danger
+        onCancel={() => setIsDeleteOpen(false)}
+        onConfirm={handleDelete}
+      />
     </>
   );
 }
