@@ -53,6 +53,8 @@ export interface Course {
   couponCode?: string | null;
   timeLimitedCouponCode?: string | null;
   finalExamTemplateId?: string | null;
+  thumbnailFileId?: string | null;
+  thumbnailUrl?: string | null;
   status: CourseStatus;
   publishedAt?: string | null;
   createdAt?: string;
@@ -93,6 +95,8 @@ export interface CreateCoursePayload {
   price: number | null;
   couponCode: string | null;
   timeLimitedCouponCode: string | null;
+  /** Left out when the thumbnail was not changed. */
+  thumbnailFileId?: string | null;
   status: CourseStatus;
 }
 

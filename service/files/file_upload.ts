@@ -565,14 +565,21 @@ const uploadImageFile = async (file: File, filePurpose: FilePurpose) => {
     title: file.name,
   });
 
-  return confirmedUpload.publicUrl || signedUpload.publicUrl;
+  return {
+    fileId: confirmedUpload.file.id,
+    publicUrl: confirmedUpload.publicUrl || signedUpload.publicUrl,
+  };
 };
 
 export const uploadWebinarThumbnail = async (file: File) =>
-  uploadImageFile(file, "webinar_thumbnail");
+  (await uploadImageFile(file, "webinar_thumbnail")).publicUrl;
 
 export const uploadCvTemplateThumbnail = async (file: File) =>
-  uploadImageFile(file, "cv_template_thumbnail");
+  (await uploadImageFile(file, "cv_template_thumbnail")).publicUrl;
+
+/** Returns the file id that is saved on the course. */
+export const uploadCourseThumbnail = async (file: File) =>
+  (await uploadImageFile(file, "course_cover")).fileId;
 
 export const uploadNotificationImage = async (
   file: File,
