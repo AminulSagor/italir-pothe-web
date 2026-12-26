@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
@@ -17,6 +17,7 @@ function isActivePath(pathname: string, href: string): boolean {
 export function PublicNavbar() {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -28,6 +29,14 @@ export function PublicNavbar() {
       document.body.style.overflow = previousOverflow;
     };
   }, [isMenuOpen]);
+
+  const openMenu = () => {
+    menuRef.current?.showModal();
+    setIsMenuOpen(true);
+  };
+
+  // The dialog's close event, also sent by the Esc key, resets the state.
+  const closeMenu = () => menuRef.current?.close();
 
   return (
     <>
@@ -66,44 +75,54 @@ export function PublicNavbar() {
 
           <button
             aria-expanded={isMenuOpen}
-            aria-label={
-              isMenuOpen ? "Close navigation menu" : "Open navigation menu"
-            }
+            aria-haspopup="dialog"
+            aria-label="Open navigation menu"
             className="grid size-11 place-items-center rounded-full border border-[#E4E8E1] bg-white text-[#12240A] transition hover:bg-[#F3F5F1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#276302] xl:hidden"
-            onClick={() => setIsMenuOpen((current) => !current)}
+            onClick={openMenu}
             type="button"
           >
-            {isMenuOpen ? (
-              <X aria-hidden="true" size={21} />
-            ) : (
-              <Menu aria-hidden="true" size={21} />
-            )}
+            <Menu aria-hidden="true" size={21} />
           </button>
         </div>
       </header>
 
-      {/* Outside the header: its backdrop blur would confine a fixed child to the
-          height of the header. */}
-      {isMenuOpen && (
-        <div className="fixed inset-x-0 bottom-0 top-[76px] z-50 overflow-y-auto border-t border-[#E4E8E1] bg-white px-4 py-6 xl:hidden">
-          <nav
-            aria-label="Mobile navigation"
-            className="mx-auto flex max-w-2xl flex-col gap-2"
-          >
+      <dialog
+        aria-label="Navigation menu"
+        className="m-0 ml-auto h-dvh max-h-none w-80 max-w-[85vw] overflow-y-auto bg-white shadow-2xl transition-transform duration-200 backdrop:bg-black/45 motion-reduce:transition-none starting:open:translate-x-full"
+        // Only a click on the backdrop targets the dialog element itself.
+        onClick={(event) => {
+          if (event.target === event.currentTarget) closeMenu();
+        }}
+        onClose={() => setIsMenuOpen(false)}
+        ref={menuRef}
+      >
+        <div className="min-h-full px-4 pb-6">
+          <div className="flex h-[76px] items-center justify-end">
+            <button
+              aria-label="Close navigation menu"
+              className="grid size-11 place-items-center rounded-full border border-[#E4E8E1] bg-white text-[#12240A] transition hover:bg-[#F3F5F1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#276302]"
+              onClick={closeMenu}
+              type="button"
+            >
+              <X aria-hidden="true" size={21} />
+            </button>
+          </div>
+
+          <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {PUBLIC_NAVIGATION.map((item) => {
               const active = isActivePath(pathname, item.href);
 
               return (
                 <Link
                   aria-current={active ? "page" : undefined}
-                  className={`rounded-2xl px-5 py-4 text-base font-bold transition ${
+                  className={`rounded-2xl px-5 py-3.5 text-base font-bold transition ${
                     active
                       ? "bg-[#E9ECE6] text-[#276302]"
                       : "text-[#34422C] hover:bg-[#F3F5F1]"
                   }`}
                   href={item.href}
                   key={item.href}
-                  onClick={() => setIsMenuOpen(false)}
+                  onClick={closeMenu}
                 >
                   {item.label}
                 </Link>
@@ -112,18 +131,18 @@ export function PublicNavbar() {
 
             <DownloadAppButton
               className="mt-4 w-full"
-              onPress={() => setIsMenuOpen(false)}
+              onPress={closeMenu}
               size="lg"
             />
             <DownloadAppButton
               className="w-full"
-              onPress={() => setIsMenuOpen(false)}
+              onPress={closeMenu}
               size="lg"
               store="app-store"
             />
           </nav>
         </div>
-      )}
+      </dialog>
     </>
   );
 }
