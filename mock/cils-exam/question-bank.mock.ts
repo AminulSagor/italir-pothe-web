@@ -1,0 +1,143 @@
+import type {
+  CilsSkill,
+  QuestionBankItem,
+  SkillBankConfig,
+  SkillSummary,
+} from "@/types/cils-exam/question-bank.type";
+
+export const skillSummariesMock: SkillSummary[] = [
+  { skill: "listening", label: "Listening", total: 342 },
+  { skill: "reading", label: "Reading", total: 418 },
+  { skill: "writing", label: "Writing", total: 264 },
+  { skill: "speaking", label: "Speaking", total: 260 },
+];
+
+export const questionBankItemsMock: QuestionBankItem[] = [
+  { id: "qb-1", title: "Biglietteria Stazione Centrale — Orari Treno", skill: "listening", prova: 1 },
+  { id: "qb-2", title: "Avviso Comunale: Raccolta Differenziata", skill: "reading", prova: 2 },
+  { id: "qb-3", title: "Email Formale: Prenotazione Visita Medica", skill: "writing", prova: 1 },
+  { id: "qb-4", title: "Colloquio di Lavoro: Esperienze Precedenti", skill: "speaking", prova: 2 },
+  { id: "qb-5", title: "Annuncio Aeroporto: Cambio Gate Volo AZ104", skill: "listening", prova: 2 },
+  { id: "qb-6", title: "Orari di Apertura: Farmacia San Marco", skill: "reading", prova: 1 },
+  { id: "qb-7", title: "Lettera di Reclamo: Servizio Ferroviario", skill: "writing", prova: 2 },
+  { id: "qb-8", title: "Al Ristorante: Ordinare un Pasto Completo", skill: "speaking", prova: 1 },
+  { id: "qb-9", title: "Segreteria Universitaria: Iscrizione Esami", skill: "listening", prova: 1 },
+  { id: "qb-10", title: "Regolamento della Biblioteca Civica", skill: "reading", prova: 2 },
+  { id: "qb-11", title: "Tre Brevi Messaggi — Invito a Cena", skill: "writing", prova: 2 },
+  { id: "qb-12", title: "Reclamo in Albergo — Cambio Camera", skill: "speaking", prova: 1 },
+];
+
+export const skillBankConfigMock: Record<CilsSkill, SkillBankConfig> = {
+  listening: {
+    skill: "listening",
+    title: "Listening Question Bank",
+    totalLabel: "342 Items",
+    description:
+      "Filter, preview audio tracks, and manage all CILS and Play & Learn listening questions.",
+    searchPlaceholder: "Search by question text or prova type...",
+    titleColumn: "Question Text",
+    typeColumn: "Prova Type",
+    uploadLabel: "Bulk Upload",
+    addLabel: "Add Listening Item",
+    stats: [
+      { id: "total", label: "Total Questions", value: "342" },
+      { id: "part1", label: "Total Dialogues", value: "186" },
+      { id: "part2", label: "Total Announcements", value: "156" },
+    ],
+    typeFilters: ["Dialogue", "Announcement"],
+    showCefr: false,
+    showImageReady: false,
+    rows: [
+      { id: "ls-1", title: "Biglietteria Stazione Centrale — Orari Treno", type: "Dialogue", typeTone: "lime", questionCount: "6 Questions" },
+      { id: "ls-2", title: "Annuncio Aeroporto: Cambio Gate Volo AZ104", type: "Announcement", typeTone: "orange", questionCount: "4 Questions" },
+      { id: "ls-3", title: "Segreteria Universitaria: Iscrizione Esami", type: "Dialogue", typeTone: "lime", questionCount: "8 Questions" },
+      { id: "ls-4", title: "Notiziario Radiofonico: Mobilità Urbana", type: "Announcement", typeTone: "orange", questionCount: "5 Questions" },
+      { id: "ls-5", title: "Al Bar: Ordinazioni e Prezzi", type: "Dialogue", typeTone: "lime", questionCount: "6 Questions" },
+      { id: "ls-6", title: "Ufficio Postale: Spedizione Raccomandata", type: "Dialogue", typeTone: "lime", questionCount: "6 Questions" },
+    ],
+  },
+  reading: {
+    skill: "reading",
+    title: "Reading Question Bank",
+    totalLabel: "128 Items",
+    description:
+      "Filter, preview reading passages, and manage all CILS and Play & Learn reading questions.",
+    searchPlaceholder: "Search by passage title or text type...",
+    titleColumn: "Passage Title",
+    typeColumn: "Text Type",
+    uploadLabel: "Bulk Upload",
+    addLabel: "Add Reading Question",
+    stats: [
+      { id: "total", label: "Total Passages", value: "128" },
+      { id: "part1", label: "Cloze Passages", value: "54" },
+      { id: "part2", label: "Text Matching & Comp", value: "74" },
+    ],
+    typeFilters: ["Cloze Passage", "Text Matching", "Comprehension"],
+    showCefr: false,
+    showImageReady: false,
+    rows: [
+      { id: "rd-1", title: "Il Centro per l'Impiego — Servizi al Cittadino", type: "Cloze Passage", typeTone: "lime", questionCount: "6 Blanks" },
+      { id: "rd-2", title: "Avvisi Municipali: Trasporto Pubblico e ZTL", type: "Text Matching", typeTone: "orange", questionCount: "6 Texts" },
+      { id: "rd-3", title: "Regolamento della Biblioteca Civica di Bologna", type: "Comprehension", typeTone: "gray", questionCount: "5 Questions" },
+      { id: "rd-4", title: "Iscrizione ai Corsi Estivi di Lingua Italiana", type: "Cloze Passage", typeTone: "lime", questionCount: "6 Blanks" },
+      { id: "rd-5", title: "Annunci Immobiliari: Affitto a Firenze", type: "Text Matching", typeTone: "orange", questionCount: "6 Texts" },
+      { id: "rd-6", title: "La Raccolta Differenziata nel Quartiere", type: "Comprehension", typeTone: "gray", questionCount: "4 Questions" },
+    ],
+  },
+  writing: {
+    skill: "writing",
+    title: "Writing Question Bank",
+    totalLabel: "96 Items",
+    description:
+      "Filter, preview writing prompts, and manage all CILS and Play & Learn writing tasks.",
+    searchPlaceholder: "Search by prompt title or question type...",
+    titleColumn: "Question Title",
+    typeColumn: "Question Type",
+    uploadLabel: "Bulk Import",
+    addLabel: "Add Writing Question",
+    stats: [
+      { id: "total", label: "Total Prompts", value: "96" },
+      { id: "part1", label: "Image Descriptions", value: "38" },
+      { id: "part2", label: "Short Messages", value: "58" },
+    ],
+    typeFilters: ["Image Description", "Short Messages"],
+    showCefr: true,
+    showImageReady: true,
+    rows: [
+      { id: "wr-1", title: "Descrivi l'immagine — In Pizzeria", type: "Image Description", typeTone: "lime", questionCount: "2 Questions", cefr: "CILS A2", imageReady: true },
+      { id: "wr-2", title: "Tre Brevi Messaggi — Invito a Cena e Trasloco", type: "Short Messages", typeTone: "orange", questionCount: "3 Messages", cefr: "N/A", imageReady: false },
+      { id: "wr-3", title: "Descrivi l'immagine — Stazione Centrale di Milano", type: "Image Description", typeTone: "lime", questionCount: "2 Questions", cefr: "CILS B1", imageReady: true },
+      { id: "wr-4", title: "Descrivi l'immagine — Aula Universitaria", type: "Image Description", typeTone: "lime", questionCount: "2 Questions", cefr: "CILS A1", imageReady: true },
+      { id: "wr-5", title: "Tre Brevi Messaggi — Richiesta Ferie e Appuntamento", type: "Short Messages", typeTone: "orange", questionCount: "3 Messages", cefr: "N/A", imageReady: false },
+      { id: "wr-6", title: "Tre Brevi Messaggi — Scuse per il Ritardo", type: "Short Messages", typeTone: "orange", questionCount: "3 Messages", cefr: "N/A", imageReady: false },
+    ],
+  },
+  speaking: {
+    skill: "speaking",
+    title: "Oral Question Bank List",
+    totalLabel: "84 Items",
+    description:
+      "Browse existing oral examination prompts by Task ID, proficiency level, speaking part, and duration format, with quick actions to edit or delete.",
+    searchPlaceholder: "Search by prompt title or question type...",
+    titleColumn: "Prompt Title",
+    typeColumn: "Question Type",
+    uploadLabel: "Bulk Import",
+    addLabel: "Add Oral Questions",
+    stats: [
+      { id: "total", label: "Total Prompts", value: "84" },
+      { id: "part1", label: "Roleplay Dialogues", value: "46" },
+      { id: "part2", label: "Solo Monologues", value: "38" },
+    ],
+    typeFilters: ["Roleplay Dialogue", "Solo Monologue"],
+    showCefr: false,
+    showImageReady: false,
+    rows: [
+      { id: "sp-1", title: "Prenotazione Visita Medica — Ambulatorio", type: "Roleplay Dialogue", typeTone: "lime", questionCount: "4 Turns" },
+      { id: "sp-2", title: "La Mia Giornata Tipo — Lavoro e Tempo Libero", type: "Solo Monologue", typeTone: "orange", questionCount: "3 Points" },
+      { id: "sp-3", title: "Reclamo in Albergo — Cambio Camera", type: "Roleplay Dialogue", typeTone: "lime", questionCount: "5 Turns" },
+      { id: "sp-4", title: "Ordinare al Bar — Colazione e Conto", type: "Roleplay Dialogue", typeTone: "lime", questionCount: "3 Turns" },
+      { id: "sp-5", title: "Un Viaggio Indimenticabile — Racconto Breve", type: "Solo Monologue", typeTone: "orange", questionCount: "3 Points" },
+      { id: "sp-6", title: "Abitudini Alimentari e Stile di Vita Sano", type: "Solo Monologue", typeTone: "orange", questionCount: "4 Points" },
+    ],
+  },
+};
