@@ -4,6 +4,7 @@ import {
   createSignedReadUrl,
   createSignedUploadUrl,
   uploadToSignedUrl,
+  uploadVideoMultipart,
 } from "@/service/files/file_upload";
 import type {
   CareerTrackListParams,
@@ -320,27 +321,9 @@ export const getSkillBuilderFileReadUrl = async (fileId: string) => {
 };
 
 export const uploadSkillBuilderVideo = async (file: File) => {
-  const mimeType = file.type || "video/mp4";
-
-  const signedUpload = await createSignedUploadUrl({
-    originalName: file.name,
-    mimeType,
-    sizeBytes: file.size,
+  const confirmedUpload = await uploadVideoMultipart({
+    file,
     filePurpose: "skill_builder_video",
-    visibility: "private",
-  });
-
-  await uploadToSignedUrl(signedUpload.signedUploadUrl, file, mimeType);
-
-  const confirmedUpload = await confirmUpload({
-    storageKey: signedUpload.storageKey,
-    originalName: file.name,
-    mimeType,
-    sizeBytes: file.size,
-    filePurpose: "skill_builder_video",
-    visibility: "private",
-    mediaType: "video",
-    title: file.name,
   });
 
   return confirmedUpload.file.id;
