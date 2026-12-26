@@ -2,24 +2,32 @@ import { FileText } from "lucide-react";
 
 import Card from "@/components/UI/cards/card";
 
+import CourseThumbnailField from "./course-thumbnail-field";
+
 interface CourseDetailsCardProps {
   title: string;
   subtitle: string;
   description: string;
+  thumbnailPreviewUrl: string;
   disabled?: boolean;
   onTitleChange: (value: string) => void;
   onSubtitleChange: (value: string) => void;
   onDescriptionChange: (value: string) => void;
+  onThumbnailSelect: (file: File) => void;
+  onThumbnailRemove: () => void;
 }
 
 const CourseDetailsCard = ({
   title,
   subtitle,
   description,
+  thumbnailPreviewUrl,
   disabled = false,
   onTitleChange,
   onSubtitleChange,
   onDescriptionChange,
+  onThumbnailSelect,
+  onThumbnailRemove,
 }: CourseDetailsCardProps) => {
   return (
     <Card padding="lg" rounded="3xl" shadow="sm">
@@ -78,6 +86,13 @@ const CourseDetailsCard = ({
             className="min-h-40 w-full resize-none rounded-3xl bg-[#EEF3EC] px-6 py-5 text-sm outline-none placeholder:text-black/40 disabled:cursor-not-allowed disabled:opacity-60"
           />
         </div>
+
+        <CourseThumbnailField
+          previewUrl={thumbnailPreviewUrl}
+          disabled={disabled}
+          onSelect={onThumbnailSelect}
+          onRemove={onThumbnailRemove}
+        />
       </div>
     </Card>
   );

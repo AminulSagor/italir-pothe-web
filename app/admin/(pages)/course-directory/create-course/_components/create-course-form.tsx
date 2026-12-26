@@ -15,6 +15,7 @@ import {
   restoreArchivedCourse,
   updateCourse,
 } from "@/service/course-directory/course.service";
+import { uploadCourseThumbnail } from "@/service/files/file_upload";
 import type {
   Course,
   CourseDeleteSafety,
@@ -56,6 +57,19 @@ const getCoursePrice = (course: Course | null) => {
   return Number.isNaN(price) ? "0.00" : price.toFixed(2);
 };
 
+interface CourseThumbnailState {
+  previewUrl: string;
+  /** A new image that is not uploaded yet. */
+  file: File | null;
+  /** Undefined until the admin changes the saved thumbnail. */
+  nextFileId?: string | null;
+}
+
+const getSavedThumbnail = (course: Course): CourseThumbnailState => ({
+  previewUrl: course.thumbnailUrl || "",
+  file: null,
+});
+
 interface CreateCourseFormProps {
   courseId?: string;
 }
@@ -72,6 +86,10 @@ const CreateCourseForm = ({ courseId = "" }: CreateCourseFormProps) => {
   const [couponCode, setCouponCode] = useState("");
   const [timeLimitedCouponCode, setTimeLimitedCouponCode] = useState("");
   const [status, setStatus] = useState<CourseStatus>("draft");
+  const [thumbnail, setThumbnail] = useState<CourseThumbnailState>({
+    previewUrl: "",
+    file: null,
+  });
 
   const [deleteSafety, setDeleteSafety] = useState<CourseDeleteSafety | null>(
     null,
@@ -116,6 +134,7 @@ const CreateCourseForm = ({ courseId = "" }: CreateCourseFormProps) => {
         setCouponCode(response.couponCode || "");
         setTimeLimitedCouponCode(response.timeLimitedCouponCode || "");
         setStatus((response.status || "draft") as CourseStatus);
+        setThumbnail(getSavedThumbnail(response));
       } catch (error) {
         toast.error(getErrorMessage(error));
       } finally {
@@ -131,6 +150,33 @@ const CreateCourseForm = ({ courseId = "" }: CreateCourseFormProps) => {
       isMounted = false;
     };
   }, [courseId]);
+
+  const thumbnailPreviewUrl = thumbnail.previewUrl;
+
+  useEffect(() => {
+    if (!thumbnailPreviewUrl.startsWith("blob:")) return;
+
+    return () => URL.revokeObjectURL(thumbnailPreviewUrl);
+  }, [thumbnailPreviewUrl]);
+
+  const handleThumbnailSelect = (file: File) => {
+    setThumbnail({ previewUrl: URL.createObjectURL(file), file });
+  };
+
+  const handleThumbnailRemove = () => {
+    setThumbnail({ previewUrl: "", file: null, nextFileId: null });
+  };
+
+  const getThumbnailFileId = async () => {
+    if (!thumbnail.file) return thumbnail.nextFileId;
+
+    const fileId = await uploadCourseThumbnail(thumbnail.file);
+
+    // Keeps the uploaded image if saving the course fails afterwards.
+    setThumbnail((current) => ({ ...current, file: null, nextFileId: fileId }));
+
+    return fileId;
+  };
 
   const buildPayload = (payloadStatus: CourseStatus): CreateCoursePayload => {
     const numericPrice = Number(price);
@@ -173,13 +219,18 @@ const CreateCourseForm = ({ courseId = "" }: CreateCourseFormProps) => {
       return null;
     }
 
-    const payload = buildPayload(payloadStatus);
+    const thumbnailFileId = await getThumbnailFileId();
+    const payload: CreateCoursePayload = {
+      ...buildPayload(payloadStatus),
+      ...(thumbnailFileId !== undefined && { thumbnailFileId }),
+    };
 
     if (activeCourseId) {
       const updatedCourse = await updateCourse(activeCourseId, payload);
 
       setCourse(updatedCourse);
       setStatus(updatedCourse.status);
+      setThumbnail(getSavedThumbnail(updatedCourse));
 
       return updatedCourse;
     }
@@ -188,6 +239,7 @@ const CreateCourseForm = ({ courseId = "" }: CreateCourseFormProps) => {
 
     setCourse(createdCourse);
     setStatus(createdCourse.status);
+    setThumbnail(getSavedThumbnail(createdCourse));
 
     router.replace(
       `/admin/course-directory/create-course?courseId=${createdCourse.id}`,
@@ -318,6 +370,7 @@ const CreateCourseForm = ({ courseId = "" }: CreateCourseFormProps) => {
     setCouponCode(refreshedCourse.couponCode || "");
     setTimeLimitedCouponCode(refreshedCourse.timeLimitedCouponCode || "");
     setStatus((refreshedCourse.status || "draft") as CourseStatus);
+    setThumbnail(getSavedThumbnail(refreshedCourse));
 
     return refreshedCourse;
   };
@@ -424,10 +477,13 @@ const CreateCourseForm = ({ courseId = "" }: CreateCourseFormProps) => {
             title={title}
             subtitle={subtitle}
             description={description}
+            thumbnailPreviewUrl={thumbnail.previewUrl}
             disabled={isLoading || isSaving}
             onTitleChange={setTitle}
             onSubtitleChange={setSubtitle}
             onDescriptionChange={setDescription}
+            onThumbnailSelect={handleThumbnailSelect}
+            onThumbnailRemove={handleThumbnailRemove}
           />
 
           <SyllabusBuilderCard courseId={activeCourseId || undefined} />
