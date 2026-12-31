@@ -10,7 +10,7 @@ import PackagesTable from "../_components/packages/packages-table";
 import { useCreditPackages } from "../_hooks/use-credit-packages";
 
 const linkClasses =
-  "inline-flex h-10 items-center gap-1.5 rounded-full px-5 text-sm font-semibold transition";
+  "inline-flex h-10 items-center gap-1.5 rounded-full border border-[#C9D4CC] bg-white px-5 text-sm font-semibold text-[#202420] transition hover:bg-[#F4F7F4]";
 
 export default function CreatedPackagesPage() {
   const {
@@ -41,14 +41,14 @@ export default function CreatedPackagesPage() {
           <>
             <Link
               href="/admin/subscription-hub/created-packages/cefr-pricing"
-              className={`${linkClasses} border border-[#C9D4CC] bg-white text-[#202420] hover:bg-[#F4F7F4]`}
+              className={linkClasses}
             >
               <Languages className="h-4 w-4" />
               Configure CEFR Tiers
             </Link>
             <Link
               href="/admin/subscription-hub/created-packages/cils-pricing"
-              className={`${linkClasses} bg-[#2E5A12] text-white hover:bg-[#244A0D]`}
+              className={linkClasses}
             >
               <BadgeCheck className="h-4 w-4" />
               Configure CILS Tiers
