@@ -1,33 +1,30 @@
 export type ExamProgram = "cefr" | "cils";
 
-export type SubscriptionStatus = "active" | "due" | "canceled" | "refunded";
+export type SubscriptionStatus = "active" | "refunded" | "refund_requested";
 
-export type PaymentMethod = "Card" | "Apple Pay" | "Google Pay" | "Bank Transfer";
-
-export type BillingCycle = "Monthly" | "Quarterly" | "Yearly";
+export type PaymentMethod =
+  | "Card"
+  | "Apple Pay"
+  | "Google Pay"
+  | "Bank Transfer"
+  | "Google Play"
+  | "App Store";
 
 export interface SubscriptionStatItem {
   id: string;
   label: string;
   value: string;
-  caption?: string;
 }
 
-export interface BillingHistoryItem {
-  id: string;
-  date: string;
-  plan: string;
+/** One-time purchase of test credits. */
+export interface CreditPurchase {
   invoice: string;
+  date: string;
+  credits: number;
   amount: number;
-}
-
-export interface SubscriptionPlan {
-  name: string;
-  price: number;
-  priceUnit: string;
-  note: string;
-  purchaseDate: string;
-  billingCycle: BillingCycle;
+  /** Real purchases only. */
+  orderId?: string;
+  status?: SubscriptionStatus;
 }
 
 export interface Subscriber {
@@ -36,11 +33,12 @@ export interface Subscriber {
   email: string;
   initials: string;
   level: string;
-  credits: number;
-  amount: number;
   paymentMethod: PaymentMethod;
+  /** Status of the first purchase in the list. */
   status: SubscriptionStatus;
-  nextRenewal: string | null;
-  plan: SubscriptionPlan;
-  billingHistory: BillingHistoryItem[];
+  /** The purchase of this row, then the other ones, newest first. */
+  purchases: [CreditPurchase, ...CreditPurchase[]];
+  refundBlockedReason?: string;
+  /** Written by the student. */
+  refundRequestReason?: string;
 }

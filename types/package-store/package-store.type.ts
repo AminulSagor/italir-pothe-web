@@ -2,7 +2,8 @@ export type StorePackageType =
   | "ai_bundle"
   | "streak_freeze"
   | "cv_credit"
-  | "ad_free";
+  | "ad_free"
+  | "cefr_credit";
 
 export type StorePackageStatus = "published" | "archived";
 
@@ -253,6 +254,7 @@ export interface StoreOrderPackage {
     textTokens: number;
     streakFreezes: number;
     cvCredits: number;
+    cefrCredits?: number;
     streakProtectionMode: StreakProtectionMode | null;
     protectionDurationDays: number | null;
   };

@@ -1,15 +1,18 @@
 "use client";
 
-import { AlertCircle, CircleCheck, RotateCcw, X } from "lucide-react";
+import { AlertCircle, CircleCheck, RefreshCcw, X } from "lucide-react";
 
 import ToneBadge from "@/components/UI/badges/tone-badge";
 import Dialog from "@/components/UI/dialogs/dialog";
 import { formatEuro } from "@/utils/currency.util";
 import type { Subscriber } from "@/types/subscription-hub/subscription.type";
 
+import { formatCredits } from "../../_utils/subscription-status.util";
+
 interface ConfirmRefundDialogProps {
   subscriber: Subscriber | null;
   open: boolean;
+  isBusy: boolean;
   onClose: () => void;
   onConfirm: () => void;
 }
@@ -17,19 +20,20 @@ interface ConfirmRefundDialogProps {
 const ConfirmRefundDialog = ({
   subscriber,
   open,
+  isBusy,
   onClose,
   onConfirm,
 }: ConfirmRefundDialogProps) => {
   if (!subscriber) return null;
 
-  const latestInvoice = subscriber.billingHistory[0]?.invoice ?? "—";
+  const [latest] = subscriber.purchases;
 
   return (
     <Dialog open={open} onClose={onClose} size="md">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FDE2E0] text-[#B42318]">
-            <RotateCcw className="h-5 w-5" />
+            <RefreshCcw className="h-5 w-5" />
           </span>
           <div>
             <h2 className="flex items-center gap-2 text-lg font-bold text-[#202420]">
@@ -62,7 +66,7 @@ const ConfirmRefundDialog = ({
         <div className="flex items-center justify-between">
           <dt className="text-[#657069]">Amount to Refund</dt>
           <dd className="text-xl font-bold text-[#B42318]">
-            {formatEuro(subscriber.plan.price)}
+            {formatEuro(latest.amount)}
           </dd>
         </div>
         <div className="flex items-center justify-between">
@@ -70,9 +74,9 @@ const ConfirmRefundDialog = ({
           <dd className="font-bold text-[#202420]">{subscriber.paymentMethod}</dd>
         </div>
         <div className="flex items-center justify-between">
-          <dt className="text-[#657069]">Plan & Invoice</dt>
+          <dt className="text-[#657069]">Credits & Invoice</dt>
           <dd className="text-[#202420]">
-            {subscriber.plan.name} · {latestInvoice}
+            {formatCredits(latest.credits)} · {latest.invoice}
           </dd>
         </div>
       </dl>
@@ -92,11 +96,12 @@ const ConfirmRefundDialog = ({
         </button>
         <button
           type="button"
+          disabled={isBusy}
           onClick={onConfirm}
-          className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#B42318] px-5 text-xs font-bold text-white hover:bg-[#9A1D14]"
+          className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#B42318] px-5 text-xs font-bold text-white hover:bg-[#9A1D14] disabled:opacity-60"
         >
           <CircleCheck className="h-3.5 w-3.5" />
-          Confirm Refund
+          {isBusy ? "Processing..." : "Confirm Refund"}
         </button>
       </div>
     </Dialog>

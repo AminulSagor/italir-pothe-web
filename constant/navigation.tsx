@@ -1,4 +1,5 @@
 import {
+  BadgeCheck,
   BarChart3,
   Bell,
   BookOpen,
@@ -9,7 +10,6 @@ import {
   ClipboardCheck,
   ClipboardList,
   Database,
-  Euro,
   CreditCard,
   GraduationCap,
   Headphones,
@@ -161,14 +161,19 @@ export const adminNavigation: NavigationGroup[] = [
         icon: Receipt,
         children: [
           {
-            title: "CEFR Pricing",
-            href: "/admin/subscription-hub/cefr-pricing",
+            title: "Created Packages",
+            href: "/admin/subscription-hub/created-packages",
+            icon: Package,
+          },
+          {
+            title: "CEFR",
+            href: "/admin/subscription-hub/cefr",
             icon: Languages,
           },
           {
-            title: "CILS Pricing",
-            href: "/admin/subscription-hub/cils-pricing",
-            icon: Euro,
+            title: "CILS",
+            href: "/admin/subscription-hub/cils",
+            icon: BadgeCheck,
           },
         ],
       },

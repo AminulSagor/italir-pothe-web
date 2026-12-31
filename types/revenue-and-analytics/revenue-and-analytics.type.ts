@@ -38,7 +38,11 @@ export type PackagePerformanceSortBy =
 
 export type RevenueCourseStatus = "draft" | "published" | "archived";
 
-export type RevenuePackageType = "ai_bundle" | "streak_freeze" | "cv_credit";
+export type RevenuePackageType =
+  | "ai_bundle"
+  | "streak_freeze"
+  | "cv_credit"
+  | "cefr_credit";
 
 export type RevenuePackageStatus = "published" | "archived";
 

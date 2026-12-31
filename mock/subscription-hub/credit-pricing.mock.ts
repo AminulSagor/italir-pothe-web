@@ -12,6 +12,7 @@ export const creditPricingMock: Record<ExamProgram, CreditPricingConfig> = {
     maxDiscountCap: 75,
     minCreditsPerPack: 1,
     maxOrderCap: 500,
+    freeTrial: { active: true, creditLimit: 10 },
     tiers: [
       { id: "cefr-t1", minCredits: 5, discount: 10, enabled: true },
       { id: "cefr-t2", minCredits: 15, discount: 18, enabled: true },
@@ -26,6 +27,7 @@ export const creditPricingMock: Record<ExamProgram, CreditPricingConfig> = {
     maxDiscountCap: 60,
     minCreditsPerPack: 1,
     maxOrderCap: 200,
+    freeTrial: { active: true, creditLimit: 10 },
     tiers: [
       { id: "cils-t1", minCredits: 3, discount: 10, enabled: true },
       { id: "cils-t2", minCredits: 6, discount: 18, enabled: true },
@@ -39,9 +41,8 @@ export const creditPricingCopyMock: Record<ExamProgram, CreditPricingCopy> = {
   cefr: {
     title: "CEFR Test Credit Pricing",
     description:
-      "Define base credit pricing, bulk discount tiers, and package limits for CEFR Level Test packs.",
-    breadcrumb: "CEFR Test Credit Pricing",
-    syncedLabel: "Pricing Synced",
+      "Define base credit pricing, bulk discount tiers, and package threshold limits for CEFR Level Test packs.",
+    breadcrumb: "CEFR Credit Pricing",
     creditUnit: "credit",
     baseCardTitle: "Base Credit Price & Thresholds",
     baseCardDescription:
@@ -62,7 +63,6 @@ export const creditPricingCopyMock: Record<ExamProgram, CreditPricingCopy> = {
     description:
       "Configure per-test credit pricing, bulk discount thresholds, and package limits exclusively for CILS exam packages.",
     breadcrumb: "CILS Exam Credit Pricing",
-    syncedLabel: "CILS Pricing Synced",
     creditUnit: "CILS credit",
     baseCardTitle: "CILS Base Credit Price & Limits",
     baseCardDescription:

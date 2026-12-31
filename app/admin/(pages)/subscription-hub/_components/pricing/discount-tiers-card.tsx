@@ -10,12 +10,15 @@ import type {
   DiscountTier,
 } from "@/types/subscription-hub/credit-pricing.type";
 
-import { getTierUnitPrice } from "../../_utils/credit-pricing.util";
+import { getTierSavings, getTierUnitPrice } from "../../_utils/credit-pricing.util";
+import StoreProductFields from "./store-product-fields";
 
 interface DiscountTiersCardProps {
   tiers: DiscountTier[];
   basePrice: number;
   copy: CreditPricingCopy;
+  /** Shows the store product fields of every pack. */
+  showStoreProducts?: boolean;
   onUpdate: (id: string, patch: Partial<DiscountTier>) => void;
   onAdd: () => void;
   onRemove: (id: string) => void;
@@ -25,6 +28,7 @@ const DiscountTiersCard = ({
   tiers,
   basePrice,
   copy,
+  showStoreProducts = false,
   onUpdate,
   onAdd,
   onRemove,
@@ -64,7 +68,7 @@ const DiscountTiersCard = ({
                   Tier {index + 1}
                 </span>
                 <span className="text-xs font-semibold text-[#3F7A12]">
-                  {formatEuro(getTierUnitPrice(basePrice, tier.discount))} / {copy.creditUnit}
+                  {formatEuro(getTierUnitPrice(basePrice, tier.discount))} / credit
                 </span>
               </div>
               <div className="flex items-center gap-2">
@@ -85,7 +89,7 @@ const DiscountTiersCard = ({
             </div>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               <LabeledField
-                label="Min Credits"
+                label={showStoreProducts ? "Credits in Pack" : "Min Credits"}
                 type="number"
                 value={tier.minCredits}
                 onChange={(event) =>
@@ -102,6 +106,24 @@ const DiscountTiersCard = ({
                 }
               />
             </div>
+            {showStoreProducts && (
+              <>
+                <StoreProductFields
+                  value={tier}
+                  onChange={(value) => onUpdate(tier.id, value)}
+                />
+                {getTierSavings(basePrice, [{ ...tier, enabled: true }]).map(
+                  ({ id, total }) => (
+                    <p key={id} className="mt-2 text-xs text-[#657069]">
+                      Set the store price to{" "}
+                      <span className="font-bold text-[#202420]">
+                        {formatEuro(total)}
+                      </span>
+                    </p>
+                  ),
+                )}
+              </>
+            )}
           </div>
         ))}
       </div>

@@ -7,7 +7,10 @@ import ToggleSwitch from "@/components/UI/inputs/toggle-switch";
 import type {
   CreditPricingConfig,
   CreditPricingCopy,
+  StoreProductIds,
 } from "@/types/subscription-hub/credit-pricing.type";
+
+import StoreProductFields from "./store-product-fields";
 
 interface BasePriceCardProps {
   config: CreditPricingConfig;
@@ -16,11 +19,18 @@ interface BasePriceCardProps {
     key: K,
     value: CreditPricingConfig[K],
   ) => void;
+  /** Given when real store products are sold. */
+  onProductsChange?: (value: StoreProductIds) => void;
 }
 
 const toNumber = (value: string): number => Number(value) || 0;
 
-const BasePriceCard = ({ config, copy, onChange }: BasePriceCardProps) => {
+const BasePriceCard = ({
+  config,
+  copy,
+  onChange,
+  onProductsChange,
+}: BasePriceCardProps) => {
   return (
     <section className="rounded-3xl border border-[#DCE5D6] bg-white p-6 shadow-sm">
       <div className="flex items-start gap-3">
@@ -64,6 +74,16 @@ const BasePriceCard = ({ config, copy, onChange }: BasePriceCardProps) => {
           }
         />
       </div>
+
+      {onProductsChange && (
+        <>
+          <StoreProductFields value={config} onChange={onProductsChange} />
+          <p className="mt-2 text-xs text-[#657069]">
+            Product for 1 credit. Students pay the store price, so keep it equal
+            to the price here.
+          </p>
+        </>
+      )}
 
       <div className="mt-5 border-t border-[#EEF1EE] pt-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
