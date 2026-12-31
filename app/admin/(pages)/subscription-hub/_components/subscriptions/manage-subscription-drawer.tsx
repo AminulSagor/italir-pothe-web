@@ -1,6 +1,6 @@
 "use client";
 
-import { Download, RotateCcw } from "lucide-react";
+import { Download, RefreshCcw } from "lucide-react";
 
 import InitialsAvatar from "@/components/UI/avatars/initials-avatar";
 import ToneBadge from "@/components/UI/badges/tone-badge";
@@ -8,19 +8,24 @@ import Button from "@/components/UI/buttons/button";
 import SideDrawer from "@/components/UI/drawers/side-drawer";
 import { formatEuro } from "@/utils/currency.util";
 import type {
+  CreditPurchase,
   Subscriber,
   SubscriptionStatus,
 } from "@/types/subscription-hub/subscription.type";
 
+import {
+  formatCredits,
+  subscriptionStatusLabel,
+} from "../../_utils/subscription-status.util";
+
 interface ManageSubscriptionDrawerProps {
   subscriber: Subscriber | null;
   onClose: () => void;
-  onStatusChange: (status: SubscriptionStatus) => void;
   onRefund: () => void;
-  onDownloadInvoice: (invoice: string) => void;
+  onDownloadInvoice: (purchase: CreditPurchase) => void;
 }
 
-const editableStatuses: SubscriptionStatus[] = ["active", "due", "canceled"];
+const statuses: SubscriptionStatus[] = ["active", "refunded", "refund_requested"];
 
 const SectionLabel = ({ children }: { children: string }) => (
   <p className="mb-2 text-[11px] font-bold uppercase tracking-wide text-[#3A433C]">
@@ -31,13 +36,12 @@ const SectionLabel = ({ children }: { children: string }) => (
 const ManageSubscriptionDrawer = ({
   subscriber,
   onClose,
-  onStatusChange,
   onRefund,
   onDownloadInvoice,
 }: ManageSubscriptionDrawerProps) => {
   if (!subscriber) return null;
 
-  const { plan } = subscriber;
+  const [latest] = subscriber.purchases;
   const isRefunded = subscriber.status === "refunded";
 
   return (
@@ -50,16 +54,16 @@ const ManageSubscriptionDrawer = ({
           <ToneBadge tone="gray">{subscriber.id}</ToneBadge>
         </span>
       }
-      subtitle="Review subscriber profile, plan billing, and cycle actions."
+      subtitle="Review subscriber profile, purchased credits, and refund actions."
       footer={
         <>
           <button
             type="button"
-            disabled={isRefunded}
+            disabled={isRefunded || Boolean(subscriber.refundBlockedReason)}
             onClick={onRefund}
             className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#F5C2BD] bg-[#FDECEA] px-4 text-xs font-bold text-[#B42318] disabled:opacity-50"
           >
-            <RotateCcw className="h-3.5 w-3.5" />
+            <RefreshCcw className="h-3.5 w-3.5" />
             {isRefunded ? "Refunded" : "Process Refund"}
           </button>
           <Button variant="forest" size="sm" onClick={onClose}>
@@ -83,23 +87,21 @@ const ManageSubscriptionDrawer = ({
       </div>
 
       <div>
-        <SectionLabel>Current Plan Specifics</SectionLabel>
+        <SectionLabel>Purchased Credits</SectionLabel>
         <div className="rounded-2xl bg-[#F5F7F4] p-4">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="font-bold text-[#202420]">{plan.name}</p>
-              <p className="text-xs text-[#3F7A12]">{plan.note}</p>
+              <p className="font-bold text-[#202420]">{formatCredits(latest.credits)}</p>
+              <p className="text-xs text-[#3F7A12]">One-time payment</p>
             </div>
-            <p className="font-bold text-[#202420]">
-              {formatEuro(plan.price)} / {plan.priceUnit}
-            </p>
+            <p className="font-bold text-[#202420]">{formatEuro(latest.amount)}</p>
           </div>
-          <dl className="mt-4 grid grid-cols-2 gap-3 text-xs">
+          <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-[#E4E9E4] pt-3 text-xs">
             {[
-              ["Purchase Date", plan.purchaseDate],
-              ["Next Renewal", subscriber.nextRenewal ?? "—"],
+              ["Purchase Date", latest.date],
               ["Payment Method", subscriber.paymentMethod],
-              ["Billing Cycle", plan.billingCycle],
+              ["Price per Credit", formatEuro(latest.amount / latest.credits)],
+              ["Invoice", latest.invoice],
             ].map(([label, value]) => (
               <div key={label}>
                 <dt className="text-[#657069]">{label}</dt>
@@ -112,54 +114,68 @@ const ManageSubscriptionDrawer = ({
 
       <div>
         <SectionLabel>Subscription Status</SectionLabel>
-        <div className="grid grid-cols-3 gap-2">
-          {editableStatuses.map((status) => {
-            const isActive = subscriber.status === status;
+        <ul className="grid grid-cols-3 gap-2">
+          {statuses.map((status) => {
+            const isCurrent = subscriber.status === status;
 
             return (
-              <button
+              <li
                 key={status}
-                type="button"
-                disabled={isRefunded}
-                onClick={() => onStatusChange(status)}
-                className={`h-10 rounded-full border text-sm font-semibold capitalize transition disabled:opacity-50 ${
-                  isActive
+                aria-current={isCurrent ? "true" : undefined}
+                className={`flex min-h-10 items-center justify-center rounded-full border px-2 text-center text-xs font-semibold ${
+                  isCurrent
                     ? "border-[#2E5A12] bg-[#C8F5A0] text-[#2E5A12]"
-                    : "border-[#DDE3DD] bg-white text-[#3A433C] hover:bg-[#F4F7F4]"
+                    : "border-[#DDE3DD] bg-white text-[#657069]"
                 }`}
               >
-                {status}
-              </button>
+                {subscriptionStatusLabel[status]}
+              </li>
             );
           })}
-        </div>
+        </ul>
+        {subscriber.refundRequestReason && (
+          <p className="mt-2 text-xs text-[#3A433C]">
+            Student&apos;s reason: {subscriber.refundRequestReason}
+          </p>
+        )}
+        {subscriber.refundBlockedReason && (
+          <p className="mt-2 text-xs text-[#B42318]">
+            {subscriber.refundBlockedReason}
+          </p>
+        )}
       </div>
 
       <div>
         <div className="flex items-center justify-between">
-          <SectionLabel>Billing History</SectionLabel>
+          <SectionLabel>Purchase History</SectionLabel>
           <span className="mb-2 text-[11px] text-[#657069]">
-            Last {subscriber.billingHistory.length} cycles
+            {subscriber.purchases.length}{" "}
+            {subscriber.purchases.length === 1 ? "purchase" : "purchases"}
           </span>
         </div>
         <div className="divide-y divide-[#EEF1EE] rounded-2xl bg-[#F5F7F4]">
-          {subscriber.billingHistory.map((item) => (
-            <div key={item.id} className="flex items-center justify-between gap-3 px-3 py-2.5">
+          {subscriber.purchases.map((item, index) => (
+            <div key={item.invoice} className="flex items-center justify-between gap-3 px-3 py-2.5">
               <div>
                 <p className="text-xs font-bold text-[#202420]">{item.date}</p>
                 <p className="text-[11px] text-[#657069]">
-                  {item.plan} · {item.invoice}
+                  {formatCredits(item.credits)} · {item.invoice}
                 </p>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-xs font-bold text-[#202420]">
                   {formatEuro(item.amount)}
                 </span>
-                <ToneBadge tone="lime">Paid</ToneBadge>
+                {(item.status ?? (index === 0 ? subscriber.status : "active")) ===
+                "refunded" ? (
+                  <ToneBadge tone="orange">Refunded</ToneBadge>
+                ) : (
+                  <ToneBadge tone="lime">Paid</ToneBadge>
+                )}
                 <button
                   type="button"
                   aria-label={`Download ${item.invoice}`}
-                  onClick={() => onDownloadInvoice(item.invoice)}
+                  onClick={() => onDownloadInvoice(item)}
                   className="rounded-full border border-[#DDE3DD] bg-white p-1.5 text-[#3A433C] hover:bg-[#F4F7F4]"
                 >
                   <Download className="h-3 w-3" />

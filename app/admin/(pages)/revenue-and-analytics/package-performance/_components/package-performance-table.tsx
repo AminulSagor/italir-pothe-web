@@ -99,6 +99,19 @@ const packageTypePresentation: Record<
 
     badgeColor: "text-[#007A4D]",
   },
+
+  cefr_credit: {
+    label: "CEFR Credit",
+    icon: FileText,
+
+    iconBackground: "bg-[#FFF3E0]",
+
+    iconColor: "text-[#B45309]",
+
+    badgeBackground: "bg-[#FFF3E0]",
+
+    badgeColor: "text-[#B45309]",
+  },
 };
 
 const formatCurrency = (value: string) => {
@@ -251,6 +264,7 @@ export default function PackagePerformanceTable({
             <option value="streak_freeze">Streak Freezers</option>
 
             <option value="cv_credit">CV Credits</option>
+            <option value="cefr_credit">CEFR Credits</option>
           </select>
 
           <select

@@ -1,6 +1,6 @@
 "use client";
 
-import { Download } from "lucide-react";
+import { Sheet } from "lucide-react";
 
 import InitialsAvatar from "@/components/UI/avatars/initials-avatar";
 import ToneBadge from "@/components/UI/badges/tone-badge";
@@ -12,11 +12,17 @@ import type { Subscriber } from "@/types/subscription-hub/subscription.type";
 
 import {
   subscriptionAvatarTone,
+  subscriptionStatusLabel,
   subscriptionStatusTone,
 } from "../../_utils/subscription-status.util";
 
 interface SubscriptionsTableProps {
   rows: Subscriber[];
+  isLoading: boolean;
+  page: number;
+  pageSize: number;
+  total: number;
+  onPageChange: (page: number) => void;
   search: string;
   onSearchChange: (value: string) => void;
   onManage: (subscriber: Subscriber) => void;
@@ -29,16 +35,24 @@ const headers = [
   "Billing Amount",
   "Payment Method",
   "Status",
-  "Next Renewal",
 ];
 
 const SubscriptionsTable = ({
   rows,
+  isLoading,
+  page,
+  pageSize,
+  total,
+  onPageChange,
   search,
   onSearchChange,
   onManage,
   onDownload,
 }: SubscriptionsTableProps) => {
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const first = rows.length ? (page - 1) * pageSize + 1 : 0;
+  const last = rows.length ? first + rows.length - 1 : 0;
+
   return (
     <section className="overflow-hidden rounded-3xl border border-[#EEF1EE] bg-white shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EEF1EE] px-5 py-4">
@@ -49,7 +63,7 @@ const SubscriptionsTable = ({
           className="w-full max-w-xs"
         />
         <Button variant="forest" size="sm" onClick={onDownload}>
-          <Download className="mr-1.5 h-3.5 w-3.5" />
+          <Sheet className="mr-1.5 h-3.5 w-3.5" />
           Download
         </Button>
       </div>
@@ -82,11 +96,13 @@ const SubscriptionsTable = ({
                   </div>
                 </td>
                 <td className="px-5 py-3">
-                  <span className="text-lg font-bold text-[#2E5A12]">{row.credits}</span>
-                  <span className="ml-1 text-xs text-[#657069]">credits</span>
+                  <span className="text-lg font-bold text-[#2E5A12]">{row.purchases[0].credits}</span>
+                  <span className="ml-1 text-xs text-[#657069]">
+                    {row.purchases[0].credits === 1 ? "credit" : "credits"}
+                  </span>
                 </td>
                 <td className="px-5 py-3 font-semibold text-[#202420]">
-                  {formatEuro(row.amount)}
+                  {formatEuro(row.purchases[0].amount)}
                 </td>
                 <td className="px-5 py-3 text-[#3A433C]">{row.paymentMethod}</td>
                 <td className="px-5 py-3">
@@ -94,15 +110,8 @@ const SubscriptionsTable = ({
                     tone={subscriptionStatusTone[row.status]}
                     icon={<span className="h-1.5 w-1.5 rounded-full bg-current" />}
                   >
-                    {row.status}
+                    {subscriptionStatusLabel[row.status]}
                   </ToneBadge>
-                </td>
-                <td
-                  className={`px-5 py-3 text-xs ${
-                    row.status === "due" ? "text-[#B42318]" : "text-[#3A433C]"
-                  }`}
-                >
-                  {row.nextRenewal ?? "—"}
                 </td>
                 <td className="px-5 py-3 text-right">
                   <button
@@ -117,8 +126,12 @@ const SubscriptionsTable = ({
             ))}
             {rows.length === 0 && (
               <tr>
-                <td colSpan={7} className="px-5 py-10 text-center text-sm text-[#657069]">
-                  No subscribers match your search.
+                <td colSpan={6} className="px-5 py-10 text-center text-sm text-[#657069]">
+                  {isLoading
+                    ? "Loading purchases..."
+                    : search.trim()
+                      ? "No subscribers match your search."
+                      : "No purchases yet."}
                 </td>
               </tr>
             )}
@@ -127,10 +140,10 @@ const SubscriptionsTable = ({
       </div>
 
       <PaginationBar
-        page={1}
-        totalPages={1}
-        summary={`Showing 1-${rows.length} of ${rows.length} results · Page 1 of 1`}
-        onPageChange={() => undefined}
+        page={page}
+        totalPages={totalPages}
+        summary={`Showing ${first}–${last} of ${total} results · Page ${page} of ${totalPages}`}
+        onPageChange={onPageChange}
       />
     </section>
   );

@@ -67,6 +67,20 @@ export default function PackageDetailsCard({ order }: PackageDetailsCardProps) {
     });
   }
 
+  if (entitlements.cefrCredits) {
+    features.push({
+      id: "cefr-credits",
+
+      icon: <FileText className="size-5" />,
+
+      value: `${entitlements.cefrCredits} CEFR Test Credits`,
+
+      bg: "bg-[#DDF3E8]",
+
+      color: "text-[#006B3F]",
+    });
+  }
+
   if (entitlements.streakFreezes > 0) {
     features.push({
       id: "freezes",

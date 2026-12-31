@@ -1,5 +1,5 @@
-import CreditPricingEditor from "../_components/pricing/credit-pricing-editor";
+import { redirect } from "next/navigation";
 
-export default function CefrPricingPage() {
-  return <CreditPricingEditor program="cefr" />;
+export default function CefrPricingRedirectPage() {
+  redirect("/admin/subscription-hub/created-packages/cefr-pricing");
 }

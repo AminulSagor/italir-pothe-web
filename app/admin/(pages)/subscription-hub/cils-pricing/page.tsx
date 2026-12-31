@@ -1,5 +1,5 @@
-import CreditPricingEditor from "../_components/pricing/credit-pricing-editor";
+import { redirect } from "next/navigation";
 
-export default function CilsPricingPage() {
-  return <CreditPricingEditor program="cils" />;
+export default function CilsPricingRedirectPage() {
+  redirect("/admin/subscription-hub/created-packages/cils-pricing");
 }
