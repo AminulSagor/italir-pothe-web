@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 
+import { isPlayLearnSkill } from "@/constant/play-and-learn.constant";
+
 import BulkUploadView from "../../../../_components/bulk/bulk-upload-view";
-import { resolveSkillRoute } from "../../../../_utils/route-params.util";
 
 interface BulkUploadPageProps {
   params: Promise<{ milestoneId: string; skill: string }>;
@@ -9,11 +10,10 @@ interface BulkUploadPageProps {
 
 const BulkUploadPage = async ({ params }: BulkUploadPageProps) => {
   const { milestoneId, skill } = await params;
-  const resolved = resolveSkillRoute(milestoneId, skill);
 
-  if (!resolved) notFound();
+  if (!isPlayLearnSkill(skill)) notFound();
 
-  return <BulkUploadView key={resolved} milestoneId={milestoneId} skill={resolved} />;
+  return <BulkUploadView key={skill} milestoneId={milestoneId} skill={skill} />;
 };
 
 export default BulkUploadPage;

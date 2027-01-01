@@ -93,11 +93,11 @@ import type { IconCategory, LibraryIcon } from "@/types/play-and-learn/icon-libr
 const toIcons = (entries: [string, LucideIcon][]): LibraryIcon[] =>
   entries.map(([name, icon]) => ({ name, icon }));
 
+/** The names are Material icon names, so the app can show the same picture. */
 export const ICON_CATEGORIES: IconCategory[] = [
   {
     id: "dining",
     label: "Dining & Food",
-    total: 108,
     icon: UtensilsCrossed,
     icons: toIcons([
       ["restaurant", UtensilsCrossed],
@@ -117,7 +117,6 @@ export const ICON_CATEGORIES: IconCategory[] = [
   {
     id: "travel",
     label: "Travel & Transit",
-    total: 168,
     icon: TrainFront,
     icons: toIcons([
       ["train", TrainFront],
@@ -135,7 +134,6 @@ export const ICON_CATEGORIES: IconCategory[] = [
   {
     id: "civic",
     label: "Civic & Docs",
-    total: 219,
     icon: Landmark,
     icons: toIcons([
       ["account_balance", Landmark],
@@ -150,7 +148,6 @@ export const ICON_CATEGORIES: IconCategory[] = [
   {
     id: "shopping",
     label: "Shopping & Money",
-    total: 137,
     icon: ShoppingBag,
     icons: toIcons([
       ["storefront", Store],
@@ -169,7 +166,6 @@ export const ICON_CATEGORIES: IconCategory[] = [
   {
     id: "health",
     label: "Health & Care",
-    total: 159,
     icon: HeartPulse,
     icons: toIcons([
       ["local_hospital", Hospital],
@@ -184,7 +180,6 @@ export const ICON_CATEGORIES: IconCategory[] = [
   {
     id: "work",
     label: "Work & Study",
-    total: 190,
     icon: Briefcase,
     icons: toIcons([
       ["work", Briefcase],
@@ -199,7 +194,6 @@ export const ICON_CATEGORIES: IconCategory[] = [
   {
     id: "home",
     label: "Home & Daily",
-    total: 200,
     icon: Home,
     icons: toIcons([
       ["home", Home],
@@ -213,7 +207,6 @@ export const ICON_CATEGORIES: IconCategory[] = [
   {
     id: "culture",
     label: "Culture & Art",
-    total: 210,
     icon: Palette,
     icons: toIcons([
       ["palette", Palette],
@@ -226,7 +219,6 @@ export const ICON_CATEGORIES: IconCategory[] = [
   {
     id: "tech",
     label: "Tech & Media",
-    total: 200,
     icon: Smartphone,
     icons: toIcons([
       ["smartphone", Smartphone],
@@ -237,7 +229,6 @@ export const ICON_CATEGORIES: IconCategory[] = [
   {
     id: "nature",
     label: "Nature & Weather",
-    total: 28,
     icon: CloudSun,
     icons: toIcons([
       ["sunny", Sun],
@@ -252,7 +243,6 @@ export const ICON_CATEGORIES: IconCategory[] = [
   {
     id: "people",
     label: "People & Social",
-    total: 58,
     icon: Users,
     icons: toIcons([
       ["group", Users],
@@ -262,7 +252,6 @@ export const ICON_CATEGORIES: IconCategory[] = [
   {
     id: "chat",
     label: "Chat & Alerts",
-    total: 60,
     icon: MessageCircle,
     icons: toIcons([
       ["chat_bubble", MessageCircle],
@@ -272,7 +261,6 @@ export const ICON_CATEGORIES: IconCategory[] = [
   {
     id: "arrows",
     label: "Arrows & Controls",
-    total: 160,
     icon: ArrowDownUp,
     icons: toIcons([
       ["swap_vert", ArrowDownUp],
@@ -282,7 +270,6 @@ export const ICON_CATEGORIES: IconCategory[] = [
   {
     id: "shapes",
     label: "Shapes & Badges",
-    total: 96,
     icon: Hexagon,
     icons: toIcons([
       ["hexagon", Hexagon],
@@ -295,6 +282,6 @@ export const ICON_CATEGORIES: IconCategory[] = [
 ];
 
 export const ICON_LIBRARY_TOTAL = ICON_CATEGORIES.reduce(
-  (sum, category) => sum + category.total,
+  (sum, category) => sum + category.icons.length,
   0,
 );

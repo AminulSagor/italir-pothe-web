@@ -23,7 +23,6 @@ import {
   Receipt,
   ShieldAlert,
   Smartphone,
-  Sparkles,
   TrendingUp,
   Trophy,
   UserRound,
@@ -133,11 +132,6 @@ export const adminNavigation: NavigationGroup[] = [
         href: "/admin/play-and-learn",
         icon: Map,
         children: [
-          {
-            title: "Skill Editor Hub",
-            href: "/admin/play-and-learn/milestones/m4",
-            icon: Sparkles,
-          },
           {
             title: "Student Progress",
             href: "/admin/play-and-learn/student-progress",

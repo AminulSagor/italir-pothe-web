@@ -19,10 +19,11 @@ import { BULK_UPLOAD_BATCHES } from "@/mock/play-and-learn/bulk-upload.mock";
 import type { BulkRowFilter, BulkRowStatus, BulkUploadRow } from "@/types/play-and-learn/bulk-upload.type";
 import type { PlayLearnSkill } from "@/types/play-and-learn/question-bank.type";
 
-import { findMilestone, getAreaLabel, getMilestoneLabel } from "../../_utils/milestone-lookup.util";
+import { useMilestonePlace } from "../../_hooks/use-milestone-place";
 import BackPill from "../shared/back-pill";
 import BreadcrumbTrail from "../shared/breadcrumb-trail";
 import ContextBadges from "../shared/context-badges";
+import LoadState from "../shared/load-state";
 import BulkUploadTable from "./bulk-upload-table";
 
 interface BulkUploadViewProps {
@@ -32,7 +33,7 @@ interface BulkUploadViewProps {
 
 const BulkUploadView = ({ milestoneId, skill }: BulkUploadViewProps) => {
   const router = useRouter();
-  const lookup = findMilestone(milestoneId);
+  const place = useMilestonePlace(milestoneId);
   const meta = PLAY_LEARN_SKILL_META[skill];
   const batch = BULK_UPLOAD_BATCHES[skill];
   const showAudio = skill === "listening";
@@ -58,9 +59,7 @@ const BulkUploadView = ({ milestoneId, skill }: BulkUploadViewProps) => {
     );
   }, [rows, query, filter, moduleFilter, statusFilter]);
 
-  if (!lookup) return null;
-
-  const { region, milestone } = lookup;
+  if (!place.data) return <LoadState error={place.error} onRetry={place.reload} />;
 
   const patchRow = (id: string, patch: Partial<BulkUploadRow>) =>
     setRows((current) => current.map((row) => (row.id === id ? { ...row, ...patch } : row)));
@@ -84,7 +83,7 @@ const BulkUploadView = ({ milestoneId, skill }: BulkUploadViewProps) => {
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <BackPill href={getSkillBankRoute(milestoneId, skill)} label={`${meta.bankLabel} Q.B.`} />
-        <ContextBadges area={getAreaLabel(region)} milestone={getMilestoneLabel(milestone)} />
+        <ContextBadges place={place.data} />
       </div>
 
       <div className="flex flex-wrap items-start justify-between gap-4">

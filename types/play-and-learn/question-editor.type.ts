@@ -1,77 +1,96 @@
 import type { LucideIcon } from "lucide-react";
 
-import type { PlayLearnSkill } from "./question-bank.type";
+import type { QuestionContent } from "./question-bank.type";
 
-export interface EditorChoice {
-  id: string;
-  text: string;
+/** Fixed text, or text made from what the admin has typed so far. */
+export type DynamicText = string | ((content: QuestionContent) => string);
+
+export type FormBlock =
+  | { kind: "audio"; name: string; label: string }
+  | { kind: "image"; name: string; label: string }
+  | {
+      kind: "text" | "textarea";
+      name: string;
+      label: string;
+      max: number;
+      placeholder?: string;
+      hint?: DynamicText;
+      description?: string;
+      rows?: number;
+    }
+  | { kind: "number"; name: string; label: string; min: number; max: number }
+  | { kind: "select"; name: string; label: string; options: { value: string | number; label: string }[] }
+  | { kind: "speed"; name: string; label: string; options: { value: number; label: string }[] }
+  | { kind: "toggle"; name: string; label: string; description: string }
+  | { kind: "row"; blocks: FormBlock[] }
+  /** Texts with one marked as correct. The position is saved in correctIndex. */
+  | { kind: "choices"; name: string; label: string; hint?: string; min: number; max: number; correctLabel?: string }
+  /** A fixed number of short texts, such as the three checkpoints. */
+  | {
+      kind: "texts";
+      name: string;
+      label: string;
+      hint?: string;
+      placeholders: string[];
+      max: number;
+      inline?: boolean;
+      /** Empty boxes are left out when saving. */
+      optional?: boolean;
+    }
+  | {
+      kind: "chips";
+      name: string;
+      label: string;
+      addLabel: string;
+      placeholder: string;
+      max: number;
+      length: number;
+      tone?: "lime" | "gray" | "orange";
+      /** Sentence whose [blank] words are shown first as the correct chips. */
+      blanksOf?: string;
+    }
+  /** Shows the words of a sentence. */
+  | { kind: "words"; of: string; label: string; hint?: string }
+  /** The words of a sentence, one of which is marked. */
+  | { kind: "wordPick"; name: string; of: string; label: string }
+  | { kind: "pairs"; name: string }
+  | { kind: "wordTiles"; name: string }
+  | { kind: "sequence"; name: string; min: number; max: number }
+  | { kind: "clips"; name: string; itemLabel: string; captionLabel: string; placeholder: string; max: number }
+  | { kind: "scenes"; name: string }
+  | { kind: "questions"; name: string }
+  /** Four options for each [highlighted] word of a passage. */
+  | { kind: "synonyms"; name: string; of: string }
+  | { kind: "note"; text: string; tone?: "green" | "orange" };
+
+export interface FormBadge {
+  text: DynamicText;
+  tone?: "lime" | "orange" | "gray";
 }
 
-export interface EditorChip {
-  id: string;
-  text: string;
-  highlighted?: boolean;
-}
-
-export interface EditorPair {
-  id: string;
-  left: string;
-  right: string;
-}
-
-export interface EditorSlot {
-  id: string;
+export interface FormCard {
   title: string;
-  zone: string;
-  fileName?: string;
-  captionLabel: string;
-  caption: string;
-  secondaryLabel?: string;
-  secondary?: string;
-}
-
-export interface EditorQuestion {
-  id: string;
-  prompt: string;
-  options: EditorChoice[];
-  correctId: string;
-}
-
-export type EditorBlock =
-  | { kind: "audio"; label: string; fileName?: string; meta?: string }
-  | { kind: "text"; label: string; value: string; hint?: string }
-  | { kind: "textarea"; label: string; value: string; hint?: string; rows?: number }
-  | { kind: "select"; label: string; value: string; options: string[] }
-  | { kind: "row"; blocks: EditorBlock[] }
-  | { kind: "toggle"; label: string; description: string; value: boolean }
-  | { kind: "choices"; label: string; hint?: string; choices: EditorChoice[]; correctId: string; letters?: boolean }
-  | { kind: "chips"; label: string; hint?: string; chips: EditorChip[]; addLabel?: string }
-  | { kind: "pairs"; label: string; leftLabel: string; rightLabel: string; pairs: EditorPair[] }
-  | { kind: "sequence"; label: string; items: EditorChoice[]; addLabel?: string }
-  | { kind: "slots"; media: "audio" | "image"; columns: 2 | 3 | 4; slots: EditorSlot[] }
-  | { kind: "questions"; questions: EditorQuestion[] }
-  | { kind: "note"; text: string };
-
-export interface EditorCard {
-  title: string;
-  icon: LucideIcon;
-  badge?: string;
-  badgeTone?: "lime" | "orange" | "gray";
+  icon?: LucideIcon;
+  badge?: FormBadge;
   subtitle?: string;
-  blocks: EditorBlock[];
+  blocks: FormBlock[];
 }
 
-export interface QuestionTypeConfig {
+export interface QuestionForm {
   id: string;
   label: string;
   icon: LucideIcon;
-  skill: PlayLearnSkill;
-  primary?: EditorCard;
-  config: EditorCard;
-  feedback: {
-    correctLabel: string;
-    correct: string;
-    incorrectLabel: string;
-    incorrect: string;
-  };
+  description: string;
+  /** Empty form. Also names every field that is sent to the backend. */
+  initial: QuestionContent;
+  /** Card on the left. Without it the main card takes the full width. */
+  side?: FormCard;
+  main: FormCard;
+  /** Puts both cards inside one card with this heading. */
+  joined?: { title: string; subtitle: string; badges: FormBadge[] };
+  /** Keeps fields that depend on another field in step with it. */
+  sync?: (previous: QuestionContent, next: QuestionContent) => QuestionContent;
+  /** Prepares saved content for the form, and form content for saving. */
+  fromSaved?: (content: QuestionContent) => QuestionContent;
+  toSaved?: (content: QuestionContent) => QuestionContent;
 }

@@ -1,64 +1,80 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowDown, ArrowUp, GripVertical, Plus } from "lucide-react";
+import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 
-import type { EditorChoice } from "@/types/play-and-learn/question-editor.type";
+import type { FormBlock } from "@/types/play-and-learn/question-editor.type";
 
-import BlockLabel from "./block-label";
+import { useListField } from "../../../_hooks/use-question-form";
+import { ROW_INPUT_CLASSES } from "./field-styles";
 
 interface SequenceBlockProps {
-  label: string;
-  items: EditorChoice[];
-  addLabel?: string;
+  block: Extract<FormBlock, { kind: "sequence" }>;
 }
 
-const SequenceBlock = ({ label, items, addLabel }: SequenceBlockProps) => {
-  const [rows, setRows] = useState(items);
+const ICON_BUTTON_CLASSES =
+  "flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#41493B] hover:bg-[#E1E3DD] disabled:opacity-30";
 
-  const move = (index: number, delta: number) =>
-    setRows((current) => {
-      const target = index + delta;
-      if (target < 0 || target >= current.length) return current;
+const SequenceBlock = ({ block }: SequenceBlockProps) => {
+  const { items, setItems, updateItem } = useListField<string>(block.name);
+
+  const moveUp = (index: number) =>
+    setItems((current) => {
       const next = [...current];
-      [next[index], next[target]] = [next[target], next[index]];
+      [next[index - 1], next[index]] = [next[index], next[index - 1]];
       return next;
     });
 
   return (
     <div className="space-y-2">
-      <BlockLabel label={label} hint={addLabel ? undefined : `${rows.length} items`} />
-      {rows.map((row, index) => (
-        <div key={row.id} className="flex items-center gap-2 rounded-xl border border-[#E4E9E4] bg-[#FAFBFA] p-2">
-          <GripVertical className="h-4 w-4 shrink-0 text-[#9AA39C]" />
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#2E5A12] text-[10px] font-bold text-white">
+      {items.map((text, index) => (
+        <div key={index} className="flex items-center gap-1.5 rounded-xl border border-[#C1C9B6] bg-[#F3F4F3] p-2">
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#1E4F00] text-[11px] font-bold text-white">
             {index + 1}
           </span>
           <input
-            value={row.text}
-            onChange={(event) =>
-              setRows((current) =>
-                current.map((item) => (item.id === row.id ? { ...item, text: event.target.value } : item)),
-              )
-            }
-            className="h-8 min-w-0 flex-1 rounded-lg border border-[#DDE3DD] bg-white px-2.5 text-xs outline-none focus:border-[#2E5A12]"
+            aria-label={`Sentence ${index + 1}`}
+            value={text}
+            maxLength={300}
+            onChange={({ target: { value } }) => updateItem(index, () => value)}
+            className={ROW_INPUT_CLASSES}
           />
-          <button type="button" aria-label="Move up" onClick={() => move(index, -1)} className="text-[#657069] hover:text-[#202420]">
-            <ArrowUp className="h-3.5 w-3.5" />
+          <button
+            type="button"
+            aria-label={`Move sentence ${index + 1} up`}
+            disabled={index === 0}
+            onClick={() => moveUp(index)}
+            className={ICON_BUTTON_CLASSES}
+          >
+            <ArrowUp className="h-4 w-4" />
           </button>
-          <button type="button" aria-label="Move down" onClick={() => move(index, 1)} className="text-[#657069] hover:text-[#202420]">
-            <ArrowDown className="h-3.5 w-3.5" />
+          <button
+            type="button"
+            aria-label={`Move sentence ${index + 1} down`}
+            disabled={index === items.length - 1}
+            onClick={() => moveUp(index + 1)}
+            className={ICON_BUTTON_CLASSES}
+          >
+            <ArrowDown className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            aria-label={`Remove sentence ${index + 1}`}
+            disabled={items.length <= block.min}
+            onClick={() => setItems((current) => current.filter((_, position) => position !== index))}
+            className={ICON_BUTTON_CLASSES}
+          >
+            <Trash2 className="h-4 w-4" />
           </button>
         </div>
       ))}
-      {addLabel && (
+      {items.length < block.max && (
         <button
           type="button"
-          onClick={() => setRows((current) => [...current, { id: `seq-${Date.now()}`, text: "" }])}
-          className="inline-flex h-8 items-center gap-1 rounded-full bg-[#C8F5A0] px-3 text-xs font-bold text-[#2E5A12]"
+          onClick={() => setItems((current) => [...current, ""])}
+          className="inline-flex h-9 items-center gap-1 rounded-full border border-[#2B6C00] bg-[#84FB42] px-4 text-xs font-bold text-[#1E4F00] hover:bg-[#ADF683]"
         >
-          <Plus className="h-3.5 w-3.5" />
-          {addLabel}
+          <Plus className="h-4 w-4" />
+          Add Block
         </button>
       )}
     </div>

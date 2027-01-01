@@ -1,68 +1,76 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Compass, Lock, Map, X } from "lucide-react";
+import { ArrowRight, Compass, Lock, MapPlus, X } from "lucide-react";
 
 import Dialog from "@/components/UI/dialogs/dialog";
 import FilterChips from "@/components/UI/filters/filter-chips";
 import SearchInput from "@/components/UI/inputs/search-input";
 import {
-  getMilestoneConfigRoute,
+  getNewMilestoneRoute,
   getRegionConfigRoute,
   getSkillHubRoute,
-  PLAY_LEARN_DEFAULT_MILESTONE_ID,
   PLAY_LEARN_NEW_REGION_ROUTE,
 } from "@/constant/play-and-learn.constant";
 import type { PlayLearnRegion, QuickJumpFilter } from "@/types/play-and-learn/milestone-map.type";
 
-import { countConfigured } from "../../_utils/milestone-lookup.util";
+import { getReservedNumbers } from "../../_utils/milestone-lookup.util";
+import MapIcon from "../shared/map-icon";
+import PlayBadge from "../shared/play-badge";
+import { PillButton, PillLink } from "../shared/pill-button";
 
 interface QuickJumpDialogProps {
-  open: boolean;
   regions: PlayLearnRegion[];
   onClose: () => void;
 }
 
-const QuickJumpDialog = ({ open, regions, onClose }: QuickJumpDialogProps) => {
+const CARD_CLASSES = "flex items-center gap-2 rounded-2xl border p-2.5 hover:border-[#1E4F00] hover:bg-[#EAFCE0]";
+
+const QuickJumpDialog = ({ regions, onClose }: QuickJumpDialogProps) => {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<QuickJumpFilter>("all");
 
-  const allMilestones = regions.flatMap((region) => region.milestones);
-  const configuredCount = allMilestones.filter((milestone) => milestone.configured).length;
+  const configuredCount = regions.reduce((sum, region) => sum + region.milestones.length, 0);
+  const reservedCount = regions.reduce((sum, region) => sum + getReservedNumbers(region).length, 0);
+  const totalCount = configuredCount + reservedCount;
+  const search = query.trim().toLowerCase();
 
-  const visibleRegions = useMemo(() => {
-    const normalized = query.trim().toLowerCase();
+  const visibleRegions = regions
+    .map((region) => {
+      const regionMatches = region.title.toLowerCase().includes(search);
 
-    return regions
-      .map((region) => ({
-        ...region,
-        milestones: region.milestones.filter((milestone) => {
-          const matchesFilter =
-            filter === "all" || (filter === "configured" ? milestone.configured : !milestone.configured);
-          const matchesQuery =
-            !normalized ||
-            milestone.title.toLowerCase().includes(normalized) ||
-            region.title.toLowerCase().includes(normalized) ||
-            String(milestone.items).includes(normalized);
-          return matchesFilter && matchesQuery;
-        }),
-      }))
-      .filter((region) => region.milestones.length > 0);
-  }, [regions, query, filter]);
+      return {
+        region,
+        milestones:
+          filter === "unconfigured"
+            ? []
+            : region.milestones.filter(
+                (milestone) =>
+                  regionMatches ||
+                  milestone.title.toLowerCase().includes(search) ||
+                  String(milestone.questionCount).includes(search),
+              ),
+        reserved: filter === "configured" || !regionMatches ? [] : getReservedNumbers(region),
+      };
+    })
+    .filter(({ milestones, reserved }) => milestones.length + reserved.length > 0);
 
-  const shownCount = visibleRegions.reduce((sum, region) => sum + region.milestones.length, 0);
+  const shownCount = visibleRegions.reduce(
+    (sum, { milestones, reserved }) => sum + milestones.length + reserved.length,
+    0,
+  );
 
   return (
-    <Dialog open={open} onClose={onClose} size="xl">
+    <Dialog open onClose={onClose} size="xl">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#2E5A12] bg-[#C8F5A0] text-[#2E5A12]">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-[#1E4F00] bg-[#84FB42] text-[#1E4F00]">
             <Compass className="h-5 w-5" />
           </span>
           <div>
-            <h2 className="text-lg font-bold text-[#202420]">Quick Jump — Regions & Milestones</h2>
-            <p className="text-xs text-[#657069]">
+            <h2 className="text-lg font-bold text-[#1A1C1C]">Quick Jump — Regions & Milestones</h2>
+            <p className="text-xs text-[#41493B]">
               Jump directly to any region configuration, Skill Editor Hub, or reserved milestone slot.
             </p>
           </div>
@@ -71,7 +79,7 @@ const QuickJumpDialog = ({ open, regions, onClose }: QuickJumpDialogProps) => {
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="flex h-8 w-8 items-center justify-center rounded-full border border-[#DDE3DD] hover:bg-[#F4F7F4]"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D7DCD0] hover:bg-[#F3F4F3]"
         >
           <X className="h-4 w-4" />
         </button>
@@ -88,115 +96,91 @@ const QuickJumpDialog = ({ open, regions, onClose }: QuickJumpDialogProps) => {
           value={filter}
           onChange={setFilter}
           options={[
-            { value: "all", label: `All (${allMilestones.length})` },
+            { value: "all", label: `All (${totalCount})` },
             { value: "configured", label: `Configured (${configuredCount})` },
-            { value: "unconfigured", label: `Unconfigured (${allMilestones.length - configuredCount})` },
+            { value: "unconfigured", label: `Unconfigured (${reservedCount})` },
           ]}
         />
       </div>
 
       <div className="mt-4 max-h-[420px] space-y-3 overflow-y-auto">
-        {visibleRegions.map((region) => {
-          const RegionIcon = region.icon;
-          const configured = countConfigured(region);
-          const isComplete = configured === region.milestones.length;
-
-          return (
-            <div key={region.id} className="rounded-2xl border border-[#E4E9E4] p-3">
-              <div className="flex items-center justify-between gap-2">
-                <span className="flex items-center gap-2 text-xs font-bold text-[#202420]">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#7A4A1E] text-white">
-                    <RegionIcon className="h-3.5 w-3.5" />
-                  </span>
-                  Region {region.order} · {region.title}
-                  <span
-                    className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                      isComplete ? "bg-[#FDE2CC] text-[#B45309]" : "bg-[#C8F5A0] text-[#2E5A12]"
-                    }`}
-                  >
-                    {configured} / {region.capacity} Configured
-                  </span>
+        {visibleRegions.map(({ region, milestones, reserved }) => (
+          <div key={region.id} className="rounded-3xl border border-[#D7DCD0] bg-[#FAFBFA] p-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="flex min-w-0 items-center gap-2 text-sm font-bold text-[#1A1C1C]">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#874E00] text-white">
+                  <MapIcon name={region.iconName} className="h-4 w-4" />
                 </span>
-                <Link
-                  href={getRegionConfigRoute(region.id)}
-                  className="inline-flex items-center gap-1 text-[11px] font-bold text-[#2E5A12] hover:underline"
-                >
-                  Configure Region
-                  <ArrowRight className="h-3 w-3" />
-                </Link>
-              </div>
-              <div className="mt-2 grid gap-2 sm:grid-cols-3">
-                {region.milestones.map((milestone) => {
-                  const Icon = milestone.configured ? milestone.icon : Lock;
-                  const isCurrent = milestone.id === PLAY_LEARN_DEFAULT_MILESTONE_ID;
-
-                  return (
-                    <Link
-                      key={milestone.id}
-                      href={
-                        milestone.configured
-                          ? getSkillHubRoute(milestone.id)
-                          : getMilestoneConfigRoute(milestone.id)
-                      }
-                      className={`flex items-center gap-2 rounded-xl border p-2 hover:border-[#2E5A12] ${
-                        isCurrent ? "border-[#2E5A12] bg-[#EEFBE3]" : "border-[#E4E9E4] bg-white"
-                      }`}
-                    >
-                      <span
-                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${
-                          milestone.configured
-                            ? isCurrent
-                              ? "bg-[#2E5A12] text-[#B5F27A]"
-                              : "bg-[#C8F5A0] text-[#2E5A12]"
-                            : "bg-[#F1F3F1] text-[#9AA39C]"
-                        }`}
-                      >
-                        <Icon className="h-3.5 w-3.5" />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-[11px] font-bold text-[#202420]">
-                          {milestone.sequence} · {milestone.title}
-                        </span>
-                        <span className="block text-[10px] text-[#657069]">
-                          {milestone.configured ? `${milestone.items} items` : "Awaiting setup"}
-                        </span>
-                      </span>
-                      {milestone.configured ? (
-                        <ArrowRight className="h-3.5 w-3.5 text-[#657069]" />
-                      ) : (
-                        <span className="text-[10px] font-bold text-[#2E5A12]">Configure</span>
-                      )}
-                    </Link>
-                  );
-                })}
-              </div>
+                <span className="truncate">
+                  Region {region.position} · {region.title}
+                </span>
+                <PlayBadge tone={region.milestones.length === region.capacity ? "lime" : "orange"}>
+                  {region.milestones.length} / {region.capacity} Configured
+                </PlayBadge>
+              </span>
+              <Link
+                href={getRegionConfigRoute(region.id)}
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#1E4F00] hover:underline"
+              >
+                Configure Region
+                <ArrowRight className="h-3 w-3" />
+              </Link>
             </div>
-          );
-        })}
+            <div className="mt-2 grid gap-2 sm:grid-cols-3">
+              {milestones.map((milestone) => (
+                <Link
+                  key={milestone.id}
+                  href={getSkillHubRoute(milestone.id)}
+                  className={`${CARD_CLASSES} border-[#D7DCD0] bg-white`}
+                >
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#ADF683] text-[#1E4F00]">
+                    <MapIcon name={milestone.iconName} className="h-4 w-4" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-xs font-bold text-[#1A1C1C]">
+                      {milestone.number} · {milestone.title}
+                    </span>
+                    <span className="block text-[11px] text-[#41493B]">{milestone.questionCount} items</span>
+                  </span>
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#41493B]" />
+                </Link>
+              ))}
+              {reserved.map((number) => (
+                <Link
+                  key={number}
+                  href={getNewMilestoneRoute(region.id)}
+                  className={`${CARD_CLASSES} border-dashed border-[#C1C9B6]`}
+                >
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#EBECE9] text-[#717A69]">
+                    <Lock className="h-3.5 w-3.5" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-xs font-bold text-[#1A1C1C]">{number} · Unconfigured</span>
+                    <span className="block text-[11px] text-[#41493B]">Awaiting setup</span>
+                  </span>
+                  <span className="text-[11px] font-bold text-[#1E4F00]">Configure</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        ))}
         {visibleRegions.length === 0 && (
-          <p className="py-8 text-center text-sm text-[#657069]">No regions or milestones match.</p>
+          <p className="py-8 text-center text-sm text-[#41493B]">No regions or milestones match.</p>
         )}
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#EEF1EE] pt-4">
-        <span className="text-[11px] text-[#657069]">
-          Showing {shownCount} of {allMilestones.length} milestones across {regions.length} regions
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#D7DCD0] pt-4">
+        <span className="text-xs text-[#41493B]">
+          Showing {shownCount} of {totalCount} milestones across {regions.length} regions
         </span>
         <div className="flex items-center gap-2">
-          <Link
-            href={PLAY_LEARN_NEW_REGION_ROUTE}
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#DDE3DD] px-4 text-xs font-bold text-[#202420] hover:bg-[#F4F7F4]"
-          >
-            <Map className="h-3.5 w-3.5" />
+          <PillLink tone="light" size="sm" href={PLAY_LEARN_NEW_REGION_ROUTE}>
+            <MapPlus className="h-3.5 w-3.5" />
             New Region
-          </Link>
-          <button
-            type="button"
-            onClick={onClose}
-            className="h-9 rounded-full bg-[#2E5A12] px-5 text-xs font-bold text-white hover:bg-[#244A0D]"
-          >
+          </PillLink>
+          <PillButton size="sm" onClick={onClose}>
             Done
-          </button>
+          </PillButton>
         </div>
       </div>
     </Dialog>

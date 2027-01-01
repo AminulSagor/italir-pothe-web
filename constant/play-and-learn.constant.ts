@@ -3,9 +3,7 @@ import { BookOpenText, Headphones, Mic, PenLine, type LucideIcon } from "lucide-
 import type { PlayLearnSkill } from "@/types/play-and-learn/question-bank.type";
 
 export const PLAY_LEARN_ROUTE = "/admin/play-and-learn";
-export const PLAY_LEARN_STUDENTS_ROUTE = `${PLAY_LEARN_ROUTE}/student-progress`;
 export const PLAY_LEARN_NEW_REGION_ROUTE = `${PLAY_LEARN_ROUTE}/regions/new`;
-export const PLAY_LEARN_DEFAULT_MILESTONE_ID = "m4";
 
 export const PLAY_LEARN_SKILLS: PlayLearnSkill[] = ["listening", "reading", "writing", "speaking"];
 
@@ -14,11 +12,14 @@ export interface PlayLearnSkillMeta {
   bankLabel: string;
   icon: LucideIcon;
   iconClassName: string;
-  badgeTone: "lime" | "gray" | "orange";
+  badgeTone: "bright" | "lime" | "gray" | "orange";
   typeUnit: string;
-  mediaLabel: string;
+  /** Heading of the audio or picture column. Left out when no question of the skill has one. */
+  mediaLabel?: string;
+  totalLabel: string;
+  draftCaption: string;
+  searchPlaceholder: string;
   bankDescription: string;
-  createDescription: string;
 }
 
 export const PLAY_LEARN_SKILL_META: Record<PlayLearnSkill, PlayLearnSkillMeta> = {
@@ -26,45 +27,56 @@ export const PLAY_LEARN_SKILL_META: Record<PlayLearnSkill, PlayLearnSkillMeta> =
     label: "Listening",
     bankLabel: "Listening",
     icon: Headphones,
-    iconClassName: "bg-[#C8F5A0] text-[#2E5A12]",
-    badgeTone: "lime",
+    iconClassName: "bg-[#84FB42] text-[#1E4F00]",
+    badgeTone: "bright",
     typeUnit: "quiz types",
     mediaLabel: "Audio Status",
-    bankDescription: "Browse, filter, and manage Play & Learn listening questions, test modules, and publication status.",
-    createDescription: "Choose a Play & Learn listening format, attach Italian audio, and configure the interactive prompt.",
+    totalLabel: "Total Listening Questions",
+    draftCaption: "Pending audio review",
+    searchPlaceholder: "Search by question title...",
+    bankDescription:
+      "Browse, filter, and manage Play & Learn listening questions, test modules, and publication status.",
   },
   reading: {
     label: "Reading",
     bankLabel: "Reading",
     icon: BookOpenText,
-    iconClassName: "bg-[#DDF3C9] text-[#2E5A12]",
+    iconClassName: "bg-[#ADF683] text-[#1E4F00]",
     badgeTone: "lime",
     typeUnit: "quiz types",
-    mediaLabel: "Passage",
-    bankDescription: "Browse, filter, and manage Play & Learn reading passages, exercise modules, and comprehension levels.",
-    createDescription: "Wrap the reading passage, configure the answer logic, and publish it to the learner trail.",
+    totalLabel: "Total Reading Questions",
+    draftCaption: "Pending passage review",
+    searchPlaceholder: "Search by question title...",
+    bankDescription:
+      "Browse, filter, and manage Play & Learn reading passages, exercise modules, and comprehension levels.",
   },
   writing: {
     label: "Writing",
     bankLabel: "Writing",
     icon: PenLine,
-    iconClassName: "bg-[#EEF0EE] text-[#3A433C]",
+    iconClassName: "bg-[#EBECE9] text-[#41493B]",
     badgeTone: "gray",
     typeUnit: "task types",
-    mediaLabel: "Prompt Media",
-    bankDescription: "Browse, filter, and manage Play & Learn writing prompts, task modules, and grading status.",
-    createDescription: "Choose a Play & Learn writing format, configure passages or text analysis prompts, and publish to the learner trail.",
+    mediaLabel: "Audio Status",
+    totalLabel: "Total Writing Questions",
+    draftCaption: "Pending rubric review",
+    searchPlaceholder: "Search by writing prompt...",
+    bankDescription:
+      "Browse, filter, and manage Play & Learn writing prompts, exercise modules, and publication status.",
   },
   speaking: {
     label: "Speaking",
     bankLabel: "Oral",
     icon: Mic,
-    iconClassName: "bg-[#FDE2CC] text-[#B45309]",
+    iconClassName: "bg-[#FFDCBE] text-[#6B3D00]",
     badgeTone: "orange",
     typeUnit: "oral modes",
-    mediaLabel: "Model Audio",
-    bankDescription: "Browse, filter, and manage Play & Learn oral prompts, speech validation rules, and publication status.",
-    createDescription: "Configure the spoken roleplay headline, café or travel scenario description, Italian cue phrase, and expected spoken response.",
+    mediaLabel: "Media Status",
+    totalLabel: "Total Speaking Prompts",
+    draftCaption: "Pending pronunciation & fluency review",
+    searchPlaceholder: "Search by question title...",
+    bankDescription:
+      "Browse, filter, and manage Play & Learn oral prompts, speech validation rules, and publication status.",
   },
 };
 
@@ -95,6 +107,9 @@ export const getCreateQuestionRoute = (
   return typeId ? `${base}?type=${typeId}` : base;
 };
 
+export const getEditQuestionRoute = (milestoneId: string, skill: PlayLearnSkill, questionId: string): string =>
+  `${getSkillBankRoute(milestoneId, skill)}/${questionId}`;
+
 export const getBulkUploadRoute = (milestoneId: string, skill: PlayLearnSkill): string =>
   `${getSkillBankRoute(milestoneId, skill)}/bulk-upload`;
 
@@ -104,3 +119,8 @@ export const getBulkPreviewRoute = (
   typeId: string,
   rowId: string,
 ): string => `${getSkillBankRoute(milestoneId, skill)}/create?type=${typeId}&preview=${rowId}`;
+
+export const VISIBILITY_OPTIONS = [
+  { value: "draft", label: "Draft (Admin Only)" },
+  { value: "live", label: "Live (Learners)" },
+];

@@ -12,18 +12,18 @@ interface BreadcrumbTrailProps {
 
 const BreadcrumbTrail = ({ items }: BreadcrumbTrailProps) => {
   return (
-    <nav className="flex flex-wrap items-center gap-1 text-xs text-[#657069]">
+    <nav className="flex flex-wrap items-center gap-1 text-xs text-[#41493B]">
       {items.map((item, index) => {
         const isLast = index === items.length - 1;
 
         return (
           <span key={item.label} className="inline-flex items-center gap-1">
             {item.href && !isLast ? (
-              <Link href={item.href} className="hover:text-[#2E5A12]">
+              <Link href={item.href} className="hover:text-[#1E4F00]">
                 {item.label}
               </Link>
             ) : (
-              <span className={isLast ? "font-semibold text-[#2E5A12]" : ""}>{item.label}</span>
+              <span className={isLast ? "font-semibold text-[#1E4F00]" : ""}>{item.label}</span>
             )}
             {!isLast && <ChevronRight className="h-3 w-3" />}
           </span>
