@@ -1,89 +1,84 @@
 "use client";
 
-import { useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 
-import type { EditorChoice } from "@/types/play-and-learn/question-editor.type";
+import type { FormBlock } from "@/types/play-and-learn/question-editor.type";
 
+import { useListField, useQuestionForm } from "../../../_hooks/use-question-form";
+import { LETTERS } from "../../../_utils/question-text.util";
+import PlayBadge from "../../shared/play-badge";
 import BlockLabel from "./block-label";
+import CorrectRadio from "./correct-radio";
+import { getRowClasses, ROW_INPUT_CLASSES } from "./field-styles";
 
 interface ChoicesBlockProps {
-  label: string;
-  hint?: string;
-  choices: EditorChoice[];
-  correctId: string;
-  letters?: boolean;
+  block: Extract<FormBlock, { kind: "choices" }>;
 }
 
-const LETTERS = "ABCDEFGH";
+const ChoicesBlock = ({ block }: ChoicesBlockProps) => {
+  const { content, setField } = useQuestionForm();
+  const { items, setItems, updateItem } = useListField<string>(block.name);
+  const correctIndex = content.correctIndex;
 
-const ChoicesBlock = ({ label, hint, choices, correctId, letters = false }: ChoicesBlockProps) => {
-  const [items, setItems] = useState(choices);
-  const [correct, setCorrect] = useState(correctId);
-
-  const updateText = (id: string, text: string) =>
-    setItems((current) => current.map((item) => (item.id === id ? { ...item, text } : item)));
+  const remove = (index: number) => {
+    setItems((current) => current.filter((_, position) => position !== index));
+    setField<number>("correctIndex", (current) => (current > index ? current - 1 : current));
+  };
 
   return (
     <div className="space-y-2">
-      <BlockLabel label={label} hint={hint} />
-      {items.map((item, index) => {
-        const isCorrect = item.id === correct;
+      <BlockLabel label={block.label} hint={block.hint} />
+      {items.map((text, index) => {
+        const isCorrect = index === correctIndex;
 
         return (
-          <div
-            key={item.id}
-            className={`flex items-center gap-2 rounded-xl border p-2 ${
-              isCorrect ? "border-2 border-[#2E5A12] bg-[#EEFBE3]" : "border-[#E4E9E4] bg-[#FAFBFA]"
-            }`}
-          >
-            <button
-              type="button"
-              aria-label="Mark as correct"
-              onClick={() => setCorrect(item.id)}
-              className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${
-                isCorrect ? "border-[#2E5A12]" : "border-[#C9D1CA]"
+          <div key={index} className={`flex items-center gap-2 rounded-xl p-2 ${getRowClasses(isCorrect)}`}>
+            <CorrectRadio
+              checked={isCorrect}
+              label={`Mark ${LETTERS[index]} as correct`}
+              onSelect={() => setField("correctIndex", () => index)}
+            />
+            <span
+              className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${
+                isCorrect ? "bg-[#1E4F00] text-white" : "bg-[#E1E3DD] text-[#41493B]"
               }`}
             >
-              {isCorrect && <span className="h-2 w-2 rounded-full bg-[#2E5A12]" />}
-            </button>
-            {letters && (
-              <span
-                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${
-                  isCorrect ? "bg-[#2E5A12] text-white" : "bg-[#EEF0EE] text-[#3A433C]"
-                }`}
-              >
-                {LETTERS[index]}
-              </span>
-            )}
+              {LETTERS[index]}
+            </span>
             <input
-              value={item.text}
-              onChange={(event) => updateText(item.id, event.target.value)}
-              className="h-8 min-w-0 flex-1 rounded-lg border border-[#DDE3DD] bg-white px-2.5 text-xs text-[#202420] outline-none focus:border-[#2E5A12]"
+              aria-label={`${block.label} ${LETTERS[index]}`}
+              value={text}
+              maxLength={block.name === "segments" ? 500 : 300}
+              onChange={({ target: { value } }) => updateItem(index, () => value)}
+              className={ROW_INPUT_CLASSES}
             />
             {isCorrect ? (
-              <span className="rounded-full bg-[#B5F27A] px-2.5 py-1 text-[10px] font-bold text-[#1F3D0C]">Correct</span>
+              <PlayBadge tone="bright">{block.correctLabel ?? "Correct"}</PlayBadge>
             ) : (
-              <button
-                type="button"
-                aria-label="Remove option"
-                onClick={() => setItems((current) => current.filter((choice) => choice.id !== item.id))}
-                className="flex h-7 w-7 items-center justify-center rounded-full text-[#657069] hover:bg-[#FDE2E0] hover:text-[#B42318]"
-              >
-                <Trash2 className="h-3.5 w-3.5" />
-              </button>
+              items.length > block.min && (
+                <button
+                  type="button"
+                  aria-label={`Remove ${LETTERS[index]}`}
+                  onClick={() => remove(index)}
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#41493B] hover:bg-[#FDE2E0] hover:text-[#B42318]"
+                >
+                  <Trash2 className="h-4 w-4" />
+                </button>
+              )
             )}
           </div>
         );
       })}
-      <button
-        type="button"
-        onClick={() => setItems((current) => [...current, { id: `new-${current.length}-${Date.now()}`, text: "" }])}
-        className="inline-flex h-8 items-center gap-1 rounded-full border border-[#DDE3DD] px-3 text-xs font-semibold text-[#202420] hover:bg-[#F4F7F4]"
-      >
-        <Plus className="h-3.5 w-3.5" />
-        Add Option
-      </button>
+      {items.length < block.max && (
+        <button
+          type="button"
+          onClick={() => setItems((current) => [...current, ""])}
+          className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#C1C9B6] bg-[#F3F4F3] px-4 text-xs font-bold text-[#1A1C1C] hover:bg-[#EBECE9]"
+        >
+          <Plus className="h-4 w-4" />
+          Add Option
+        </button>
+      )}
     </div>
   );
 };

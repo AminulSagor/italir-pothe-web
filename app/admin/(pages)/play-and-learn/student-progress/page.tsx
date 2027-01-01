@@ -1,16 +1,23 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useState } from "react";
 import { Clock3, Flag, TrendingUp, Users } from "lucide-react";
 
-import StatCard from "@/components/UI/cards/stat-card";
 import PageHeader from "@/components/UI/headers/page-header";
 import SearchInput from "@/components/UI/inputs/search-input";
 import { PLAY_LEARN_ROUTE } from "@/constant/play-and-learn.constant";
-import { STUDENT_PROGRESS_ROWS, STUDENT_PROGRESS_STATS } from "@/mock/play-and-learn/student-progress.mock";
+import { getStudentProgress } from "@/service/play-and-learn/play-and-learn.service";
 import type { StudentSort } from "@/types/play-and-learn/student-progress.type";
 
+import LoadState from "../_components/shared/load-state";
+import PlayStatCard from "../_components/shared/play-stat-card";
+import TablePager from "../_components/shared/table-pager";
 import StudentRosterTable from "../_components/students/student-roster-table";
+import { useDebouncedValue } from "../_hooks/use-debounced-value";
+import { useRemoteData } from "../_hooks/use-remote-data";
+import { formatDuration } from "../_utils/activity-time.util";
+
+const PAGE_SIZE = 10;
 
 const SORT_OPTIONS: { value: StudentSort; label: string }[] = [
   { value: "progress-desc", label: "Sort: Highest Progress" },
@@ -21,59 +28,59 @@ const SORT_OPTIONS: { value: StudentSort; label: string }[] = [
 const StudentProgressPage = () => {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<StudentSort>("progress-desc");
+  const [page, setPage] = useState(1);
+  const search = useDebouncedValue(query.trim());
 
-  const rows = useMemo(() => {
-    const normalized = query.trim().toLowerCase();
-    const filtered = STUDENT_PROGRESS_ROWS.filter(
-      (row) => !normalized || row.name.toLowerCase().includes(normalized) || row.cohort.toLowerCase().includes(normalized),
-    );
+  const { data, error, isLoading, reload } = useRemoteData(
+    useCallback(() => getStudentProgress({ search, sort, page, limit: PAGE_SIZE }), [search, sort, page]),
+  );
 
-    return [...filtered].sort((a, b) => {
-      if (sort === "progress-asc") return a.progress - b.progress;
-      if (sort === "duration-desc") return b.activeMinutes - a.activeMinutes;
-      return b.progress - a.progress;
-    });
-  }, [query, sort]);
+  if (!data) return <LoadState error={error} onRetry={reload} />;
+
+  const { stats, items, pagination } = data;
 
   return (
     <div className="space-y-6">
       <PageHeader
         backHref={PLAY_LEARN_ROUTE}
         title="Student Milestone Progress"
-        description="Track individual milestone completion, completed chapter counts, and active learning durations across A1–B1 Italian cohorts."
+        description="Track milestone completion and active learning time of everyone who has started Play & Learn."
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="Active Students" value={String(STUDENT_PROGRESS_STATS.activeStudents)} icon={Users} />
-        <StatCard label="Avg. Completion" value={STUDENT_PROGRESS_STATS.avgCompletion} icon={TrendingUp} />
-        <StatCard
-          label="Completed Milestones"
-          value={String(STUDENT_PROGRESS_STATS.completedMilestones)}
-          icon={Flag}
-        />
-        <StatCard
+        <PlayStatCard label="Active Students" value={String(stats.students)} icon={Users} />
+        <PlayStatCard label="Avg. Completion" value={`${stats.averageProgress}%`} icon={TrendingUp} tone="lime" />
+        <PlayStatCard label="Completed Milestones" value={String(stats.completedMilestones)} icon={Flag} tone="lime" />
+        <PlayStatCard
           label="Avg. Active Duration"
-          value={STUDENT_PROGRESS_STATS.avgDuration}
+          value={formatDuration(stats.averageSeconds)}
           icon={Clock3}
           tone="orange"
         />
       </div>
 
-      <section className="overflow-hidden rounded-3xl border border-[#EEF1EE] bg-white shadow-sm">
+      <section className="overflow-hidden rounded-3xl border border-[#D7DCD0] bg-white">
         <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
           <div className="flex flex-wrap items-center gap-3">
-            <h2 className="text-base font-bold text-[#202420]">Student Roster</h2>
+            <h2 className="text-lg font-bold text-[#1A1C1C]">Student Roster</h2>
             <SearchInput
               value={query}
-              onChange={setQuery}
+              onChange={(value) => {
+                setQuery(value.slice(0, 120));
+                setPage(1);
+              }}
               placeholder="Search learners by name..."
               className="w-64"
             />
           </div>
           <select
+            aria-label="Sort learners"
             value={sort}
-            onChange={(event) => setSort(event.target.value as StudentSort)}
-            className="h-9 rounded-full border border-[#DDE3DD] bg-white px-4 text-xs font-semibold text-[#202420] outline-none"
+            onChange={(event) => {
+              setSort(event.target.value as StudentSort);
+              setPage(1);
+            }}
+            className="h-10 rounded-full border border-[#D7DCD0] bg-white px-4 text-xs font-bold text-[#1A1C1C] outline-none"
           >
             {SORT_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>
@@ -82,7 +89,14 @@ const StudentProgressPage = () => {
             ))}
           </select>
         </div>
-        <StudentRosterTable rows={rows} />
+        {error ? (
+          <LoadState error={error} onRetry={reload} />
+        ) : (
+          <div className={isLoading ? "opacity-60" : ""}>
+            <StudentRosterTable rows={items} />
+            <TablePager {...pagination} onPageChange={setPage} />
+          </div>
+        )}
       </section>
     </div>
   );

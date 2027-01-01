@@ -1,14 +1,16 @@
+import type { ReactNode } from "react";
+
 interface BlockLabelProps {
   label: string;
-  hint?: string;
+  hint?: ReactNode;
 }
 
 const BlockLabel = ({ label, hint }: BlockLabelProps) => {
   return (
-    <p className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wide text-[#3A433C]">
+    <span className="flex items-center justify-between gap-2 text-xs font-bold text-[#1A1C1C]">
       {label}
-      {hint && <span className="font-semibold normal-case text-[#657069]">{hint}</span>}
-    </p>
+      {hint && <span className="text-[10px] uppercase tracking-wide text-[#1E4F00]">{hint}</span>}
+    </span>
   );
 };
 

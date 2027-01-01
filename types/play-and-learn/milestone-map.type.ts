@@ -1,28 +1,28 @@
-import type { LucideIcon } from "lucide-react";
-
-export type RegionStatus = "live" | "draft";
+export type PlayLearnVisibility = "live" | "draft";
 
 export interface PlayLearnMilestone {
   id: string;
-  sequence: number;
+  number: number;
   title: string;
   description: string;
-  items: number;
-  configured: boolean;
-  icon: LucideIcon;
   iconName: string;
+  status: PlayLearnVisibility;
+  questionCount: number;
+  /** How many of the four skills students can already get. */
+  publishedSkills: number;
+  visibleToStudents: boolean;
 }
 
 export interface PlayLearnRegion {
   id: string;
-  order: number;
-  theme: string;
+  position: number;
   title: string;
   category: string;
-  capacity: number;
-  status: RegionStatus;
-  icon: LucideIcon;
   iconName: string;
+  capacity: number;
+  status: PlayLearnVisibility;
+  /** Number of its first milestone place on the whole map. */
+  firstNumber: number;
   milestones: PlayLearnMilestone[];
 }
 

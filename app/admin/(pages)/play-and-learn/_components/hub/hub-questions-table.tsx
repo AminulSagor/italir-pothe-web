@@ -1,13 +1,12 @@
-import Link from "next/link";
-import { SlidersHorizontal } from "lucide-react";
+import { PLAY_LEARN_SKILL_META } from "@/constant/play-and-learn.constant";
+import type { QuestionRow } from "@/types/play-and-learn/question-bank.type";
 
-import ToneBadge from "@/components/UI/badges/tone-badge";
-import { getCreateQuestionRoute, PLAY_LEARN_SKILL_META } from "@/constant/play-and-learn.constant";
-import type { HubQuestionRow } from "@/types/play-and-learn/question-bank.type";
+import ManageLink from "../shared/manage-link";
+import PlayBadge from "../shared/play-badge";
 
 interface HubQuestionsTableProps {
   milestoneId: string;
-  rows: HubQuestionRow[];
+  rows: QuestionRow[];
   offset: number;
 }
 
@@ -16,7 +15,7 @@ const HubQuestionsTable = ({ milestoneId, rows, offset }: HubQuestionsTableProps
     <div className="overflow-x-auto">
       <table className="w-full min-w-[720px] text-left text-sm">
         <thead>
-          <tr className="border-y border-[#EEF1EE] bg-[#F7F9F6] text-[10px] font-bold uppercase tracking-wide text-[#3A433C]">
+          <tr className="border-y border-[#D7DCD0] bg-[#F3F4F3] text-[11px] font-bold uppercase tracking-wide text-[#41493B]">
             <th className="w-12 px-5 py-3">#</th>
             <th className="px-3 py-3">Question / Prompt</th>
             <th className="px-3 py-3">Skill</th>
@@ -29,29 +28,23 @@ const HubQuestionsTable = ({ milestoneId, rows, offset }: HubQuestionsTableProps
             const meta = PLAY_LEARN_SKILL_META[row.skill];
 
             return (
-              <tr key={row.id} className="border-b border-[#EEF1EE] hover:bg-[#FAFBFA]">
-                <td className="px-5 py-3 text-xs text-[#657069]">{offset + index + 1}</td>
-                <td className="px-3 py-3 font-semibold text-[#202420]">{row.prompt}</td>
+              <tr key={row.id} className="border-b border-[#D7DCD0] odd:bg-white even:bg-[#F9F9F9]">
+                <td className="px-5 py-3 text-xs text-[#41493B]">{offset + index + 1}</td>
+                <td className="px-3 py-3 font-bold text-[#1A1C1C]">{row.title}</td>
                 <td className="px-3 py-3">
-                  <ToneBadge tone={meta.badgeTone}>{meta.label}</ToneBadge>
+                  <PlayBadge tone={meta.badgeTone}>{meta.label}</PlayBadge>
                 </td>
-                <td className="px-3 py-3 text-xs text-[#657069]">{row.format}</td>
+                <td className="px-3 py-3 text-xs text-[#41493B]">{row.typeLabel}</td>
                 <td className="px-5 py-3 text-right">
-                  <Link
-                    href={getCreateQuestionRoute(milestoneId, row.skill, row.typeId)}
-                    className="inline-flex h-7 items-center gap-1 rounded-full border border-[#DDE3DD] px-3 text-[11px] font-bold text-[#202420] hover:bg-[#F4F7F4]"
-                  >
-                    <SlidersHorizontal className="h-3 w-3" />
-                    Manage
-                  </Link>
+                  <ManageLink milestoneId={milestoneId} question={row} />
                 </td>
               </tr>
             );
           })}
           {rows.length === 0 && (
             <tr>
-              <td colSpan={5} className="px-5 py-10 text-center text-sm text-[#657069]">
-                No questions match your filters.
+              <td colSpan={5} className="px-5 py-10 text-center text-sm text-[#41493B]">
+                No questions found.
               </td>
             </tr>
           )}

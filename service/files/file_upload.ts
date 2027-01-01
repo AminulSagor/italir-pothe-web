@@ -21,7 +21,9 @@ export type FilePurpose =
   | "profile_avatar"
   | "webinar_thumbnail"
   | "cv_template_thumbnail"
-  | "notification_image";
+  | "notification_image"
+  | "play_learn_audio"
+  | "play_learn_image";
 
 export type FileVisibility = "private" | "public";
 export type MediaType = "image" | "audio" | "video" | "pdf";

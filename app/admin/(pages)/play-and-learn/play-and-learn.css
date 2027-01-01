@@ -1,0 +1,16 @@
+/*
+ * globals.css sets the font of form controls and the color of links outside
+ * any layer, which beats every Tailwind class. Give the classes back control.
+ */
+.play-and-learn :is(button, input, textarea, select) {
+    font: revert-layer;
+}
+
+.play-and-learn a {
+    color: revert-layer;
+}
+
+/* Typing boxes show focus on their border and cursor, so the ring is not needed as well. */
+.play-and-learn :is(input, textarea).outline-none:focus-visible {
+    outline: none;
+}

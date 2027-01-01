@@ -1,28 +1,20 @@
 import { notFound } from "next/navigation";
 
+import { isPlayLearnSkill } from "@/constant/play-and-learn.constant";
+
 import QuestionEditorView from "../../../../_components/editor/question-editor-view";
-import { resolveSkillRoute } from "../../../../_utils/route-params.util";
 
 interface CreateQuestionPageProps {
   params: Promise<{ milestoneId: string; skill: string }>;
-  searchParams: Promise<{ type?: string; preview?: string }>;
+  searchParams: Promise<{ type?: string }>;
 }
 
 const CreateQuestionPage = async ({ params, searchParams }: CreateQuestionPageProps) => {
-  const [{ milestoneId, skill }, { type, preview }] = await Promise.all([params, searchParams]);
-  const resolved = resolveSkillRoute(milestoneId, skill);
+  const [{ milestoneId, skill }, { type }] = await Promise.all([params, searchParams]);
 
-  if (!resolved) notFound();
+  if (!isPlayLearnSkill(skill)) notFound();
 
-  return (
-    <QuestionEditorView
-      key={`${resolved}-${preview ?? "new"}`}
-      milestoneId={milestoneId}
-      skill={resolved}
-      typeId={type ?? null}
-      previewRowId={preview ?? null}
-    />
-  );
+  return <QuestionEditorView key={skill} milestoneId={milestoneId} skill={skill} typeId={type} />;
 };
 
 export default CreateQuestionPage;

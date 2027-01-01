@@ -1,29 +1,26 @@
-import { DRAFT_REGION, PLAY_LEARN_REGIONS } from "@/mock/play-and-learn/milestone-map.mock";
 import type { PlayLearnMilestone, PlayLearnRegion } from "@/types/play-and-learn/milestone-map.type";
 
-export interface MilestoneLookup {
+export interface MilestonePlace {
   region: PlayLearnRegion;
   milestone: PlayLearnMilestone;
 }
 
-export const findRegion = (regionId: string): PlayLearnRegion | undefined =>
-  regionId === DRAFT_REGION.id
-    ? DRAFT_REGION
-    : PLAY_LEARN_REGIONS.find((region) => region.id === regionId);
-
-export const findMilestone = (milestoneId: string): MilestoneLookup | undefined => {
-  for (const region of PLAY_LEARN_REGIONS) {
+export const findMilestone = (regions: PlayLearnRegion[], milestoneId: string): MilestonePlace | undefined => {
+  for (const region of regions) {
     const milestone = region.milestones.find((item) => item.id === milestoneId);
     if (milestone) return { region, milestone };
   }
   return undefined;
 };
 
-export const countConfigured = (region: PlayLearnRegion): number =>
-  region.milestones.filter((milestone) => milestone.configured).length;
+/** Numbers of the places of a region that have no milestone yet. */
+export const getReservedNumbers = (region: PlayLearnRegion): number[] =>
+  Array.from(
+    { length: Math.max(0, region.capacity - region.milestones.length) },
+    (_, index) => region.firstNumber + region.milestones.length + index,
+  );
 
-export const getAreaLabel = (region: PlayLearnRegion): string =>
-  `Area ${region.order} · ${region.category}`;
+export const getAreaLabel = (region: PlayLearnRegion): string => `Area ${region.position} · ${region.category}`;
 
 export const getMilestoneLabel = (milestone: PlayLearnMilestone): string =>
-  `Milestone ${milestone.sequence} · ${milestone.title}`;
+  `Milestone ${milestone.number} · ${milestone.title}`;

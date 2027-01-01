@@ -1,7 +1,4 @@
-import { notFound } from "next/navigation";
-
-import MilestoneFormView from "../../../_components/milestone/milestone-form-view";
-import { findMilestone } from "../../../_utils/milestone-lookup.util";
+import MilestoneConfigView from "../../../_components/milestone/milestone-config-view";
 
 interface ConfigureMilestonePageProps {
   params: Promise<{ milestoneId: string }>;
@@ -9,11 +6,8 @@ interface ConfigureMilestonePageProps {
 
 const ConfigureMilestonePage = async ({ params }: ConfigureMilestonePageProps) => {
   const { milestoneId } = await params;
-  const lookup = findMilestone(milestoneId);
 
-  if (!lookup) notFound();
-
-  return <MilestoneFormView key={milestoneId} mode="edit" regionId={lookup.region.id} milestoneId={milestoneId} />;
+  return <MilestoneConfigView key={milestoneId} milestoneId={milestoneId} />;
 };
 
 export default ConfigureMilestonePage;

@@ -2,54 +2,55 @@
 
 import LabeledField from "@/components/UI/inputs/labeled-field";
 import LabeledSelect from "@/components/UI/inputs/labeled-select";
+import { VISIBILITY_OPTIONS } from "@/constant/play-and-learn.constant";
 import type { RegionFormValues } from "@/schema/play-and-learn/region.schema";
 
 interface RegionDetailsCardProps {
-  title: string;
-  badge: string;
+  isEdit: boolean;
+  /** Milestones that already exist. The region cannot become smaller. */
+  usedPlaces: number;
   values: RegionFormValues;
   onChange: (patch: Partial<RegionFormValues>) => void;
-  labels: { title: string; category: string; capacity: string; status: string };
 }
 
-const RegionDetailsCard = ({ title, badge, values, onChange, labels }: RegionDetailsCardProps) => {
+const RegionDetailsCard = ({ isEdit, usedPlaces, values, onChange }: RegionDetailsCardProps) => {
   return (
-    <section className="rounded-3xl border border-[#EEF1EE] bg-white p-5 shadow-sm">
+    <section className="rounded-3xl border border-[#D7DCD0] bg-white p-5 shadow-sm">
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-bold text-[#202420]">{title}</h2>
-        <span className="text-[10px] font-bold uppercase tracking-wide text-[#3F7A12]">{badge}</span>
+        <h2 className="text-lg font-bold text-[#1A1C1C]">{isEdit ? "Region Configuration" : "Region Details"}</h2>
+        <span className="text-[10px] font-bold uppercase tracking-wide text-[#2B6C00]">
+          {isEdit ? "Customizable" : "Required"}
+        </span>
       </div>
       <div className="mt-4 space-y-4">
         <LabeledField
-          label={labels.title}
+          label={isEdit ? "Region Display Name" : "Region Title"}
           value={values.title}
+          maxLength={120}
           onChange={(event) => onChange({ title: event.target.value })}
           placeholder="e.g. Mercato & Botteghe"
         />
         <LabeledField
-          label={labels.category}
+          label={isEdit ? "Custom Category Tag" : "Scenario Category Tag"}
           value={values.category}
+          maxLength={60}
           onChange={(event) => onChange({ category: event.target.value })}
           placeholder="e.g. Shopping & Markets"
         />
         <div className="grid gap-3 sm:grid-cols-2">
           <LabeledSelect
-            label={labels.capacity}
+            label={isEdit ? "Milestone Capacity" : "Target Milestones"}
             value={String(values.capacity)}
             onChange={(event) => onChange({ capacity: Number(event.target.value) })}
-            options={[
-              { value: "2", label: "2 Milestone Nodes" },
-              { value: "3", label: "3 Milestone Nodes" },
-            ]}
+            options={[2, 3]
+              .filter((capacity) => capacity >= usedPlaces)
+              .map((capacity) => ({ value: String(capacity), label: `${capacity} Milestone Nodes` }))}
           />
           <LabeledSelect
-            label={labels.status}
+            label={isEdit ? "Publishing Status" : "Initial Status"}
             value={values.status}
             onChange={(event) => onChange({ status: event.target.value === "live" ? "live" : "draft" })}
-            options={[
-              { value: "draft", label: "Draft (Admin Only)" },
-              { value: "live", label: "Live (Learners)" },
-            ]}
+            options={VISIBILITY_OPTIONS}
           />
         </div>
       </div>

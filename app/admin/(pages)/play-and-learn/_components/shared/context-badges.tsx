@@ -1,27 +1,31 @@
-import { Flag, Map, TriangleAlert } from "lucide-react";
+import { Flag, Map } from "lucide-react";
+
+import { getAreaLabel, getMilestoneLabel, type MilestonePlace } from "../../_utils/milestone-lookup.util";
 
 interface ContextBadgesProps {
-  area: string;
-  milestone: string;
-  draftNotice?: string;
+  place: MilestonePlace;
+  notice?: { label: string; waiting: boolean };
 }
 
-const ContextBadges = ({ area, milestone, draftNotice }: ContextBadgesProps) => {
+const SHAPE =
+  "inline-flex h-7 items-center gap-1.5 rounded-full border px-3 text-[10px] font-bold uppercase tracking-wide";
+
+const ContextBadges = ({ place, notice }: ContextBadgesProps) => {
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      {draftNotice && (
-        <span className="inline-flex h-7 items-center gap-1.5 rounded-full bg-[#FEF6D8] px-3 text-[10px] font-bold uppercase tracking-wide text-[#8A6A00]">
-          <TriangleAlert className="h-3 w-3" />
-          {draftNotice}
+    <div className="flex flex-wrap items-center gap-1.5">
+      {notice && (
+        <span className={`${SHAPE} border-[#C1C9B6] bg-[#EBECE9] text-[#41493B]`}>
+          <span className={`h-1.5 w-1.5 rounded-full ${notice.waiting ? "bg-[#EAB308]" : "bg-[#2B6C00]"}`} />
+          {notice.label}
         </span>
       )}
-      <span className="inline-flex h-7 items-center gap-1.5 rounded-full border border-[#DDE3DD] bg-white px-3 text-[10px] font-bold uppercase tracking-wide text-[#202420]">
+      <span className={`${SHAPE} border-[#D7DCD0] bg-white text-[#1A1C1C]`}>
         <Map className="h-3 w-3" />
-        {area}
+        {getAreaLabel(place.region)}
       </span>
-      <span className="inline-flex h-7 items-center gap-1.5 rounded-full bg-[#202420] px-3 text-[10px] font-bold uppercase tracking-wide text-white">
+      <span className={`${SHAPE} border-[#1A1C1C] bg-[#1A1C1C] text-white`}>
         <Flag className="h-3 w-3" />
-        {milestone}
+        {getMilestoneLabel(place.milestone)}
       </span>
     </div>
   );

@@ -1,7 +1,4 @@
-import { notFound } from "next/navigation";
-
-import RegionFormView from "../../_components/region/region-form-view";
-import { findRegion } from "../../_utils/milestone-lookup.util";
+import RegionConfigView from "../../_components/region/region-config-view";
 
 interface RegionConfigPageProps {
   params: Promise<{ regionId: string }>;
@@ -9,11 +6,8 @@ interface RegionConfigPageProps {
 
 const RegionConfigPage = async ({ params }: RegionConfigPageProps) => {
   const { regionId } = await params;
-  const region = findRegion(regionId);
 
-  if (!region) notFound();
-
-  return <RegionFormView key={region.id} mode="edit" regionId={region.id} />;
+  return <RegionConfigView key={regionId} regionId={regionId} />;
 };
 
 export default RegionConfigPage;

@@ -1,53 +1,72 @@
 "use client";
 
-import { useState } from "react";
+import type { FormBlock } from "@/types/play-and-learn/question-editor.type";
 
-import ToneBadge from "@/components/UI/badges/tone-badge";
-import type { EditorQuestion } from "@/types/play-and-learn/question-editor.type";
+import { useListField } from "../../../_hooks/use-question-form";
+import { LETTERS, plural } from "../../../_utils/question-text.util";
+import PlayBadge from "../../shared/play-badge";
+import CorrectRadio from "./correct-radio";
+import { getRowClasses, ROW_INPUT_CLASSES } from "./field-styles";
 
-interface QuestionsBlockProps {
-  questions: EditorQuestion[];
+interface QuestionItem {
+  question: string;
+  options: string[];
+  correctIndex: number;
 }
 
-const QuestionsBlock = ({ questions }: QuestionsBlockProps) => {
-  const [items, setItems] = useState(questions);
+interface QuestionsBlockProps {
+  block: Extract<FormBlock, { kind: "questions" }>;
+}
 
-  const update = (id: string, patch: Partial<EditorQuestion>) =>
-    setItems((current) => current.map((question) => (question.id === id ? { ...question, ...patch } : question)));
+const QuestionsBlock = ({ block }: QuestionsBlockProps) => {
+  const { items, updateItem } = useListField<QuestionItem>(block.name);
 
   return (
     <div className="space-y-3">
-      {items.map((question, index) => (
-        <div key={question.id} className="space-y-2 rounded-2xl border border-[#E4E9E4] bg-[#FAFBFA] p-3">
+      {items.map((item, index) => (
+        <div key={index} className="space-y-2 rounded-2xl border border-[#C1C9B6] bg-[#F3F4F3] p-3">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold uppercase tracking-wide text-[#3A433C]">Question {index + 1}</span>
-            <ToneBadge tone="lime">{question.options.length} Options</ToneBadge>
+            <span className="text-xs font-bold uppercase text-[#1E4F00]">
+              Question {index + 1} of {items.length}
+            </span>
+            <PlayBadge>{plural(item.options.length, "option")}</PlayBadge>
           </div>
           <input
-            value={question.prompt}
-            onChange={(event) => update(question.id, { prompt: event.target.value })}
-            className="h-9 w-full rounded-lg border border-[#DDE3DD] bg-white px-2.5 text-xs font-semibold outline-none focus:border-[#2E5A12]"
+            aria-label={`Question ${index + 1}`}
+            value={item.question}
+            maxLength={300}
+            placeholder={index === 0 ? "e.g. Da quale stazione parte il treno?" : "e.g. Quanto dura il viaggio?"}
+            onChange={({ target: { value } }) => updateItem(index, (current) => ({ ...current, question: value }))}
+            className={ROW_INPUT_CLASSES}
           />
           <div className="grid gap-2 sm:grid-cols-3">
-            {question.options.map((option) => {
-              const isCorrect = option.id === question.correctId;
+            {item.options.map((option, position) => {
+              const isCorrect = item.correctIndex === position;
 
               return (
-                <button
-                  key={option.id}
-                  type="button"
-                  onClick={() => update(question.id, { correctId: option.id })}
-                  className={`flex h-9 items-center gap-2 rounded-lg border px-2.5 text-left text-xs ${
-                    isCorrect
-                      ? "border-2 border-[#2E5A12] bg-[#C8F5A0] font-bold text-[#1F3D0C]"
-                      : "border-[#DDE3DD] bg-white text-[#202420]"
-                  }`}
+                <div
+                  key={position}
+                  className={`flex items-center gap-2 rounded-lg p-1.5 pl-2 ${getRowClasses(isCorrect)}`}
                 >
-                  <span
-                    className={`h-3 w-3 shrink-0 rounded-full border-2 ${isCorrect ? "border-[#2E5A12] bg-[#2E5A12]" : "border-[#C9D1CA]"}`}
+                  <CorrectRadio
+                    checked={isCorrect}
+                    label={`Mark ${LETTERS[position]} as correct`}
+                    onSelect={() => updateItem(index, (current) => ({ ...current, correctIndex: position }))}
                   />
-                  <span className="truncate">{option.text}</span>
-                </button>
+                  <input
+                    aria-label={`Question ${index + 1} option ${LETTERS[position]}`}
+                    value={option}
+                    maxLength={300}
+                    placeholder={`Option ${LETTERS[position]}`}
+                    onChange={({ target: { value } }) =>
+                      updateItem(index, (current) => ({
+                        ...current,
+                        options: current.options.map((text, place) => (place === position ? value : text)),
+                      }))
+                    }
+                    className="h-7 w-full min-w-0 rounded bg-white px-2 text-xs text-[#1A1C1C] outline-none placeholder:text-[#8B9484]"
+                  />
+                </div>
               );
             })}
           </div>

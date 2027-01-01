@@ -8,7 +8,6 @@ export interface LibraryIcon {
 export interface IconCategory {
   id: string;
   label: string;
-  total: number;
   icon: LucideIcon;
   icons: LibraryIcon[];
 }
