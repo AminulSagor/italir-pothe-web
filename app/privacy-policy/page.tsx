@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { LegalDocumentPage } from "@/components/legal/legal-document-page";
 import { privacyPolicy } from "@/components/legal/legal-content";
+import { ScrollToHash } from "@/components/legal/scroll-to-hash";
 import { PublicPageShell } from "@/components/public/layout/public-page-shell";
 
 export const metadata: Metadata = {
@@ -23,7 +24,12 @@ export default async function PrivacyPolicyPage({
   const params = await searchParams;
   const isEmbedded = params.embedded === "true";
 
-  const document = <LegalDocumentPage document={privacyPolicy} />;
+  const document = (
+    <>
+      <ScrollToHash />
+      <LegalDocumentPage document={privacyPolicy} />
+    </>
+  );
 
   if (isEmbedded) {
     return <main>{document}</main>;
