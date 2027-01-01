@@ -1,7 +1,15 @@
+export type LegalSubsection = {
+  /** HTML id, so a link can open this part directly. */
+  id: string;
+  title: string;
+  paragraphs: string[];
+};
+
 export type LegalSection = {
   title: string;
   paragraphs?: string[];
   bullets?: string[];
+  subsections?: LegalSubsection[];
 };
 
 export type LegalDocument = {
@@ -18,7 +26,7 @@ export const supportEmail =
 
 export const privacyPolicy: LegalDocument = {
   title: "Privacy Policy",
-  effectiveDate: "Effective July 23, 2026 · Last updated November 29, 2026",
+  effectiveDate: "Effective July 23, 2026 · Last updated January 1, 2027",
   introduction:
     "Italir Pothe respects your privacy. This Privacy Policy explains how Italir Pothe collects, uses, stores, protects and shares information when you use the Italir Pothe mobile application, public website, backend services, courses, AI learning tools, messaging, calls, webinars, CV tools, examinations, certificates, rewards, purchases, customer support and related services. In this Privacy Policy, “Italir Pothe,” “we,” “us,” and “our” refer to the operator of the Italir Pothe service.",
 
@@ -305,6 +313,24 @@ export const privacyPolicy: LegalDocument = {
         "Advertisement requests, impressions, views, clicks, rewarded-video completion and other interactions.",
         "Application and SDK diagnostics, performance information, crash information and fraud-prevention signals.",
         "Consent choices and signals used to determine whether advertising may be requested or personalized.",
+      ],
+    },
+    {
+      title: "2.14 Facebook, Messenger and WhatsApp messages and comments",
+      paragraphs: [
+        "When you send a message to the Italir Pothe Facebook Page or to our WhatsApp business number, or comment on one of our Facebook posts, an automated assistant may read your message or comment to find the right answer and reply to you.",
+        "The assistant does not save the text of your message or comment. It saves only technical identifiers (for example a message ID, a comment ID or an ID for your chat), the topic it last answered, how many AI replies were sent that day, and whether a member of our team is already replying. For WhatsApp, it does not save your phone number, only a code made from it. These records are deleted automatically, usually within 24 hours and at the latest after 7 days.",
+        "For some messages, the assistant uses Google's Gemini AI to write the reply. In that case the text of your message and, on Messenger, a few recent messages from the same chat are sent to Google. Email addresses and long numbers, such as phone numbers, are hidden first. We ask Google not to store the conversation for later use; Google may still keep data for a limited time for safety and legal reasons under its own terms. Comments are not sent to Gemini.",
+        "The assistant runs on Cloudflare. Your messages and comments also remain on Facebook or WhatsApp, where our team can read and answer them.",
+      ],
+      subsections: [
+        {
+          id: "facebook-data-deletion",
+          title: "Facebook data deletion",
+          paragraphs: [
+            'To ask us to delete data connected with your Facebook or WhatsApp messages or comments, write to hello@italirpothe.com with the subject "Facebook data deletion" and tell us the name of your Facebook profile or, for WhatsApp, the phone number you used.',
+          ],
+        },
       ],
     },
     {

@@ -132,6 +132,27 @@ export function LegalDocumentPage({
                     ))}
                   </ul>
                 ) : null}
+
+                {section.subsections?.map((subsection) => (
+                  <div
+                    key={subsection.id}
+                    id={subsection.id}
+                    className="mt-8 scroll-mt-28"
+                  >
+                    <h3 className="text-balance text-lg font-black text-brand-700 sm:text-xl">
+                      {subsection.title}
+                    </h3>
+
+                    {subsection.paragraphs.map((paragraph, paragraphIndex) => (
+                      <p
+                        key={`${subsection.id}-paragraph-${paragraphIndex}`}
+                        className="mt-4 text-pretty leading-7 text-text-secondary"
+                      >
+                        {paragraph}
+                      </p>
+                    ))}
+                  </div>
+                ))}
               </section>
             ))}
           </article>
