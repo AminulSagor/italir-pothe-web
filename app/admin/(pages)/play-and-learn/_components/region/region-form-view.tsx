@@ -120,7 +120,7 @@ const RegionFormView = ({ region }: RegionFormViewProps) => {
           title={region ? "Scenario Icon Customization" : "Scenario Icon Library"}
           searchPlaceholder="Search scenario icons (e.g. train, coffee, hospital, wallet)"
           selectedName={values.iconName}
-          onSelect={(icon) => setValues((current) => ({ ...current, iconName: icon.name }))}
+          onSelect={(iconName) => setValues((current) => ({ ...current, iconName }))}
         />
       </div>
     </div>

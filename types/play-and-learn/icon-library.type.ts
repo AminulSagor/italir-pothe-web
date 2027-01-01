@@ -1,13 +1,14 @@
-import type { LucideIcon } from "lucide-react";
-
 export interface LibraryIcon {
   name: string;
-  icon: LucideIcon;
+  /** Characters of the icon font. */
+  filled: string;
+  outlined: string;
 }
 
 export interface IconCategory {
   id: string;
   label: string;
-  icon: LucideIcon;
+  /** Name of the icon next to the label. */
+  iconName: string;
   icons: LibraryIcon[];
 }

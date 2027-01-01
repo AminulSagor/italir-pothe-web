@@ -137,7 +137,7 @@ const MilestoneFormView = ({ region, milestoneId, onSaved }: MilestoneFormViewPr
           title="Milestone Icon Customization"
           searchPlaceholder="Search milestone icons (e.g. train, coffee, hospital, wallet)"
           selectedName={values.iconName}
-          onSelect={(icon) => updateValues({ iconName: icon.name })}
+          onSelect={(iconName) => updateValues({ iconName })}
         />
       </div>
     </div>
