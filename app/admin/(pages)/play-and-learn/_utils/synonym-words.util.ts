@@ -6,7 +6,8 @@ import { readBlanks, readList, readText } from "./question-text.util";
 export interface SynonymWord {
   word: string;
   options: string[];
-  correctIndex: number;
+  /** Empty when a CSV file did not name the correct one. */
+  correctIndex: number | null;
 }
 
 const createWord = (word: string): SynonymWord => ({ word, options: ["", "", "", ""], correctIndex: 0 });
@@ -53,7 +54,7 @@ export const readSavedSynonyms = (content: QuestionContent): QuestionContent => 
       return {
         ...empty,
         options: empty.options.map((text, position) => entry?.options[position] ?? text),
-        correctIndex: entry?.correctIndex ?? 0,
+        correctIndex: entry ? entry.correctIndex : 0,
       };
     }),
   };

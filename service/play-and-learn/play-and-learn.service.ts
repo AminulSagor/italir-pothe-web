@@ -7,6 +7,7 @@ import {
   uploadToSignedUrl,
   type UploadProgressCallback,
 } from "@/service/files/file_upload";
+import type { BulkRowCheck } from "@/types/play-and-learn/bulk-upload.type";
 import type { PlayLearnRegion } from "@/types/play-and-learn/milestone-map.type";
 import type {
   MilestoneHub,
@@ -19,13 +20,14 @@ import type {
   SkillQuestionPage,
   SkillTrail,
 } from "@/types/play-and-learn/question-bank.type";
+import type { StudentListParams, StudentProgressPage } from "@/types/play-and-learn/student-progress.type";
 
 const BASE = "/admin/play-learn";
 
 const skillPath = (milestoneId: string, skill: PlayLearnSkill) =>
   `${BASE}/milestones/${milestoneId}/skills/${skill}`;
 
-const toQuery = (params: QuestionListParams): string => {
+const toQuery = (params: QuestionListParams | StudentListParams): string => {
   const query = new URLSearchParams();
 
   Object.entries(params).forEach(([key, value]) => {
@@ -76,6 +78,19 @@ export const createQuestion = (
   skill: PlayLearnSkill,
   payload: SaveQuestionPayload & { type: string },
 ) => serviceClient.post<QuestionDetails>(`${skillPath(milestoneId, skill)}/questions`, payload);
+
+type NewQuestion = SaveQuestionPayload & { type: string };
+
+export const checkQuestions = async (skill: PlayLearnSkill, questions: Omit<NewQuestion, "status">[]) =>
+  (await serviceClient.post<{ rows: BulkRowCheck[] }>(`${BASE}/skills/${skill}/questions/check`, { questions })).rows;
+
+export const createQuestions = (milestoneId: string, skill: PlayLearnSkill, questions: NewQuestion[]) =>
+  serviceClient.post<{ created: number; trail: SkillTrail }>(`${skillPath(milestoneId, skill)}/questions/bulk`, {
+    questions,
+  });
+
+export const getStudentProgress = (params: StudentListParams) =>
+  serviceClient.get<StudentProgressPage>(`${BASE}/students?${toQuery(params)}`);
 
 export const updateQuestion = (questionId: string, payload: SaveQuestionPayload) =>
   serviceClient.put<QuestionDetails>(`${BASE}/questions/${questionId}`, payload);

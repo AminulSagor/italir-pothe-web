@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
-import { CircleCheck, Info, TriangleAlert } from "lucide-react";
+import { ArrowLeft, CircleCheck, Info, TriangleAlert } from "lucide-react";
 
 import ConfirmActionDialog from "@/components/UI/dialogs/confirm-action-dialog";
 import {
@@ -36,12 +36,25 @@ import FeedbackCard, { type FeedbackValues } from "./feedback-card";
 import FormBlock from "./form-block";
 import QuestionTypeTabs from "./question-type-tabs";
 
+type EditedValues = Pick<QuestionDetails, "content" | "correctFeedback" | "incorrectFeedback" | "files">;
+
+/** Editing a row of a CSV file, which is not in the question bank yet. */
+export interface BulkRowEditing {
+  typeId: string;
+  values: EditedValues;
+  strip: ReactNode;
+  /** Returns what must be fixed first, or nothing when the row was changed. */
+  onSave: (values: EditedValues) => Promise<string[]>;
+  onClose: () => void;
+}
+
 interface QuestionEditorProps {
   place: MilestonePlace;
   skill: PlayLearnSkill;
   /** Left out for a new question. */
   question?: QuestionDetails;
   initialTypeId?: string;
+  bulkRow?: BulkRowEditing;
 }
 
 const EMPTY_FEEDBACK: FeedbackValues = { correctFeedback: "", incorrectFeedback: "" };
@@ -53,21 +66,25 @@ const readProblems = (error: unknown): string[] => {
   return [error instanceof Error ? error.message : "The question could not be saved."];
 };
 
-const QuestionEditor = ({ place, skill, question, initialTypeId }: QuestionEditorProps) => {
+const QuestionEditor = ({ place, skill, question, initialTypeId, bulkRow }: QuestionEditorProps) => {
   const router = useRouter();
   const milestoneId = place.milestone.id;
   const meta = PLAY_LEARN_SKILL_META[skill];
   const bankRoute = getSkillBankRoute(milestoneId, skill);
 
-  const [form, setForm] = useState(() => findQuestionForm(skill, question?.type ?? initialTypeId ?? null));
-  const [content, setContent] = useState(() => (question ? toFormContent(form, question.content) : form.initial));
+  const saved = question ?? bulkRow?.values;
+
+  const [form, setForm] = useState(() =>
+    findQuestionForm(skill, question?.type ?? bulkRow?.typeId ?? initialTypeId ?? null),
+  );
+  const [content, setContent] = useState(() => (saved ? toFormContent(form, saved.content) : form.initial));
   const [feedback, setFeedback] = useState<FeedbackValues>(() =>
-    question
-      ? { correctFeedback: question.correctFeedback, incorrectFeedback: question.incorrectFeedback }
+    saved
+      ? { correctFeedback: saved.correctFeedback, incorrectFeedback: saved.incorrectFeedback }
       : EMPTY_FEEDBACK,
   );
   const [files, setFiles] = useState<Record<string, QuestionFile>>(() =>
-    Object.fromEntries((question?.files ?? []).map((file) => [file.fileId, file])),
+    Object.fromEntries((saved?.files ?? []).map((file) => [file.fileId, file])),
   );
   const [uploads, setUploads] = useState(0);
   const [isDirty, setIsDirty] = useState(false);
@@ -107,13 +124,26 @@ const QuestionEditor = ({ place, skill, question, initialTypeId }: QuestionEdito
       router.replace(getCreateQuestionRoute(milestoneId, skill, next.id), { scroll: false });
     });
 
+  const saveRow = async (row: BulkRowEditing) => {
+    setIsSaving(true);
+    setProblems([]);
+    try {
+      setProblems(
+        await row.onSave({ content: toSavedContent(form, content), ...feedback, files: Object.values(files) }),
+      );
+    } catch (error) {
+      setProblems(readProblems(error));
+    }
+    setIsSaving(false);
+  };
+
   const save = async (status: QuestionStatus) => {
     const payload = { content: toSavedContent(form, content), ...feedback, status };
 
     setIsSaving(true);
     setProblems([]);
     try {
-      const saved = question
+      const result = question
         ? await updateQuestion(question.id, payload)
         : await createQuestion(milestoneId, skill, { type: form.id, ...payload });
 
@@ -121,7 +151,7 @@ const QuestionEditor = ({ place, skill, question, initialTypeId }: QuestionEdito
       toast.success(
         status === "draft"
           ? `${form.label} saved as draft`
-          : saved.trail.passMarkConfirmed
+          : result.trail.passMarkConfirmed
             ? `${form.label} question saved`
             : `${form.label} question saved. Confirm the pass mark before publishing.`,
       );
@@ -162,18 +192,27 @@ const QuestionEditor = ({ place, skill, question, initialTypeId }: QuestionEdito
             { label: "Milestone Map", href: PLAY_LEARN_ROUTE },
             { label: "Skill Editor Hub", href: getSkillHubRoute(milestoneId) },
             { label: `${meta.bankLabel} Question Bank`, href: bankRoute },
-            { label: question ? "Edit Question" : "Create Questions" },
+            { label: bulkRow ? "Bulk Upload Preview" : question ? "Edit Question" : "Create Questions" },
           ]}
         />
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <BackPill href={bankRoute} label={`Back to ${meta.bankLabel} QB`} />
+          {bulkRow ? (
+            <PillButton tone="light" size="sm" disabled={isBusy} onClick={() => warning.requestAction(bulkRow.onClose)}>
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Back to Preview
+            </PillButton>
+          ) : (
+            <BackPill href={bankRoute} label={`Back to ${meta.bankLabel} QB`} />
+          )}
           <ContextBadges place={place} />
         </div>
 
+        {bulkRow?.strip}
+
         <div>
           <h1 className="flex flex-wrap items-center gap-2 text-2xl font-bold text-[#1A1C1C] md:text-3xl">
-            {question ? "Edit Question" : "Create Questions"}
+            {saved ? "Edit Question" : "Create Questions"}
             <span className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[#2B6C00] bg-[#ADF683] px-4 text-xs font-bold text-[#1E4F00]">
               <form.icon className="h-4 w-4" />
               {form.label}
@@ -192,7 +231,7 @@ const QuestionEditor = ({ place, skill, question, initialTypeId }: QuestionEdito
         <QuestionTypeTabs
           forms={QUESTION_FORMS[skill]}
           activeId={form.id}
-          locked={question !== undefined || isBusy}
+          locked={saved !== undefined || isBusy}
           onChange={changeType}
         />
 
@@ -256,12 +295,18 @@ const QuestionEditor = ({ place, skill, question, initialTypeId }: QuestionEdito
               <span className="font-bold text-[#1A1C1C]">{form.label}</span>
             </span>
             <div className="flex items-center gap-2">
-              <PillButton tone="light" disabled={isBusy} onClick={() => save("draft")}>
-                Save as Draft
-              </PillButton>
-              <PillButton tone="forest" disabled={isBusy} onClick={() => save("active")}>
+              {!bulkRow && (
+                <PillButton tone="light" disabled={isBusy} onClick={() => save("draft")}>
+                  Save as Draft
+                </PillButton>
+              )}
+              <PillButton
+                tone="forest"
+                disabled={isBusy}
+                onClick={() => (bulkRow ? saveRow(bulkRow) : save("active"))}
+              >
                 <CircleCheck className="h-4 w-4" />
-                Save Question
+                {bulkRow ? "Save Row" : "Save Question"}
               </PillButton>
             </div>
           </div>

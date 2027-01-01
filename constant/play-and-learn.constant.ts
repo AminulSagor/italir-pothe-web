@@ -113,13 +113,6 @@ export const getEditQuestionRoute = (milestoneId: string, skill: PlayLearnSkill,
 export const getBulkUploadRoute = (milestoneId: string, skill: PlayLearnSkill): string =>
   `${getSkillBankRoute(milestoneId, skill)}/bulk-upload`;
 
-export const getBulkPreviewRoute = (
-  milestoneId: string,
-  skill: PlayLearnSkill,
-  typeId: string,
-  rowId: string,
-): string => `${getSkillBankRoute(milestoneId, skill)}/create?type=${typeId}&preview=${rowId}`;
-
 export const VISIBILITY_OPTIONS = [
   { value: "draft", label: "Draft (Admin Only)" },
   { value: "live", label: "Live (Learners)" },

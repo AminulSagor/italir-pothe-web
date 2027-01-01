@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { CircleCheck, FilePenLine, FileUp, Lock, Plus, Rocket, Settings, TriangleAlert } from "lucide-react";
 
@@ -8,6 +9,7 @@ import ConfirmActionDialog from "@/components/UI/dialogs/confirm-action-dialog";
 import FilterChips from "@/components/UI/filters/filter-chips";
 import SearchInput from "@/components/UI/inputs/search-input";
 import {
+  getBulkUploadRoute,
   getCreateQuestionRoute,
   getSkillHubRoute,
   PLAY_LEARN_ROUTE,
@@ -25,7 +27,9 @@ import { QUESTION_FORMS } from "../../_forms";
 import { useDebouncedValue } from "../../_hooks/use-debounced-value";
 import { useMilestonePlace } from "../../_hooks/use-milestone-place";
 import { useRemoteData } from "../../_hooks/use-remote-data";
+import { keepBulkBatch } from "../../_utils/bulk-batch.util";
 import { getAreaLabel, getMilestoneLabel } from "../../_utils/milestone-lookup.util";
+import CsvImportDialog from "../bulk/csv-import-dialog";
 import BackPill from "../shared/back-pill";
 import BreadcrumbTrail from "../shared/breadcrumb-trail";
 import ContextBadges from "../shared/context-badges";
@@ -54,6 +58,7 @@ const getNotice = (trail: SkillTrail) => {
 };
 
 const SkillBankView = ({ milestoneId, skill }: SkillBankViewProps) => {
+  const router = useRouter();
   const meta = PLAY_LEARN_SKILL_META[skill];
   const types = QUESTION_FORMS[skill];
 
@@ -63,6 +68,7 @@ const SkillBankView = ({ milestoneId, skill }: SkillBankViewProps) => {
   const [page, setPage] = useState(1);
   const search = useDebouncedValue(query.trim());
 
+  const [importOpen, setImportOpen] = useState(false);
   const [passGoalOpen, setPassGoalOpen] = useState(false);
   const [pendingDelete, setPendingDelete] = useState<QuestionRow | null>(null);
   const [isSaving, setIsSaving] = useState(false);
@@ -159,7 +165,7 @@ const SkillBankView = ({ milestoneId, skill }: SkillBankViewProps) => {
             Pass Mark{trail.passMarkConfirmed && ` ${trail.passMark}/${trail.activeCount}`}
             <Settings className="h-3.5 w-3.5" />
           </PillButton>
-          <PillButton tone="lime" size="sm" disabled title="CSV upload is not ready yet">
+          <PillButton tone="lime" size="sm" onClick={() => setImportOpen(true)}>
             <FileUp className="h-4 w-4" />
             Bulk
           </PillButton>
@@ -252,6 +258,19 @@ const SkillBankView = ({ milestoneId, skill }: SkillBankViewProps) => {
           </div>
         )}
       </section>
+
+      {importOpen && (
+        <CsvImportDialog
+          milestoneId={milestoneId}
+          skill={skill}
+          milestoneTitle={milestone.title}
+          onClose={() => setImportOpen(false)}
+          onImport={(batch) => {
+            keepBulkBatch(batch);
+            router.push(getBulkUploadRoute(milestoneId, skill));
+          }}
+        />
+      )}
 
       {passGoalOpen && (
         <PassGoalDialog

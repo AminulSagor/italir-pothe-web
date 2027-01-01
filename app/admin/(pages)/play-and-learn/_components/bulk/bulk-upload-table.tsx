@@ -1,119 +1,160 @@
-import Link from "next/link";
-import { ArrowRight, CloudUpload, Eye, Image as ImageIcon, Play, Trash2, X } from "lucide-react";
+import { ArrowRight, AudioLines, Eye, Image as ImageIcon, Trash2 } from "lucide-react";
 
-import ToneBadge from "@/components/UI/badges/tone-badge";
-import { getBulkPreviewRoute } from "@/constant/play-and-learn.constant";
-import type { BulkUploadRow } from "@/types/play-and-learn/bulk-upload.type";
-import type { PlayLearnSkill } from "@/types/play-and-learn/question-bank.type";
+import type { BulkRowStatus, BulkUploadRow } from "@/types/play-and-learn/bulk-upload.type";
+import type { PlayLearnSkill, QuestionContent, QuestionFile } from "@/types/play-and-learn/question-bank.type";
+
+import { findQuestionForm } from "../../_forms";
+import { getBulkRowProblems, getBulkRowStatus } from "../../_utils/bulk-rows.util";
+import PlayBadge, { type PlayBadgeTone } from "../shared/play-badge";
+import BulkAudioCell from "./bulk-audio-cell";
 
 interface BulkUploadTableProps {
-  milestoneId: string;
   skill: PlayLearnSkill;
   rows: BulkUploadRow[];
-  showAudio: boolean;
-  onAttachAudio: (row: BulkUploadRow) => void;
-  onRemoveAudio: (row: BulkUploadRow) => void;
+  files: Record<string, QuestionFile>;
+  showMedia: boolean;
+  disabled: boolean;
+  /** A row cannot be edited while a file is still on its way to it. */
+  isUploading: boolean;
+  onUploadStart: () => void;
+  onUploadEnd: () => void;
+  onAudioChange: (row: BulkUploadRow, file: QuestionFile | null) => void;
+  onEdit: (row: BulkUploadRow) => void;
   onDelete: (row: BulkUploadRow) => void;
 }
 
+const STATUS: Record<BulkRowStatus, { label: string; tone: PlayBadgeTone }> = {
+  ready: { label: "Ready", tone: "bright" },
+  draft: { label: "Draft", tone: "orange" },
+  fix: { label: "Fix", tone: "dark" },
+};
+
+const VISIBLE_PROBLEMS = 2;
+
+const hasFile = (content: QuestionContent, name: string): boolean =>
+  name in content ||
+  Object.values(content).some(
+    (value) => Array.isArray(value) && value.some((item) => item && typeof item === "object" && name in item),
+  );
+
 const BulkUploadTable = ({
-  milestoneId,
   skill,
   rows,
-  showAudio,
-  onAttachAudio,
-  onRemoveAudio,
+  files,
+  showMedia,
+  disabled,
+  isUploading,
+  onUploadStart,
+  onUploadEnd,
+  onAudioChange,
+  onEdit,
   onDelete,
 }: BulkUploadTableProps) => {
   return (
     <div className="overflow-x-auto">
       <table className="w-full min-w-[860px] text-left text-sm">
         <thead>
-          <tr className="border-y border-[#EEF1EE] bg-[#F7F9F6] text-[10px] font-bold uppercase tracking-wide text-[#3A433C]">
-            <th className="w-12 px-5 py-3">#</th>
+          <tr className="border-y border-[#D7DCD0] bg-[#F3F4F3] text-[11px] font-bold uppercase tracking-wide text-[#41493B]">
+            <th className="w-16 px-5 py-3">Row</th>
             <th className="px-3 py-3">Question Title</th>
             <th className="px-3 py-3">Test Module</th>
-            {showAudio && <th className="px-3 py-3">Audio / Sample Indicator</th>}
+            {showMedia && <th className="px-3 py-3">Audio / Image</th>}
             <th className="px-3 py-3">Status</th>
             <th className="px-5 py-3 text-right">Actions</th>
           </tr>
         </thead>
         <tbody>
-          {rows.map((row, index) => (
-            <tr key={row.id} className="border-b border-[#EEF1EE] hover:bg-[#FAFBFA]">
-              <td className="px-5 py-3 text-xs text-[#657069]">{index + 1}</td>
-              <td className="max-w-[300px] px-3 py-3 font-semibold text-[#202420]">{row.title}</td>
-              <td className="px-3 py-3 text-xs text-[#657069]">{row.module}</td>
-              {showAudio && (
-                <td className="px-3 py-3">
-                  <div className="w-52 space-y-1.5">
-                    {row.audioFile ? (
-                      <div className="flex items-center gap-2 rounded-full border-2 border-[#B5F27A] bg-[#EEFBE3] py-1 pl-1 pr-2">
-                        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#2E5A12] text-white">
-                          <Play className="h-3 w-3" />
-                        </span>
-                        <span className="min-w-0 flex-1 truncate text-[11px] font-bold text-[#202420]">{row.audioFile}</span>
-                        <span className="text-[10px] text-[#657069]">0:04</span>
-                        <button type="button" aria-label="Remove audio" onClick={() => onRemoveAudio(row)}>
-                          <X className="h-3 w-3 text-[#657069]" />
+          {rows.map((row) => {
+            const form = findQuestionForm(skill, row.typeId);
+            const status = STATUS[getBulkRowStatus(row)];
+            const problems = getBulkRowProblems(row);
+            const { audioFileId } = row.content;
+            const takesOneAudio = "audioFileId" in form.initial;
+            const needsImage = hasFile(form.initial, "imageFileId");
+            const isAudioReady = !needsImage && row.mediaStatus === "uploaded";
+
+            return (
+              <tr key={row.id} className="border-b border-[#D7DCD0] align-top odd:bg-white even:bg-[#F9F9F9]">
+                <td className="px-5 py-3 text-xs text-[#41493B]">{row.line}</td>
+                <td className="max-w-[320px] px-3 py-3">
+                  <p className="font-bold text-[#1A1C1C]">{row.title}</p>
+                  {problems.slice(0, VISIBLE_PROBLEMS).map((problem) => (
+                    <p key={problem} className="mt-0.5 text-[11px] text-[#8A4B12]">
+                      {problem}
+                    </p>
+                  ))}
+                  {problems.length > VISIBLE_PROBLEMS && (
+                    <p title={problems.slice(VISIBLE_PROBLEMS).join("\n")} className="text-[11px] text-[#41493B]">
+                      and {problems.length - VISIBLE_PROBLEMS} more
+                    </p>
+                  )}
+                </td>
+                <td className="px-3 py-3 text-xs text-[#41493B]">{form.label}</td>
+                {showMedia && (
+                  <td className="px-3 py-3">
+                    <div className="w-52 space-y-1.5">
+                      {takesOneAudio && (
+                        <BulkAudioCell
+                          file={typeof audioFileId === "string" ? files[audioFileId] : undefined}
+                          disabled={disabled}
+                          onUploadStart={onUploadStart}
+                          onUploadEnd={onUploadEnd}
+                          onChange={(file) => onAudioChange(row, file)}
+                        />
+                      )}
+                      {(needsImage || (!takesOneAudio && hasFile(form.initial, "audioFileId"))) && (
+                        <button
+                          type="button"
+                          disabled={disabled || isUploading}
+                          onClick={() => onEdit(row)}
+                          className={`flex w-full items-center justify-between rounded-full border px-3 py-1 text-[11px] font-bold ${
+                            isAudioReady
+                              ? "border-[#2B6C00] bg-[#EAFCE0] text-[#1E4F00]"
+                              : "border-[#FFB870] bg-[#FFE7D2] text-[#6B3D00]"
+                          }`}
+                        >
+                          <span className="flex items-center gap-1.5">
+                            {needsImage ? <ImageIcon className="h-3 w-3" /> : <AudioLines className="h-3 w-3" />}
+                            {needsImage ? "Configure Image" : isAudioReady ? "Audio Ready" : "Configure Audio"}
+                          </span>
+                          <ArrowRight className="h-3 w-3" />
                         </button>
-                      </div>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => onAttachAudio(row)}
-                        className="flex w-full items-center gap-2 rounded-full border-2 border-dashed border-[#CFD8CF] px-2 py-1 text-left hover:border-[#2E5A12]"
-                      >
-                        <CloudUpload className="h-3.5 w-3.5 text-[#2E5A12]" />
-                        <span className="text-[11px] font-semibold text-[#202420]">
-                          Drop audio or browse
-                          <span className="block text-[10px] font-normal text-[#657069]">.mp3, .wav, .m4a</span>
-                        </span>
-                      </button>
-                    )}
-                    {row.needsImage && (
-                      <Link
-                        href={getBulkPreviewRoute(milestoneId, skill, row.typeId, row.id)}
-                        className="flex items-center justify-between rounded-full border border-[#F5C79A] bg-[#FCE5CF] px-3 py-1 text-[11px] font-bold text-[#8A4B12]"
-                      >
-                        <span className="flex items-center gap-1.5">
-                          <ImageIcon className="h-3 w-3" />
-                          Configure Image
-                        </span>
-                        <ArrowRight className="h-3 w-3" />
-                      </Link>
-                    )}
+                      )}
+                    </div>
+                  </td>
+                )}
+                <td className="px-3 py-3">
+                  <PlayBadge tone={status.tone}>{status.label}</PlayBadge>
+                </td>
+                <td className="px-5 py-3">
+                  <div className="flex items-center justify-end gap-1.5">
+                    <button
+                      type="button"
+                      aria-label={`Preview and edit row ${row.line}`}
+                      disabled={disabled || isUploading}
+                      onClick={() => onEdit(row)}
+                      className="flex h-8 w-8 items-center justify-center rounded-full border border-[#D7DCD0] text-[#1A1C1C] hover:bg-[#F3F4F3] disabled:opacity-50"
+                    >
+                      <Eye className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={`Remove row ${row.line}`}
+                      disabled={disabled}
+                      onClick={() => onDelete(row)}
+                      className="flex h-8 w-8 items-center justify-center rounded-full border border-[#D7DCD0] text-[#41493B] hover:bg-[#FDE2E0] hover:text-[#B42318] disabled:opacity-50"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
                   </div>
                 </td>
-              )}
-              <td className="px-3 py-3">
-                <ToneBadge tone={row.status === "ready" ? "lime" : "orange"}>{row.status}</ToneBadge>
-              </td>
-              <td className="px-5 py-3">
-                <div className="flex items-center justify-end gap-1.5">
-                  <Link
-                    href={getBulkPreviewRoute(milestoneId, skill, row.typeId, row.id)}
-                    aria-label="Preview question"
-                    className="flex h-7 w-7 items-center justify-center rounded-full border border-[#DDE3DD] text-[#202420] hover:bg-[#F4F7F4]"
-                  >
-                    <Eye className="h-3.5 w-3.5" />
-                  </Link>
-                  <button
-                    type="button"
-                    aria-label="Remove row"
-                    onClick={() => onDelete(row)}
-                    className="flex h-7 w-7 items-center justify-center rounded-full border border-[#DDE3DD] text-[#657069] hover:bg-[#FDE2E0] hover:text-[#B42318]"
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              </td>
-            </tr>
-          ))}
+              </tr>
+            );
+          })}
           {rows.length === 0 && (
             <tr>
-              <td colSpan={showAudio ? 6 : 5} className="px-5 py-10 text-center text-sm text-[#657069]">
-                No parsed rows match your filters.
+              <td colSpan={showMedia ? 6 : 5} className="px-5 py-10 text-center text-sm text-[#41493B]">
+                No rows match your filters.
               </td>
             </tr>
           )}
