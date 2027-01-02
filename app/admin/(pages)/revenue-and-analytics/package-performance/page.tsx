@@ -48,6 +48,7 @@ const packageTypes: RevenuePackageType[] = [
   "streak_freeze",
   "cv_credit",
   "cefr_credit",
+  "cils_credit",
 ];
 
 const packageStatuses: RevenuePackageStatus[] = ["published", "archived"];

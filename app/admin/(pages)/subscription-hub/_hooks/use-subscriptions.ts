@@ -1,18 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
-import {
-  subscribersMock,
-  subscriptionStatsMock,
-} from "@/mock/subscription-hub/subscriptions.mock";
 import {
   exportAdminStoreOrdersCsv,
   getAdminStoreOrderInvoice,
   refundAdminStoreOrder,
 } from "@/service/package-store/package-store.service";
-import { getCefrPurchases } from "@/service/subscription-hub/cefr-credits.service";
+import { getExamPurchases } from "@/service/subscription-hub/exam-credits.service";
 import type {
   CreditPurchase,
   ExamProgram,
@@ -24,25 +20,19 @@ import {
   downloadTextFile,
 } from "@/utils/package-store-download.util";
 
-import { toStatItems, toSubscriber } from "../_utils/cefr-purchases.util";
 import { getErrorMessage } from "../_utils/error-message.util";
+import { toStatItems, toSubscriber } from "../_utils/exam-purchases.util";
 
 const PAGE_SIZE = 20;
 const SEARCH_DELAY_MS = 400;
 
-/** CEFR uses the backend. CILS is still a design with sample data. */
 export const useSubscriptions = (program: ExamProgram) => {
-  const isLive = program === "cefr";
   const [search, setSearchText] = useState("");
   const [page, setPage] = useState(1);
-  const [subscribers, setSubscribers] = useState<Subscriber[]>(
-    isLive ? [] : subscribersMock[program],
-  );
-  const [stats, setStats] = useState<SubscriptionStatItem[]>(
-    isLive ? [] : subscriptionStatsMock[program],
-  );
-  const [total, setTotal] = useState(subscribers.length);
-  const [isLoading, setIsLoading] = useState(isLive);
+  const [subscribers, setSubscribers] = useState<Subscriber[]>([]);
+  const [stats, setStats] = useState<SubscriptionStatItem[]>([]);
+  const [total, setTotal] = useState(0);
+  const [isLoading, setIsLoading] = useState(true);
   const [isRefunding, setIsRefunding] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [isRefundOpen, setIsRefundOpen] = useState(false);
@@ -50,13 +40,13 @@ export const useSubscriptions = (program: ExamProgram) => {
   const load = useCallback(
     async (isCurrent: () => boolean = () => true) => {
       try {
-        const response = await getCefrPurchases({
+        const response = await getExamPurchases(program, {
           search,
           page,
           limit: PAGE_SIZE,
         });
         if (!isCurrent()) return;
-        setSubscribers(response.items.map(toSubscriber));
+        setSubscribers(response.items.map((item) => toSubscriber(program, item)));
         setStats(toStatItems(response.stats));
         setTotal(response.meta.total);
       } catch (error) {
@@ -65,12 +55,10 @@ export const useSubscriptions = (program: ExamProgram) => {
         if (isCurrent()) setIsLoading(false);
       }
     },
-    [page, search],
+    [page, program, search],
   );
 
   useEffect(() => {
-    if (!isLive) return;
-
     let isCurrent = true;
     const timeoutId = window.setTimeout(
       () => void load(() => isCurrent),
@@ -81,22 +69,7 @@ export const useSubscriptions = (program: ExamProgram) => {
       isCurrent = false;
       window.clearTimeout(timeoutId);
     };
-  }, [isLive, load, search]);
-
-  const rows = useMemo(() => {
-    const query = search.trim().toLowerCase();
-
-    if (isLive || !query) return subscribers;
-
-    return subscribers.filter((item) =>
-      [
-        item.name,
-        item.email,
-        item.id,
-        ...item.purchases.map((purchase) => purchase.invoice),
-      ].some((value) => value.toLowerCase().includes(query)),
-    );
-  }, [isLive, search, subscribers]);
+  }, [load, search]);
 
   const selected: Subscriber | null =
     subscribers.find((item) => item.id === selectedId) ?? null;
@@ -107,24 +80,13 @@ export const useSubscriptions = (program: ExamProgram) => {
   };
 
   const confirmRefund = async () => {
-    if (!isLive) {
-      setSubscribers((current) =>
-        current.map((item) =>
-          item.id === selectedId ? { ...item, status: "refunded" } : item,
-        ),
-      );
-      setIsRefundOpen(false);
-      toast.success("Refund processed");
-      return;
-    }
-
     const orderId = selected?.purchases[0].orderId;
     if (!orderId || isRefunding) return;
 
     setIsRefunding(true);
     try {
       await refundAdminStoreOrder(orderId, {
-        reason: "CEFR credit refund from the Subscription Hub",
+        reason: `${program.toUpperCase()} credit refund from the Subscription Hub`,
       });
       setIsRefundOpen(false);
       toast.success("Refund processed");
@@ -151,15 +113,12 @@ export const useSubscriptions = (program: ExamProgram) => {
   };
 
   const downloadReport = async () => {
-    if (!isLive) {
-      toast.success("Subscription report downloaded");
-      return;
-    }
-
     try {
       downloadTextFile(
-        await exportAdminStoreOrdersCsv({ packageType: "cefr_credit" }),
-        "cefr-credit-purchases.csv",
+        await exportAdminStoreOrdersCsv({
+          packageType: `${program}_credit`,
+        }),
+        `${program}-credit-purchases.csv`,
         "text/csv;charset=utf-8",
       );
     } catch (error) {
@@ -169,14 +128,14 @@ export const useSubscriptions = (program: ExamProgram) => {
 
   return {
     stats,
-    rows,
+    rows: subscribers,
     isLoading,
     search,
     setSearch,
     page,
     setPage,
     pageSize: PAGE_SIZE,
-    total: isLive ? total : rows.length,
+    total,
     selected,
     openManage: (subscriber: Subscriber) => setSelectedId(subscriber.id),
     closeManage: () => setSelectedId(null),

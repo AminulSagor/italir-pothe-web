@@ -1,6 +1,6 @@
 import type { SubscriptionStatus } from "./subscription.type";
 
-export interface CefrPurchase {
+export interface ExamPurchase {
   orderId: string;
   orderNumber: string;
   purchasedAt: string;
@@ -14,18 +14,18 @@ export interface CefrPurchase {
   canRefund: boolean;
 }
 
-export interface CefrPurchaseRow extends CefrPurchase {
+export interface ExamPurchaseRow extends ExamPurchase {
   student: {
     id: string;
     name: string | null;
     email: string | null;
     level: string | null;
   };
-  otherPurchases: CefrPurchase[];
+  otherPurchases: ExamPurchase[];
 }
 
-export interface CefrPurchasesResponse {
-  items: CefrPurchaseRow[];
+export interface ExamPurchasesResponse {
+  items: ExamPurchaseRow[];
   stats: {
     students: number;
     activePurchases: number;

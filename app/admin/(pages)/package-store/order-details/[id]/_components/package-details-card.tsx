@@ -81,6 +81,20 @@ export default function PackageDetailsCard({ order }: PackageDetailsCardProps) {
     });
   }
 
+  if (entitlements.cilsCredits) {
+    features.push({
+      id: "cils-credits",
+
+      icon: <FileText className="size-5" />,
+
+      value: `${entitlements.cilsCredits} CILS Exam Credits`,
+
+      bg: "bg-[#DDF3E8]",
+
+      color: "text-[#006B3F]",
+    });
+  }
+
   if (entitlements.streakFreezes > 0) {
     features.push({
       id: "freezes",

@@ -143,7 +143,8 @@ export default function OrderHistoryTable({
       packageType === "streak_freeze" ||
       packageType === "cv_credit" ||
       packageType === "ad_free" ||
-      packageType === "cefr_credit"
+      packageType === "cefr_credit" ||
+      packageType === "cils_credit"
         ? packageType
         : undefined;
 

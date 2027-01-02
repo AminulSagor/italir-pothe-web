@@ -19,8 +19,7 @@ interface BasePriceCardProps {
     key: K,
     value: CreditPricingConfig[K],
   ) => void;
-  /** Given when real store products are sold. */
-  onProductsChange?: (value: StoreProductIds) => void;
+  onProductsChange: (value: StoreProductIds) => void;
 }
 
 const toNumber = (value: string): number => Number(value) || 0;
@@ -75,15 +74,11 @@ const BasePriceCard = ({
         />
       </div>
 
-      {onProductsChange && (
-        <>
-          <StoreProductFields value={config} onChange={onProductsChange} />
-          <p className="mt-2 text-xs text-[#657069]">
-            Product for 1 credit. Students pay the store price, so keep it equal
-            to the price here.
-          </p>
-        </>
-      )}
+      <StoreProductFields value={config} onChange={onProductsChange} />
+      <p className="mt-2 text-xs text-[#657069]">
+        Product for 1 credit. Students pay the store price, so keep it equal
+        to the price here.
+      </p>
 
       <div className="mt-5 border-t border-[#EEF1EE] pt-4">
         <div className="flex flex-wrap items-center justify-between gap-2">

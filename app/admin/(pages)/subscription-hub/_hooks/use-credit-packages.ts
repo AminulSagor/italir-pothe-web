@@ -3,11 +3,10 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import toast from "react-hot-toast";
 
-import { creditPricingMock } from "@/mock/subscription-hub/credit-pricing.mock";
 import {
-  getCefrPricing,
-  updateCefrPricing,
-} from "@/service/subscription-hub/cefr-credits.service";
+  getExamPricing,
+  updateExamPricing,
+} from "@/service/subscription-hub/exam-credits.service";
 import type { CreditPricingConfig } from "@/types/subscription-hub/credit-pricing.type";
 import type { ExamProgram } from "@/types/subscription-hub/subscription.type";
 
@@ -30,34 +29,48 @@ const toggleTier = (
   ),
 });
 
-/** CEFR uses the backend. CILS is still a design with sample data. */
+const PROGRAMS: ExamProgram[] = ["cefr", "cils"];
+
+type PricingConfigs = Record<ExamProgram, CreditPricingConfig | null>;
+
 export const useCreditPackages = () => {
-  const [cefr, setCefr] = useState<CreditPricingConfig | null>(null);
-  const [cils, setCils] = useState<CreditPricingConfig>(creditPricingMock.cils);
+  const [configs, setConfigs] = useState<PricingConfigs>({
+    cefr: null,
+    cils: null,
+  });
   const [isSaving, setIsSaving] = useState(false);
   const [track, setTrack] = useState<PackageTrackFilter>("all");
   const [status, setStatus] = useState<PackageStatusFilter>("all");
   const [search, setSearch] = useState("");
 
-  const load = useCallback(async () => {
-    try {
-      setCefr(await getCefrPricing());
-    } catch (error) {
-      toast.error(getErrorMessage(error));
-    }
-  }, []);
+  const showConfig = useCallback(
+    (config: CreditPricingConfig) =>
+      setConfigs((current) => ({ ...current, [config.program]: config })),
+    [],
+  );
+
+  const load = useCallback(
+    async (program: ExamProgram) => {
+      try {
+        showConfig(await getExamPricing(program));
+      } catch (error) {
+        toast.error(getErrorMessage(error));
+      }
+    },
+    [showConfig],
+  );
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    void load();
+    PROGRAMS.forEach((program) => void load(program));
   }, [load]);
 
   const packages = useMemo(
-    () => [
-      ...(cefr ? getCreditPackages(cefr) : []),
-      ...getCreditPackages(cils),
-    ],
-    [cefr, cils],
+    () =>
+      PROGRAMS.flatMap((program) => {
+        const config = configs[program];
+        return config ? getCreditPackages(config) : [];
+      }),
+    [configs],
   );
 
   const rows = useMemo(() => {
@@ -79,20 +92,13 @@ export const useCreditPackages = () => {
   };
 
   const toggleActive = async (row: CreditPackageRow) => {
-    if (row.program === "cils") {
-      setCils((current) => toggleTier(current, row.id));
-      toast.success(`${row.name} ${row.active ? "paused" : "resumed"}`);
-      return;
-    }
-
     if (isSaving) return;
 
     setIsSaving(true);
     try {
       // Start from the saved prices, so an open page never restores old ones.
-      setCefr(
-        await updateCefrPricing(toggleTier(await getCefrPricing(), row.id)),
-      );
+      const saved = await getExamPricing(row.program);
+      showConfig(await updateExamPricing(toggleTier(saved, row.id)));
       toast.success(`${row.name} updated`);
     } catch (error) {
       toast.error(getErrorMessage(error));
@@ -102,7 +108,7 @@ export const useCreditPackages = () => {
   };
 
   return {
-    configs: { cefr, cils },
+    configs,
     rows,
     counts,
     track,
