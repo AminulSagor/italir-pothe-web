@@ -10,6 +10,7 @@ import type {
   SubscriptionStatItem,
 } from "@/types/subscription-hub/subscription.type";
 import { formatEuro } from "@/utils/currency.util";
+import { getInitials } from "@/utils/initials.util";
 
 const dateFormatter = new Intl.DateTimeFormat("en-US", {
   month: "short",
@@ -25,14 +26,6 @@ const toPurchase = (item: ExamPurchase): CreditPurchase => ({
   amount: Number(item.amountEur),
   status: item.status,
 });
-
-const getInitials = (name: string): string =>
-  name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0].toUpperCase())
-    .join("");
 
 const getRefundBlockedReason = (item: ExamPurchaseRow): string | undefined => {
   if (item.status === "refunded" || item.canRefund) return undefined;

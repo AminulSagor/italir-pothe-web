@@ -1,52 +1,89 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useState } from "react";
+import toast from "react-hot-toast";
 import { CircleAlert, CircleCheck, ClipboardList, Settings, Sparkles } from "lucide-react";
 
+import LoadState from "@/app/admin/(pages)/play-and-learn/_components/shared/load-state";
+import { useDebouncedValue } from "@/app/admin/(pages)/play-and-learn/_hooks/use-debounced-value";
+import { useRemoteData } from "@/app/admin/(pages)/play-and-learn/_hooks/use-remote-data";
 import ToneBadge from "@/components/UI/badges/tone-badge";
-import StatCard, { StatTone } from "@/components/UI/cards/stat-card";
+import StatCard from "@/components/UI/cards/stat-card";
 import PageHeader from "@/components/UI/headers/page-header";
-import {
-  resultDelayMinutesMock,
-  submissionRowsMock,
-  submissionStatsMock,
-} from "@/mock/cils-exam/submissions.mock";
+import { getResultDelay, getSubmissions } from "@/service/cils-exam/submission.service";
+import type { SubmissionCounts, SubmissionFilter } from "@/types/cils-exam/submission.type";
 
 import ResultDelayDialog from "./_components/result-delay-dialog";
-import SubmissionsTable, { SubmissionFilter } from "./_components/submissions-table";
+import SubmissionsTable from "./_components/submissions-table";
 
-const statVisuals: Record<string, { icon: typeof ClipboardList; tone: StatTone; caption: "muted" | "green" | "red" }> = {
-  total: { icon: ClipboardList, tone: "gray", caption: "muted" },
-  passed: { icon: CircleCheck, tone: "lime", caption: "green" },
-  failed: { icon: CircleAlert, tone: "red", caption: "red" },
-  auto: { icon: Sparkles, tone: "lime", caption: "muted" },
+const PAGE_SIZE = 10;
+
+const toPercent = (count: number, total: number): string =>
+  `${total ? Math.round((count / total) * 1000) / 10 : 0}%`;
+
+const SubmissionStats = ({ stats }: { stats: SubmissionCounts }) => {
+  const marked = stats.passed + stats.failed;
+
+  return (
+    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <StatCard
+        label="Total Submissions"
+        value={String(stats.total)}
+        caption="Last 30 days"
+        icon={ClipboardList}
+        tone="gray"
+      />
+      <StatCard
+        label="Passed"
+        value={String(stats.passed)}
+        caption={`${toPercent(stats.passed, marked)} pass rate`}
+        captionTone="green"
+        icon={CircleCheck}
+      />
+      <StatCard
+        label="Failed / Pending"
+        value={String(stats.failed + stats.pending)}
+        caption={`${stats.pending} pending review`}
+        captionTone="red"
+        icon={CircleAlert}
+        tone="red"
+      />
+      <StatCard
+        label="AI Auto-Graded"
+        value={toPercent(marked - stats.overridden, marked)}
+        caption={`${toPercent(stats.overridden, marked)} admin overridden`}
+        icon={Sparkles}
+      />
+    </div>
+  );
 };
 
 export default function CilsSubmissionsPage() {
   const [filter, setFilter] = useState<SubmissionFilter>("all");
   const [search, setSearch] = useState("");
-  const [isDelayOpen, setIsDelayOpen] = useState(false);
-  const [delayMinutes, setDelayMinutes] = useState(resultDelayMinutesMock);
+  const [page, setPage] = useState(1);
+  const [delayMinutes, setDelayMinutes] = useState<number | null>(null);
+  const debouncedSearch = useDebouncedValue(search.trim());
 
-  const counts = useMemo<Record<SubmissionFilter, number>>(
-    () => ({
-      all: submissionRowsMock.length,
-      passed: submissionRowsMock.filter((row) => row.status === "passed").length,
-      failed: submissionRowsMock.filter((row) => row.status === "failed").length,
-      pending: submissionRowsMock.filter((row) => row.status === "pending").length,
-    }),
-    [],
+  const fetchSubmissions = useCallback(
+    () =>
+      getSubmissions({
+        status: filter === "all" ? undefined : filter,
+        search: debouncedSearch,
+        page,
+        limit: PAGE_SIZE,
+      }),
+    [filter, debouncedSearch, page],
   );
+  const { data, error, isLoading, reload } = useRemoteData(fetchSubmissions);
 
-  const rows = useMemo(() => {
-    const query = search.trim().toLowerCase();
-
-    return submissionRowsMock.filter(
-      (row) =>
-        (filter === "all" || row.status === filter) &&
-        (!query || `${row.studentName} ${row.id}`.toLowerCase().includes(query)),
-    );
-  }, [filter, search]);
+  const openDelay = async () => {
+    try {
+      setDelayMinutes(await getResultDelay());
+    } catch (loadError) {
+      toast.error(loadError instanceof Error ? loadError.message : "Something went wrong.");
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -62,12 +99,12 @@ export default function CilsSubmissionsPage() {
 
       <PageHeader
         title="CILS Exam Submissions"
-        description="Review automated CILS A2–B2 exam evaluations, monitor pass/fail outcomes, and inspect or override item-level scores."
+        description="Review automated CILS A2 exam evaluations, monitor pass/fail outcomes, and inspect or override item-level scores."
         actions={
           <button
             type="button"
             aria-label="Result delay settings"
-            onClick={() => setIsDelayOpen(true)}
+            onClick={openDelay}
             className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DDE3DD] bg-white text-[#202420] hover:bg-[#F4F7F4]"
           >
             <Settings className="h-4 w-4" />
@@ -75,43 +112,31 @@ export default function CilsSubmissionsPage() {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {submissionStatsMock.map((stat) => {
-          const visual = statVisuals[stat.id] ?? statVisuals.total;
+      {data && !error ? (
+        <>
+          <SubmissionStats stats={data.stats} />
+          <SubmissionsTable
+            data={data}
+            isLoading={isLoading}
+            filter={filter}
+            search={search}
+            onFilterChange={(value) => {
+              setFilter(value);
+              setPage(1);
+            }}
+            onSearchChange={(value) => {
+              setSearch(value);
+              setPage(1);
+            }}
+            onPageChange={setPage}
+          />
+        </>
+      ) : (
+        <LoadState error={error} onRetry={reload} />
+      )}
 
-          return (
-            <StatCard
-              key={stat.id}
-              label={stat.label}
-              value={stat.value}
-              caption={stat.caption}
-              captionTone={visual.caption}
-              icon={visual.icon}
-              tone={visual.tone}
-            />
-          );
-        })}
-      </div>
-
-      <SubmissionsTable
-        rows={rows}
-        counts={counts}
-        filter={filter}
-        search={search}
-        onFilterChange={setFilter}
-        onSearchChange={setSearch}
-      />
-
-      {isDelayOpen && (
-        <ResultDelayDialog
-          open
-          initialMinutes={delayMinutes}
-          onClose={() => setIsDelayOpen(false)}
-          onSave={(minutes) => {
-            setDelayMinutes(minutes);
-            setIsDelayOpen(false);
-          }}
-        />
+      {delayMinutes !== null && (
+        <ResultDelayDialog open initialMinutes={delayMinutes} onClose={() => setDelayMinutes(null)} />
       )}
     </div>
   );

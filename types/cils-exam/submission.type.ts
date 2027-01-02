@@ -1,74 +1,102 @@
 import type { CilsSkill } from "./question-bank.type";
+import type { CilsPart, SetContent, SetFile } from "./question-set.type";
 
+/** Pending means that the AI has not finished marking. */
 export type SubmissionStatus = "passed" | "failed" | "pending";
 
-export type GradingState = "auto" | "queued" | "override";
+export type SubmissionFilter = "all" | SubmissionStatus;
 
 export interface SubmissionRow {
   id: string;
-  studentName: string;
-  initials: string;
+  /** Short name of the exam, such as "CILS-A2-1F3A9C07". */
+  code: string;
+  student: { name: string | null; email: string | null };
   attempt: number;
-  submittedAt: string;
-  score: number;
-  total: number;
-  percentLabel: string;
+  finishedAt: string;
   status: SubmissionStatus;
-  grading: GradingState;
+  totalScore: number;
+  maxTotalScore: number;
+  hasAdminMarks: boolean;
+  isPublished: boolean;
+  /** When the student gets the result without an admin. */
+  resultAt: string | null;
 }
 
-export interface SubmissionStat {
-  id: string;
-  label: string;
-  value: string;
-  caption: string;
+export interface SubmissionCounts {
+  total: number;
+  passed: number;
+  failed: number;
+  pending: number;
+  overridden: number;
 }
 
-export interface ProvaScore {
-  id: string;
-  title: string;
-  aiScore: number;
-  max: number;
-  resultLabel: string;
-  resultTone: "lime" | "red";
+export interface SubmissionPage {
+  items: SubmissionRow[];
+  counts: SubmissionCounts;
+  /** Of the last 30 days. */
+  stats: SubmissionCounts;
+  pagination: { page: number; limit: number; total: number; totalPages: number };
 }
 
-export interface PreviewChoiceItem {
-  id: string;
+export interface SubmissionListParams {
+  status?: SubmissionStatus;
+  search?: string;
+  page: number;
+  limit: number;
+}
+
+export interface ReviewedAnswer {
   question: string;
-  options: string[];
-  studentIndex: number;
-  correctIndex: number;
+  correct: string;
+  /** Empty when the student left it open. */
+  given: string;
+  isCorrect: boolean;
 }
 
-export interface PreviewTextItem {
-  id: string;
-  title: string;
-  prompt: string;
-  answer: string;
-  wordLabel: string;
-  hasImage?: boolean;
+export interface WritingResponse {
+  imageIndex?: number | null;
+  text?: string;
+  replies?: string[];
 }
 
-export interface SectionPreview {
-  title: string;
-  matchedLabel: string;
-  choices?: PreviewChoiceItem[];
-  texts?: PreviewTextItem[];
+export interface SpeakingResponse {
+  roleIndex?: number | null;
+  topicIndex?: number | null;
+  turns?: { speaker: "examiner" | "student"; text: string }[];
 }
 
-export interface SubmissionSection {
-  skill: CilsSkill;
+export interface SubmissionPart {
+  part: CilsPart;
   label: string;
-  passed: boolean;
-  provas: ProvaScore[];
-  preview: SectionPreview;
+  /** Not rounded. Null while it is not marked. */
+  aiScore: number | null;
+  /** Mark of the admin that the student sees. */
+  publishedMark: number | null;
+  /** Mark of the admin that was saved last. */
+  savedMark: number | null;
+  feedback: string | null;
+  content: SetContent;
+  response: unknown;
+  /** Only for listening and reading. */
+  answers: ReviewedAnswer[] | null;
+  files: SetFile[];
+  recording: SetFile | null;
 }
 
-export interface SubmissionDetail {
-  row: SubmissionRow;
-  examLabel: string;
-  passThreshold: string;
-  failureReason: string | null;
-  sections: SubmissionSection[];
+export interface SubmissionModule {
+  skill: CilsSkill;
+  parts: SubmissionPart[];
+}
+
+export interface SubmissionDetails extends SubmissionRow {
+  passMarks: { module: number; total: number };
+  note: string | null;
+  reviewedAt: string | null;
+  modules: SubmissionModule[];
+}
+
+export interface SaveMarksPayload {
+  /** Parts that are not in the list keep the mark of the AI. */
+  marks: { skill: CilsSkill; part: CilsPart; score: number }[];
+  note: string;
 }
