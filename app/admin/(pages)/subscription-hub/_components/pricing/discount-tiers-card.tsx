@@ -17,8 +17,6 @@ interface DiscountTiersCardProps {
   tiers: DiscountTier[];
   basePrice: number;
   copy: CreditPricingCopy;
-  /** Shows the store product fields of every pack. */
-  showStoreProducts?: boolean;
   onUpdate: (id: string, patch: Partial<DiscountTier>) => void;
   onAdd: () => void;
   onRemove: (id: string) => void;
@@ -28,7 +26,6 @@ const DiscountTiersCard = ({
   tiers,
   basePrice,
   copy,
-  showStoreProducts = false,
   onUpdate,
   onAdd,
   onRemove,
@@ -89,7 +86,7 @@ const DiscountTiersCard = ({
             </div>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               <LabeledField
-                label={showStoreProducts ? "Credits in Pack" : "Min Credits"}
+                label="Credits in Pack"
                 type="number"
                 value={tier.minCredits}
                 onChange={(event) =>
@@ -106,23 +103,19 @@ const DiscountTiersCard = ({
                 }
               />
             </div>
-            {showStoreProducts && (
-              <>
-                <StoreProductFields
-                  value={tier}
-                  onChange={(value) => onUpdate(tier.id, value)}
-                />
-                {getTierSavings(basePrice, [{ ...tier, enabled: true }]).map(
-                  ({ id, total }) => (
-                    <p key={id} className="mt-2 text-xs text-[#657069]">
-                      Set the store price to{" "}
-                      <span className="font-bold text-[#202420]">
-                        {formatEuro(total)}
-                      </span>
-                    </p>
-                  ),
-                )}
-              </>
+            <StoreProductFields
+              value={tier}
+              onChange={(value) => onUpdate(tier.id, value)}
+            />
+            {getTierSavings(basePrice, [{ ...tier, enabled: true }]).map(
+              ({ id, total }) => (
+                <p key={id} className="mt-2 text-xs text-[#657069]">
+                  Set the store price to{" "}
+                  <span className="font-bold text-[#202420]">
+                    {formatEuro(total)}
+                  </span>
+                </p>
+              ),
             )}
           </div>
         ))}

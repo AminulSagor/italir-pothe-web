@@ -3,23 +3,30 @@
 import Link from "next/link";
 import { ArrowRight, CircleAlert, CircleCheck, Hourglass, ListFilter } from "lucide-react";
 
+import TablePager from "@/app/admin/(pages)/play-and-learn/_components/shared/table-pager";
 import InitialsAvatar from "@/components/UI/avatars/initials-avatar";
 import ToneBadge from "@/components/UI/badges/tone-badge";
 import SearchInput from "@/components/UI/inputs/search-input";
 import { getSubmissionDetailRoute } from "@/constant/cils-exam.constant";
-import type { SubmissionRow, SubmissionStatus } from "@/types/cils-exam/submission.type";
+import type { SubmissionFilter, SubmissionPage } from "@/types/cils-exam/submission.type";
+import { getInitials } from "@/utils/initials.util";
 
-import { gradingStateMeta, submissionStatusMeta } from "../_utils/submission-status.util";
-
-export type SubmissionFilter = "all" | SubmissionStatus;
+import {
+  formatSubmissionDate,
+  getGradingState,
+  getStudentName,
+  gradingStateMeta,
+  submissionStatusMeta,
+} from "../_utils/submission-status.util";
 
 interface SubmissionsTableProps {
-  rows: SubmissionRow[];
-  counts: Record<SubmissionFilter, number>;
+  data: SubmissionPage;
+  isLoading: boolean;
   filter: SubmissionFilter;
   search: string;
   onFilterChange: (value: SubmissionFilter) => void;
   onSearchChange: (value: string) => void;
+  onPageChange: (page: number) => void;
 }
 
 const filterButtons: { value: SubmissionFilter; label: string; icon: typeof ListFilter; className: string }[] = [
@@ -30,13 +37,17 @@ const filterButtons: { value: SubmissionFilter; label: string; icon: typeof List
 ];
 
 const SubmissionsTable = ({
-  rows,
-  counts,
+  data,
+  isLoading,
   filter,
   search,
   onFilterChange,
   onSearchChange,
+  onPageChange,
 }: SubmissionsTableProps) => {
+  const rows = data.items;
+  const counts: Record<SubmissionFilter, number> = { ...data.counts, all: data.counts.total };
+
   return (
     <section className="overflow-hidden rounded-3xl border border-[#EEF1EE] bg-white shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EEF1EE] px-5 py-4">
@@ -67,7 +78,7 @@ const SubmissionsTable = ({
           className="w-full max-w-xs"
         />
       </div>
-      <div className="overflow-x-auto">
+      <div aria-busy={isLoading} className={`overflow-x-auto ${isLoading ? "opacity-60" : ""}`}>
         <table className="w-full min-w-[860px] text-left text-sm">
           <thead className="bg-[#F7F9F6] text-[11px] font-bold uppercase tracking-wide text-[#3A433C]">
             <tr>
@@ -82,32 +93,33 @@ const SubmissionsTable = ({
           <tbody>
             {rows.map((row) => {
               const status = submissionStatusMeta[row.status];
-              const grading = gradingStateMeta[row.grading];
+              const grading = gradingStateMeta[getGradingState(row.status, row.hasAdminMarks)];
+              const name = getStudentName(row);
 
               return (
                 <tr key={row.id} className="border-t border-[#EEF1EE]">
                   <td className="px-5 py-3">
                     <div className="flex items-center gap-3">
-                      <InitialsAvatar initials={row.initials} tone={status.avatar} />
-                      <span className="font-semibold text-[#202420]">{row.studentName}</span>
+                      <InitialsAvatar initials={getInitials(name)} tone={status.avatar} />
+                      <span className="font-semibold text-[#202420]">{name}</span>
                     </div>
                   </td>
                   <td className="px-5 py-3">
                     <ToneBadge tone="gray" className="normal-case">
                       Attempt {row.attempt}
                     </ToneBadge>
-                    <p className="mt-1 text-xs text-[#657069]">{row.submittedAt}</p>
+                    <p className="mt-1 text-xs text-[#657069]">{formatSubmissionDate(row.finishedAt)}</p>
                   </td>
                   <td className="px-5 py-3">
                     <span className="font-bold text-[#202420]">
-                      {row.score} / {row.total}
+                      {row.totalScore} / {row.maxTotalScore}
                     </span>
                     <span
                       className={`ml-1 text-[11px] ${
                         row.status === "failed" ? "text-[#B42318]" : "text-[#3F7A12]"
                       }`}
                     >
-                      ({row.percentLabel})
+                      ({row.status === "pending" ? "Partial" : `${Math.round((row.totalScore / row.maxTotalScore) * 100)}%`})
                     </span>
                   </td>
                   <td className="px-5 py-3">
@@ -140,9 +152,7 @@ const SubmissionsTable = ({
           </tbody>
         </table>
       </div>
-      <p className="px-5 py-4 text-xs text-[#657069]">
-        Showing {rows.length} of {counts.all} submissions
-      </p>
+      <TablePager {...data.pagination} onPageChange={onPageChange} />
     </section>
   );
 };

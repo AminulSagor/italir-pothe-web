@@ -42,7 +42,8 @@ export type RevenuePackageType =
   | "ai_bundle"
   | "streak_freeze"
   | "cv_credit"
-  | "cefr_credit";
+  | "cefr_credit"
+  | "cils_credit";
 
 export type RevenuePackageStatus = "published" | "archived";
 

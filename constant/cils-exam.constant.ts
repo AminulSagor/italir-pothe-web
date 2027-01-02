@@ -1,6 +1,7 @@
 import { BookOpenText, Headphones, Mic, PenLine, type LucideIcon } from "lucide-react";
 
 import type { CilsSkill } from "@/types/cils-exam/question-bank.type";
+import type { CilsPart } from "@/types/cils-exam/question-set.type";
 
 export const CILS_QUESTION_BANK_ROUTE = "/admin/cils-question-bank";
 export const CILS_SUBMISSIONS_ROUTE = "/admin/cils-submissions";
@@ -46,6 +47,12 @@ export const getSkillBankRoute = (skill: CilsSkill): string =>
 
 export const getSkillEditorRoute = (skill: CilsSkill): string =>
   `${CILS_QUESTION_BANK_ROUTE}/${skill}/editor`;
+
+export const getNewSetRoute = (skill: CilsSkill, part: CilsPart): string =>
+  `${getSkillEditorRoute(skill)}?part=${part}`;
+
+export const getEditSetRoute = (skill: CilsSkill, id: string): string =>
+  `${getSkillEditorRoute(skill)}?id=${id}`;
 
 export const getSubmissionDetailRoute = (id: string): string =>
   `${CILS_SUBMISSIONS_ROUTE}/${id}`;

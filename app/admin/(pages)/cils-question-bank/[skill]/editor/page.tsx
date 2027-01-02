@@ -1,30 +1,26 @@
 import { notFound } from "next/navigation";
 
-import ListeningEditor from "../../_components/editor/listening/listening-editor";
-import ReadingEditor from "../../_components/editor/reading/reading-editor";
-import SpeakingEditor from "../../_components/editor/speaking/speaking-editor";
-import WritingEditor from "../../_components/editor/writing/writing-editor";
+import SavedSetEditor from "../../_components/editor/saved-set-editor";
+import SetEditor from "../../_components/editor/set-editor";
 import { isCilsSkill } from "../../_utils/skill-param.util";
 
 interface SkillEditorPageProps {
   params: Promise<{
     skill: string;
   }>;
+  searchParams: Promise<{
+    id?: string | string[];
+    part?: string | string[];
+  }>;
 }
 
-const editors = {
-  listening: ListeningEditor,
-  reading: ReadingEditor,
-  writing: WritingEditor,
-  speaking: SpeakingEditor,
-};
-
-export default async function SkillEditorPage({ params }: SkillEditorPageProps) {
-  const { skill } = await params;
+export default async function SkillEditorPage({ params, searchParams }: SkillEditorPageProps) {
+  const [{ skill }, { id, part }] = await Promise.all([params, searchParams]);
 
   if (!isCilsSkill(skill)) notFound();
+  if (typeof id === "string") return <SavedSetEditor key={id} skill={skill} id={id} />;
 
-  const Editor = editors[skill];
+  const newPart = part === "2" ? 2 : 1;
 
-  return <Editor />;
+  return <SetEditor key={`${skill}-${newPart}`} skill={skill} part={newPart} />;
 }

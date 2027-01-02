@@ -1,6 +1,6 @@
 import type { ExamProgram } from "./subscription.type";
 
-/** Products created in the stores. Used by CEFR only. */
+/** Products created in the stores. */
 export interface StoreProductIds {
   googleProductId?: string | null;
   appleProductId?: string | null;

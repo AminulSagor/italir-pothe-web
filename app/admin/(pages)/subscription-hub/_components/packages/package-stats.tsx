@@ -2,15 +2,21 @@ import { Archive, BadgeCheck, CircleCheck, Languages } from "lucide-react";
 
 import StatCard from "@/components/UI/cards/stat-card";
 import type { CreditPricingConfig } from "@/types/subscription-hub/credit-pricing.type";
+import type { ExamProgram } from "@/types/subscription-hub/subscription.type";
 import { formatEuro } from "@/utils/currency.util";
 
 interface PackageStatsProps {
   counts: { all: number; cefr: number; cils: number; active: number };
-  configs: { cefr: CreditPricingConfig | null; cils: CreditPricingConfig };
+  configs: Record<ExamProgram, CreditPricingConfig | null>;
 }
 
-const rateCaption = (config: CreditPricingConfig): string =>
-  `Max ${config.maxDiscountCap}% cap · ${config.minCreditsPerPack}–${config.maxOrderCap} credits`;
+const rateValue = (config: CreditPricingConfig | null): string =>
+  config ? formatEuro(config.basePrice) : "—";
+
+const rateCaption = (config: CreditPricingConfig | null): string =>
+  config
+    ? `Max ${config.maxDiscountCap}% cap · ${config.minCreditsPerPack}–${config.maxOrderCap} credits`
+    : "Not loaded";
 
 const PackageStats = ({ counts, configs }: PackageStatsProps) => {
   const { cefr, cils } = configs;
@@ -33,14 +39,14 @@ const PackageStats = ({ counts, configs }: PackageStatsProps) => {
       />
       <StatCard
         label="CEFR Base Rate"
-        value={cefr ? formatEuro(cefr.basePrice) : "—"}
-        caption={cefr ? rateCaption(cefr) : "Not loaded"}
+        value={rateValue(cefr)}
+        caption={rateCaption(cefr)}
         icon={Languages}
         tone="orange"
       />
       <StatCard
         label="CILS Base Rate"
-        value={formatEuro(cils.basePrice)}
+        value={rateValue(cils)}
         caption={rateCaption(cils)}
         icon={BadgeCheck}
         tone="lime"

@@ -6,9 +6,9 @@ import toast from "react-hot-toast";
 import { creditPricingMock } from "@/mock/subscription-hub/credit-pricing.mock";
 import { creditPricingSchema } from "@/schema/subscription-hub/credit-pricing.schema";
 import {
-  getCefrPricing,
-  updateCefrPricing,
-} from "@/service/subscription-hub/cefr-credits.service";
+  getExamPricing,
+  updateExamPricing,
+} from "@/service/subscription-hub/exam-credits.service";
 import type {
   CreditPricingConfig,
   DiscountTier,
@@ -17,25 +17,19 @@ import type { ExamProgram } from "@/types/subscription-hub/subscription.type";
 
 import { getErrorMessage } from "../_utils/error-message.util";
 
-/** CEFR uses the backend. CILS is still a design with sample data. */
 export const useCreditPricing = (program: ExamProgram) => {
-  const isLive = program === "cefr";
-  const [config, setConfig] = useState<CreditPricingConfig | null>(
-    isLive ? null : creditPricingMock[program],
-  );
+  const [config, setConfig] = useState<CreditPricingConfig | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
 
   const load = useCallback(async () => {
-    if (!isLive) return;
-
     try {
-      setConfig(await getCefrPricing());
+      setConfig(await getExamPricing(program));
       setLoadError(null);
     } catch (error) {
       setLoadError(getErrorMessage(error));
     }
-  }, [isLive]);
+  }, [program]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -88,12 +82,6 @@ export const useCreditPricing = (program: ExamProgram) => {
   const resetDefaults = () => {
     const defaults = creditPricingMock[program];
 
-    if (!isLive) {
-      setConfig(defaults);
-      toast.success("Pricing reset to defaults");
-      return;
-    }
-
     // Keep the saved tiers and product IDs of packs that stay the same size.
     edit((current) => ({
       ...current,
@@ -110,8 +98,6 @@ export const useCreditPricing = (program: ExamProgram) => {
     toast.success("Default values filled in. Publish to save them.");
   };
 
-  const saveDraft = () => toast.success("Draft saved");
-
   const publish = async () => {
     const result = creditPricingSchema.safeParse(config);
 
@@ -120,14 +106,9 @@ export const useCreditPricing = (program: ExamProgram) => {
       return;
     }
 
-    if (!isLive) {
-      toast.success("Pricing published");
-      return;
-    }
-
     setIsSaving(true);
     try {
-      setConfig(await updateCefrPricing(config));
+      setConfig(await updateExamPricing(config));
       toast.success("Pricing published");
     } catch (error) {
       toast.error(getErrorMessage(error));
@@ -137,7 +118,6 @@ export const useCreditPricing = (program: ExamProgram) => {
   };
 
   return {
-    isLive,
     config,
     loadError,
     reload: load,
@@ -148,7 +128,6 @@ export const useCreditPricing = (program: ExamProgram) => {
     addTier,
     removeTier,
     resetDefaults,
-    saveDraft,
     publish,
   };
 };

@@ -7,16 +7,37 @@ import { Check, Clock, Minus, Plus, RefreshCw, Sparkles, Timer, X } from "lucide
 import ToneBadge from "@/components/UI/badges/tone-badge";
 import Dialog from "@/components/UI/dialogs/dialog";
 import { resultDelaySchema } from "@/schema/cils-exam/result-delay.schema";
+import { recheckGradingQueue, updateResultDelay } from "@/service/cils-exam/submission.service";
 
 interface ResultDelayDialogProps {
   open: boolean;
   initialMinutes: number;
   onClose: () => void;
-  onSave: (minutes: number) => void;
 }
 
-const ResultDelayDialog = ({ open, initialMinutes, onClose, onSave }: ResultDelayDialogProps) => {
+const ResultDelayDialog = ({ open, initialMinutes, onClose }: ResultDelayDialogProps) => {
   const [minutes, setMinutes] = useState(initialMinutes);
+
+  const [isBusy, setIsBusy] = useState(false);
+
+  const run = async (action: () => Promise<void>) => {
+    setIsBusy(true);
+    try {
+      await action();
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Something went wrong.");
+    } finally {
+      setIsBusy(false);
+    }
+  };
+
+  const recheck = () =>
+    run(async () => {
+      const exams = await recheckGradingQueue();
+      toast.success(
+        exams ? `${exams} waiting exam(s) will be marked again within a minute` : "No exam is stuck in the queue",
+      );
+    });
 
   const save = () => {
     const result = resultDelaySchema.safeParse({ minutes });
@@ -26,8 +47,11 @@ const ResultDelayDialog = ({ open, initialMinutes, onClose, onSave }: ResultDela
       return;
     }
 
-    onSave(result.data.minutes);
-    toast.success("Result delay saved");
+    void run(async () => {
+      await updateResultDelay(result.data.minutes);
+      toast.success("Result delay saved");
+      onClose();
+    });
   };
 
   return (
@@ -106,16 +130,18 @@ const ResultDelayDialog = ({ open, initialMinutes, onClose, onSave }: ResultDela
         <div className="flex gap-2">
           <button
             type="button"
-            onClick={() => toast.success("Grading queue re-checked")}
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#DDE3DD] px-4 text-xs font-bold hover:bg-[#F4F7F4]"
+            disabled={isBusy}
+            onClick={recheck}
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#DDE3DD] px-4 text-xs font-bold hover:bg-[#F4F7F4] disabled:opacity-60"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             Re-Check Queue
           </button>
           <button
             type="button"
+            disabled={isBusy}
             onClick={save}
-            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#2E5A12] px-4 text-xs font-bold text-white hover:bg-[#244A0D]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#2E5A12] px-4 text-xs font-bold text-white hover:bg-[#244A0D] disabled:opacity-60"
           >
             <Check className="h-3.5 w-3.5" />
             Save Delay

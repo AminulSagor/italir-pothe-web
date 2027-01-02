@@ -23,7 +23,9 @@ export type FilePurpose =
   | "cv_template_thumbnail"
   | "notification_image"
   | "play_learn_audio"
-  | "play_learn_image";
+  | "play_learn_image"
+  | "cils_audio"
+  | "cils_image";
 
 export type FileVisibility = "private" | "public";
 export type MediaType = "image" | "audio" | "video" | "pdf";

@@ -84,6 +84,7 @@ export default function OrderFilterDialog({
             { label: "CV Credits", value: "cv_credit" },
             { label: "Ad-Free", value: "ad_free" },
             { label: "CEFR Credits", value: "cefr_credit" },
+            { label: "CILS Credits", value: "cils_credit" },
           ]}
         />
 

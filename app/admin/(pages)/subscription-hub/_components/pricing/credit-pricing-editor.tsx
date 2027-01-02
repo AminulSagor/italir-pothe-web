@@ -1,6 +1,6 @@
 "use client";
 
-import { RotateCcw, Save, Upload } from "lucide-react";
+import { RotateCcw, Upload } from "lucide-react";
 
 import Button from "@/components/UI/buttons/button";
 import PageHeader from "@/components/UI/headers/page-header";
@@ -20,7 +20,6 @@ interface CreditPricingEditorProps {
 const CreditPricingEditor = ({ program }: CreditPricingEditorProps) => {
   const copy = creditPricingCopyMock[program];
   const {
-    isLive,
     config,
     loadError,
     reload,
@@ -31,7 +30,6 @@ const CreditPricingEditor = ({ program }: CreditPricingEditorProps) => {
     addTier,
     removeTier,
     resetDefaults,
-    saveDraft,
     publish,
   } = useCreditPricing(program);
 
@@ -65,12 +63,6 @@ const CreditPricingEditor = ({ program }: CreditPricingEditorProps) => {
               <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
               Reset Defaults
             </Button>
-            {!isLive && (
-              <Button variant="outline" size="sm" onClick={saveDraft}>
-                <Save className="mr-1.5 h-3.5 w-3.5" />
-                Save Draft
-              </Button>
-            )}
             <Button variant="forest" size="sm" disabled={isSaving} onClick={publish}>
               <Upload className="mr-1.5 h-3.5 w-3.5" />
               {isSaving ? "Saving..." : "Save & Publish Pricing"}
@@ -85,7 +77,7 @@ const CreditPricingEditor = ({ program }: CreditPricingEditorProps) => {
             config={config}
             copy={copy}
             onChange={updateField}
-            onProductsChange={isLive ? updateFields : undefined}
+            onProductsChange={updateFields}
           />
           <FreeTrialCard
             freeTrial={config.freeTrial}
@@ -95,7 +87,6 @@ const CreditPricingEditor = ({ program }: CreditPricingEditorProps) => {
             tiers={config.tiers}
             basePrice={config.basePrice}
             copy={copy}
-            showStoreProducts={isLive}
             onUpdate={updateTier}
             onAdd={addTier}
             onRemove={removeTier}

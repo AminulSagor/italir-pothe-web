@@ -1,13 +1,14 @@
 import { serviceClient } from "@/service/base/service_client";
-import type { CefrPurchasesResponse } from "@/types/subscription-hub/cefr-purchase.type";
 import type { CreditPricingConfig } from "@/types/subscription-hub/credit-pricing.type";
+import type { ExamPurchasesResponse } from "@/types/subscription-hub/exam-purchase.type";
+import type { ExamProgram } from "@/types/subscription-hub/subscription.type";
 import { isValidUuid } from "@/utils/uuid";
 
-export const getCefrPricing = () =>
-  serviceClient.get<CreditPricingConfig>("/admin/cefr/pricing");
+export const getExamPricing = (program: ExamProgram) =>
+  serviceClient.get<CreditPricingConfig>(`/admin/${program}/pricing`);
 
-export const updateCefrPricing = (config: CreditPricingConfig) =>
-  serviceClient.put<CreditPricingConfig>("/admin/cefr/pricing", {
+export const updateExamPricing = (config: CreditPricingConfig) =>
+  serviceClient.put<CreditPricingConfig>(`/admin/${config.program}/pricing`, {
     active: config.active,
     basePrice: config.basePrice,
     maxDiscountCap: config.maxDiscountCap,
@@ -27,11 +28,10 @@ export const updateCefrPricing = (config: CreditPricingConfig) =>
     })),
   });
 
-export const getCefrPurchases = (query: {
-  search: string;
-  page: number;
-  limit: number;
-}) => {
+export const getExamPurchases = (
+  program: ExamProgram,
+  query: { search: string; page: number; limit: number },
+) => {
   const params = new URLSearchParams({
     page: String(query.page),
     limit: String(query.limit),
@@ -39,7 +39,7 @@ export const getCefrPurchases = (query: {
   const search = query.search.trim();
   if (search) params.set("search", search);
 
-  return serviceClient.get<CefrPurchasesResponse>(
-    `/admin/cefr/purchases?${params.toString()}`,
+  return serviceClient.get<ExamPurchasesResponse>(
+    `/admin/${program}/purchases?${params.toString()}`,
   );
 };

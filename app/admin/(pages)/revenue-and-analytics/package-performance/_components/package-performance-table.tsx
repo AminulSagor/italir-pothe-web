@@ -112,6 +112,19 @@ const packageTypePresentation: Record<
 
     badgeColor: "text-[#B45309]",
   },
+
+  cils_credit: {
+    label: "CILS Credit",
+    icon: FileText,
+
+    iconBackground: "bg-[#E8F8D8]",
+
+    iconColor: "text-[#2E5A12]",
+
+    badgeBackground: "bg-[#E8F8D8]",
+
+    badgeColor: "text-[#2E5A12]",
+  },
 };
 
 const formatCurrency = (value: string) => {
@@ -265,6 +278,7 @@ export default function PackagePerformanceTable({
 
             <option value="cv_credit">CV Credits</option>
             <option value="cefr_credit">CEFR Credits</option>
+            <option value="cils_credit">CILS Credits</option>
           </select>
 
           <select

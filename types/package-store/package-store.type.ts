@@ -3,7 +3,8 @@ export type StorePackageType =
   | "streak_freeze"
   | "cv_credit"
   | "ad_free"
-  | "cefr_credit";
+  | "cefr_credit"
+  | "cils_credit";
 
 export type StorePackageStatus = "published" | "archived";
 
@@ -255,6 +256,7 @@ export interface StoreOrderPackage {
     streakFreezes: number;
     cvCredits: number;
     cefrCredits?: number;
+    cilsCredits?: number;
     streakProtectionMode: StreakProtectionMode | null;
     protectionDurationDays: number | null;
   };

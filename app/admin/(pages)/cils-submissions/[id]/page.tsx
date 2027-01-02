@@ -1,11 +1,4 @@
-import { notFound } from "next/navigation";
-
-import {
-  buildSubmissionDetailMock,
-  submissionRowsMock,
-} from "@/mock/cils-exam/submissions.mock";
-
-import SubmissionDetailView from "../_components/detail/submission-detail-view";
+import SavedSubmission from "../_components/detail/saved-submission";
 
 interface SubmissionDetailPageProps {
   params: Promise<{
@@ -15,9 +8,6 @@ interface SubmissionDetailPageProps {
 
 export default async function SubmissionDetailPage({ params }: SubmissionDetailPageProps) {
   const { id } = await params;
-  const row = submissionRowsMock.find((item) => item.id === id);
 
-  if (!row) notFound();
-
-  return <SubmissionDetailView detail={buildSubmissionDetailMock(row)} />;
+  return <SavedSubmission id={id} />;
 }

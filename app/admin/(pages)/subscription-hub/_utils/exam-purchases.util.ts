@@ -1,14 +1,16 @@
 import type {
-  CefrPurchase,
-  CefrPurchaseRow,
-  CefrPurchasesResponse,
-} from "@/types/subscription-hub/cefr-purchase.type";
+  ExamPurchase,
+  ExamPurchaseRow,
+  ExamPurchasesResponse,
+} from "@/types/subscription-hub/exam-purchase.type";
 import type {
   CreditPurchase,
+  ExamProgram,
   Subscriber,
   SubscriptionStatItem,
 } from "@/types/subscription-hub/subscription.type";
 import { formatEuro } from "@/utils/currency.util";
+import { getInitials } from "@/utils/initials.util";
 
 const dateFormatter = new Intl.DateTimeFormat("en-US", {
   month: "short",
@@ -16,7 +18,7 @@ const dateFormatter = new Intl.DateTimeFormat("en-US", {
   year: "numeric",
 });
 
-const toPurchase = (item: CefrPurchase): CreditPurchase => ({
+const toPurchase = (item: ExamPurchase): CreditPurchase => ({
   invoice: item.orderNumber,
   orderId: item.orderId,
   date: dateFormatter.format(new Date(item.purchasedAt)),
@@ -25,15 +27,7 @@ const toPurchase = (item: CefrPurchase): CreditPurchase => ({
   status: item.status,
 });
 
-const getInitials = (name: string): string =>
-  name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0].toUpperCase())
-    .join("");
-
-const getRefundBlockedReason = (item: CefrPurchaseRow): string | undefined => {
+const getRefundBlockedReason = (item: ExamPurchaseRow): string | undefined => {
   if (item.status === "refunded" || item.canRefund) return undefined;
 
   return item.usedCredits > 0
@@ -42,7 +36,10 @@ const getRefundBlockedReason = (item: CefrPurchaseRow): string | undefined => {
 };
 
 /** One table row per purchase, so every purchase can be refunded. */
-export const toSubscriber = (item: CefrPurchaseRow): Subscriber => {
+export const toSubscriber = (
+  program: ExamProgram,
+  item: ExamPurchaseRow,
+): Subscriber => {
   const name = item.student.name ?? "Unknown student";
 
   return {
@@ -50,7 +47,9 @@ export const toSubscriber = (item: CefrPurchaseRow): Subscriber => {
     name,
     email: item.student.email ?? "—",
     initials: getInitials(name),
-    level: item.student.level ? `CEFR ${item.student.level}` : "Not tested",
+    level: item.student.level
+      ? `${program.toUpperCase()} ${item.student.level}`
+      : "Not tested",
     paymentMethod:
       item.provider === "google_play" ? "Google Play" : "App Store",
     status: item.status,
@@ -61,7 +60,7 @@ export const toSubscriber = (item: CefrPurchaseRow): Subscriber => {
 };
 
 export const toStatItems = (
-  stats: CefrPurchasesResponse["stats"],
+  stats: ExamPurchasesResponse["stats"],
 ): SubscriptionStatItem[] => [
   { id: "students", label: "Enrolled Students", value: String(stats.students) },
   { id: "active", label: "Active Purchases", value: String(stats.activePurchases) },
