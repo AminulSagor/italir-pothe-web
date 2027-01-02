@@ -1,128 +1,177 @@
 "use client";
 
-import { ClipboardCheck, FileText, ImageIcon, ImagePlus, Ruler, Trash2 } from "lucide-react";
+import Image from "next/image";
+import { useState } from "react";
+import { ClipboardCheck, FileText, ImageIcon, ImagePlus, LoaderCircle, Ruler, Trash2 } from "lucide-react";
 
 import ToneBadge from "@/components/UI/badges/tone-badge";
 import LabeledField from "@/components/UI/inputs/labeled-field";
 import LabeledTextarea from "@/components/UI/inputs/labeled-textarea";
-import type { WritingEditorData } from "@/types/cils-exam/editor.type";
+import { MEDIA_LIMITS } from "@/service/cils-exam/question-set.service";
+import type { ImageWritingContent } from "@/types/cils-exam/question-set.type";
 
+import { changeItem, useSetForm } from "../../../_hooks/use-set-form";
+import { countWords } from "../../../_utils/word-count.util";
+import MediaUpload from "../shared/media-upload";
+import NumberField from "../shared/number-field";
 import SectionCard from "../shared/section-card";
+import SubCard from "../shared/sub-card";
 
-type ImagePartFields = Omit<WritingEditorData, "messages">;
+type WritingImage = ImageWritingContent["images"][number];
 
-interface WritingImagePartProps {
-  data: ImagePartFields;
-  onChange: <K extends keyof ImagePartFields>(key: K, value: ImagePartFields[K]) => void;
-  onAddImage: () => void;
-  onRemoveImage: (id: string) => void;
-}
+const WritingImagePart = () => {
+  const { content, update, files, addFile, trackUpload } = useSetForm<ImageWritingContent>();
+  const [selected, setSelected] = useState(0);
+  const { images, minWords, maxWords } = content;
+  const image = images[selected];
+  const uploadedCount = images.filter(({ imageFileId }) => imageFileId && files[imageFileId]).length;
 
-const SubCard = ({
-  icon: Icon,
-  title,
-  children,
-}: {
-  icon: typeof FileText;
-  title: string;
-  children: React.ReactNode;
-}) => (
-  <div className="rounded-2xl border border-[#E4E9E4] bg-[#F7F9F6] p-4">
-    <p className="mb-3 flex items-center gap-2 text-sm font-bold text-[#202420]">
-      <Icon className="h-4 w-4 text-[#2E5A12]" />
-      {title}
-    </p>
-    <div className="space-y-3">{children}</div>
-  </div>
-);
+  const setField = <K extends keyof ImageWritingContent>(name: K, value: ImageWritingContent[K]) =>
+    update((current) => ({ ...current, [name]: value }));
 
-const WritingImagePart = ({ data, onChange, onAddImage, onRemoveImage }: WritingImagePartProps) => {
+  const changeImage = (index: number, patch: Partial<WritingImage>) =>
+    update((current) => ({ ...current, images: changeItem(current.images, index, patch) }));
+
   return (
     <SectionCard
       icon={ImageIcon}
       title="Part 1: Image Description Prompt"
       badge="CILS A2 · Prova 1"
-      subtitle="Pair a clear real-world scene image with Italian instructions, word count boundaries, and an examiner rubric."
+      subtitle="Upload two scene images. Click an image to write its own model answer and grading criteria."
+      meta={`${minWords}–${maxWords} words`}
     >
       <div className="grid gap-4 lg:grid-cols-[320px_minmax(0,1fr)]">
-        <SubCard icon={ImageIcon} title="Image">
-          <div className="flex items-center justify-between text-[10px] font-bold uppercase text-[#3A433C]">
-            Uploaded Prompts
-            <ToneBadge tone="lime">{data.images.length} / 2 Uploaded</ToneBadge>
-          </div>
-          {data.images.map((image) => (
-            <div key={image.id} className="overflow-hidden rounded-xl border border-[#DDE3DD] bg-white">
-              <div className="flex aspect-[4/3] items-center justify-center bg-gradient-to-br from-[#F3E3C7] via-[#E7C9A0] to-[#B8875A] text-white">
-                <ImageIcon className="h-10 w-10 opacity-80" />
+        <SubCard
+          icon={ImageIcon}
+          title="Image"
+          badge={<ToneBadge tone="lime">{uploadedCount} / 2 Uploaded</ToneBadge>}
+        >
+          {images.map(({ imageFileId }, index) => {
+            const file = imageFileId ? files[imageFileId] : undefined;
+            const name = `Image ${index + 1}`;
+
+            return (
+              <div
+                key={index}
+                className={`overflow-hidden rounded-xl border-4 bg-white ${
+                  index === selected ? "border-[#2E5A12]" : "border-transparent ring-1 ring-inset ring-[#DDE3DD]"
+                }`}
+              >
+                {file ? (
+                  <button
+                    type="button"
+                    aria-label={`Select ${name}`}
+                    aria-pressed={index === selected}
+                    onClick={() => setSelected(index)}
+                    className="relative block aspect-[4/3] w-full"
+                  >
+                    <Image src={file.url} alt={name} fill unoptimized sizes="320px" className="object-cover" />
+                  </button>
+                ) : (
+                  <MediaUpload
+                    media="image"
+                    trackUpload={trackUpload}
+                    onUploaded={(uploaded) => {
+                      addFile(uploaded);
+                      changeImage(index, { imageFileId: uploaded.fileId });
+                    }}
+                    className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-1.5 text-center text-xs font-bold text-[#2E5A12] hover:bg-[#F7F9F6]"
+                    overClassName="bg-[#EEF9E4]"
+                  >
+                    {(progress) => (
+                      <>
+                        {progress === null ? (
+                          <ImagePlus className="h-6 w-6" />
+                        ) : (
+                          <LoaderCircle className="h-6 w-6 animate-spin" />
+                        )}
+                        {progress === null ? "Upload Scene Image" : `Uploading ${progress}%`}
+                        <span className="text-[10px] font-normal text-[#657069]">{MEDIA_LIMITS.image}</span>
+                        {imageFileId && progress === null && (
+                          <span className="text-[10px] text-[#B42318]">The saved image is gone.</span>
+                        )}
+                      </>
+                    )}
+                  </MediaUpload>
+                )}
+                <div className="flex items-center justify-between gap-2 border-t border-[#EEF1EE] px-3 py-2 text-[11px]">
+                  <button
+                    type="button"
+                    onClick={() => setSelected(index)}
+                    className="min-w-0 truncate font-semibold text-[#3A433C]"
+                  >
+                    {name}
+                    {file && ` · ${file.originalName}`}
+                  </button>
+                  {file && (
+                    <button
+                      type="button"
+                      onClick={() => changeImage(index, { imageFileId: null })}
+                      className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#B42318]"
+                    >
+                      <Trash2 className="h-3 w-3" />
+                      Remove
+                    </button>
+                  )}
+                </div>
               </div>
-              <div className="flex items-center justify-between px-3 py-2 text-[11px]">
-                <span className="truncate text-[#3A433C]">{image.fileName}</span>
-                <button
-                  type="button"
-                  onClick={() => onRemoveImage(image.id)}
-                  className="inline-flex items-center gap-1 font-semibold text-[#B42318]"
-                >
-                  <Trash2 className="h-3 w-3" />
-                  Remove
-                </button>
-              </div>
-            </div>
-          ))}
-          {data.images.length < 2 && (
-            <button
-              type="button"
-              onClick={onAddImage}
-              className="flex w-full flex-col items-center gap-2 rounded-xl border-2 border-dashed border-[#CFD8CF] bg-white py-6 text-xs font-bold text-[#2E5A12] hover:border-[#2E5A12]"
-            >
-              <ImagePlus className="h-5 w-5" />
-              Upload Scene Image
-            </button>
-          )}
+            );
+          })}
         </SubCard>
 
         <div className="space-y-4">
           <SubCard icon={FileText} title="Candidate Instructions">
             <LabeledField
               label="Task Title (Italian)"
-              value={data.taskTitle}
-              onChange={(event) => onChange("taskTitle", event.target.value)}
+              value={content.taskTitle}
+              onChange={(event) => setField("taskTitle", event.target.value)}
             />
             <LabeledTextarea
               label="Candidate Instructions (Italian)"
-              value={data.instructions}
-              onChange={(event) => onChange("instructions", event.target.value)}
+              value={content.instructions}
+              onChange={(event) => setField("instructions", event.target.value)}
             />
           </SubCard>
-          <SubCard icon={Ruler} title="Word Count Limits">
+          <SubCard
+            icon={Ruler}
+            title="Word Count Limits"
+            badge={
+              <ToneBadge tone="lime">
+                Target: {minWords}–{maxWords} words
+              </ToneBadge>
+            }
+          >
             <div className="grid gap-3 sm:grid-cols-2">
-              <LabeledField
+              <NumberField
                 label="Minimum Word Count"
-                type="number"
                 suffix="words"
-                value={data.minWords}
-                onChange={(event) => onChange("minWords", Number(event.target.value) || 0)}
+                value={minWords}
+                onChange={(value) => setField("minWords", value)}
               />
-              <LabeledField
+              <NumberField
                 label="Maximum Word Count"
-                type="number"
                 suffix="words"
-                value={data.maxWords}
-                onChange={(event) => onChange("maxWords", Number(event.target.value) || 0)}
+                value={maxWords}
+                onChange={(value) => setField("maxWords", value)}
               />
             </div>
           </SubCard>
-          <SubCard icon={ClipboardCheck} title="Expected Answer Key & Grading">
+          <SubCard
+            icon={ClipboardCheck}
+            title={`Expected Answer Key & Grading Criteria · Image ${selected + 1}`}
+            badge={<ToneBadge tone="green">{countWords(image.modelAnswer)} words</ToneBadge>}
+          >
             <LabeledTextarea
               label="Model Answer Key (Italian Reference)"
               rows={4}
-              value={data.answerKey}
-              onChange={(event) => onChange("answerKey", event.target.value)}
+              value={image.modelAnswer}
+              onChange={(event) => changeImage(selected, { modelAnswer: event.target.value })}
             />
             <LabeledTextarea
               label="Grading Criteria & Examiner Rubric"
               rows={4}
-              value={data.rubric}
-              onChange={(event) => onChange("rubric", event.target.value)}
+              value={image.gradingCriteria}
+              onChange={(event) => changeImage(selected, { gradingCriteria: event.target.value })}
             />
           </SubCard>
         </div>
