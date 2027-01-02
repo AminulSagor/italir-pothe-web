@@ -26,7 +26,7 @@ export const supportEmail =
 
 export const privacyPolicy: LegalDocument = {
   title: "Privacy Policy",
-  effectiveDate: "Effective July 23, 2026 · Last updated January 1, 2027",
+  effectiveDate: "Effective July 23, 2026 · Last updated January 2, 2027",
   introduction:
     "Italir Pothe respects your privacy. This Privacy Policy explains how Italir Pothe collects, uses, stores, protects and shares information when you use the Italir Pothe mobile application, public website, backend services, courses, AI learning tools, messaging, calls, webinars, CV tools, examinations, certificates, rewards, purchases, customer support and related services. In this Privacy Policy, “Italir Pothe,” “we,” “us,” and “our” refer to the operator of the Italir Pothe service.",
 
@@ -322,6 +322,8 @@ export const privacyPolicy: LegalDocument = {
         "The assistant does not save the text of your message or comment. It saves only technical identifiers (for example a message ID, a comment ID or an ID for your chat), the topic it last answered, how many AI replies were sent that day, and whether a member of our team is already replying. For WhatsApp, it does not save your phone number, only a code made from it. These records are deleted automatically, usually within 24 hours and at the latest after 7 days.",
         "For some messages, the assistant uses Google's Gemini AI to write the reply. In that case the text of your message and, on Messenger, a few recent messages from the same chat are sent to Google. Email addresses and long numbers, such as phone numbers, are hidden first. We ask Google not to store the conversation for later use; Google may still keep data for a limited time for safety and legal reasons under its own terms. Comments are not sent to Gemini.",
         "The assistant runs on Cloudflare. Your messages and comments also remain on Facebook or WhatsApp, where our team can read and answer them.",
+        "If the assistant cannot answer your message or comment, it forwards it to our team's WhatsApp number so that a team member can reply. For comments, it also forwards your Facebook name and a link to the post or comment. For WhatsApp messages, it also forwards your phone number, and a team member may contact you from our team's number.",
+        "When a team member answers a question, we may save the team member's answer, in general form, in our list of answers so that the assistant can use it again. We do not save your name or your question in that list. To prepare the answer, its text and, on Messenger, a few recent messages from the same chat may be sent to Google's Gemini AI, with email addresses and long numbers hidden first.",
       ],
       subsections: [
         {
